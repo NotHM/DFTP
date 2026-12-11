@@ -147,20 +147,24 @@ export const TtsPlaybackStatusBanner: React.FC<TtsPlaybackStatusBannerProps> = (
       ? Math.min(100, Math.round((cacheSync.cachedCount / cacheSync.totalCount) * 100))
       : null;
 
+  const isCompactModalCached = compactDark && info.tone === 'cached';
+
   return (
     <div
       data-testid={compactDark ? 'modal-tts-status-banner' : 'tts-playback-status-banner'}
       data-tts-outcome={playback.outcome || playback.status}
       role="status"
       aria-live="polite"
-      className={`rounded-2xl border px-3.5 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5 text-xs ${paletteClass} ${className}`}
+      className={`rounded-2xl border shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs ${
+        isCompactModalCached ? 'px-3 py-1.5' : 'px-3.5 py-2.5'
+      } ${paletteClass} ${className}`}
     >
-      <div className="flex items-start gap-2.5 min-w-0 flex-1">
+      <div className="flex items-center gap-2 min-w-0 flex-1">
         <Icon
-          className={`w-4 h-4 shrink-0 mt-0.5 ${info.tone === 'loading' ? 'animate-spin' : ''}`}
+          className={`w-4 h-4 shrink-0 ${info.tone === 'loading' ? 'animate-spin' : ''}`}
           aria-hidden="true"
         />
-        <div className="min-w-0 flex-1 space-y-0.5">
+        <div className="min-w-0 flex-1 space-y-0.5 text-start">
           <div className="flex flex-wrap items-center gap-1.5 font-extrabold leading-tight">
             <span>{info.title}</span>
             {isPaused && (
@@ -169,7 +173,11 @@ export const TtsPlaybackStatusBanner: React.FC<TtsPlaybackStatusBannerProps> = (
               </span>
             )}
             {playback.engineLabel && (
-              <span className="px-1.5 py-0.5 rounded bg-black/10 text-[10px] font-bold truncate max-w-[16rem]">
+              <span
+                className={`px-1.5 py-0.5 rounded bg-black/10 text-[10px] font-bold truncate max-w-[16rem] ${
+                  isCompactModalCached ? 'max-sm:hidden' : ''
+                }`}
+              >
                 {playback.engineLabel}
               </span>
             )}
@@ -182,9 +190,11 @@ export const TtsPlaybackStatusBanner: React.FC<TtsPlaybackStatusBannerProps> = (
               </span>
             )}
           </div>
-          <p className="text-[11px] font-medium opacity-90 leading-snug break-words">
-            {info.detail}
-          </p>
+          {!isCompactModalCached && (
+            <p className="text-[11px] font-medium opacity-90 leading-snug break-words">
+              {info.detail}
+            </p>
+          )}
         </div>
       </div>
 

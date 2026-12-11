@@ -250,7 +250,7 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
         setGpsStatusNotice(msg);
         onShowToast(msg);
       },
-      { enableHighAccuracy: false, timeout: 8000 }
+      { enableHighAccuracy: false, timeout: 5000 }
     );
   };
 
