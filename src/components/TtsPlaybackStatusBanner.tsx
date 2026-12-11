@@ -242,6 +242,7 @@ interface OfflineVoiceCacheNoticeProps {
   cacheSync: TtsCacheSyncSnapshot;
   isOnline: boolean;
   highContrast?: boolean;
+  stacked?: boolean;
   onSyncAll: () => void;
 }
 
@@ -249,6 +250,7 @@ export const OfflineVoiceCacheNotice: React.FC<OfflineVoiceCacheNoticeProps> = (
   cacheSync,
   isOnline,
   highContrast = false,
+  stacked = false,
   onSyncAll,
 }) => {
   if (cacheSync.totalCount <= 0) return null;
@@ -259,7 +261,11 @@ export const OfflineVoiceCacheNotice: React.FC<OfflineVoiceCacheNoticeProps> = (
   return (
     <div
       data-testid="offline-tts-cache-notice"
-      className={`rounded-xl border px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${
+      className={`rounded-xl border px-3 py-2.5 flex gap-2 text-xs ${
+        stacked
+          ? 'flex-col items-stretch'
+          : 'flex-wrap items-center justify-between'
+      } ${
         highContrast
           ? 'bg-neutral-950 border-yellow-400 text-yellow-200'
           : isReady
@@ -268,15 +274,15 @@ export const OfflineVoiceCacheNotice: React.FC<OfflineVoiceCacheNoticeProps> = (
       }`}
     >
       <div className="min-w-0 flex-1 space-y-0.5">
-        <div className="font-extrabold flex items-center gap-1.5">
+        <div className="font-extrabold flex items-start gap-1.5 leading-snug">
           {isReady ? (
-            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
           ) : isSyncing ? (
-            <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin" aria-hidden="true" />
+            <Loader2 className="w-3.5 h-3.5 shrink-0 mt-0.5 animate-spin" aria-hidden="true" />
           ) : (
-            <DownloadCloud className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <DownloadCloud className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
           )}
-          <span>
+          <span className="min-w-0 break-words">
             {isReady
               ? `Instant Offline Voices Ready (${cacheSync.cachedCount}/${cacheSync.totalCount})`
               : isSyncing
@@ -284,7 +290,7 @@ export const OfflineVoiceCacheNotice: React.FC<OfflineVoiceCacheNoticeProps> = (
                 : `Instant Voice Cache: ${cacheSync.cachedCount}/${cacheSync.totalCount} Cached`}
           </span>
         </div>
-        <p className="text-[11px] opacity-85 leading-snug">
+        <p className="text-[11px] opacity-85 leading-snug break-words">
           Pre-cached local AI MP3s play first with 0ms delay; live generation and last-resort robot TTS activate only if missing.
         </p>
       </div>
@@ -295,7 +301,9 @@ export const OfflineVoiceCacheNotice: React.FC<OfflineVoiceCacheNoticeProps> = (
           data-testid="download-tts-cache-btn"
           disabled={!isOnline || isSyncing}
           onClick={onSyncAll}
-          className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-extrabold transition-colors disabled:opacity-50 ${
+          className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-extrabold transition-colors disabled:opacity-50 ${
+            stacked ? 'w-full' : 'shrink-0'
+          } ${
             highContrast
               ? 'bg-yellow-400 text-black hover:bg-yellow-300'
               : 'bg-slate-900 hover:bg-slate-800 text-white'

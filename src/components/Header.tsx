@@ -101,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({
             : 'bg-white/95 border-b border-slate-200 text-slate-900'
         }`}
       >
-        <div className="max-w-7xl mx-auto h-full px-2 sm:px-5 grid grid-cols-[auto_1fr_auto] items-center gap-1 sm:gap-4">
+        <div className="max-w-7xl mx-auto h-full px-1.5 sm:px-5 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:gap-4">
           {/* Left: Brand & Left Menu Toggle */}
           <button
             type="button"
@@ -152,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'Stop recording court-timestamped video'
                   : 'Record video with burned-in court timestamps'
               }
-              className={`inline-flex items-center gap-1 sm:gap-1.5 min-h-[40px] px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 min-h-[40px] px-1.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
                 isVideoRec
                   ? 'bg-red-600 hover:bg-red-700 text-white shadow-sm ring-2 ring-red-300'
                   : highContrast
@@ -192,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'Stop recording timestamped court audio'
                   : 'Record audio-only evidence with court timestamps'
               }
-              className={`inline-flex items-center gap-1 sm:gap-1.5 min-h-[40px] px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 min-h-[40px] px-1.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
                 isAudioRec
                   ? 'bg-red-600 hover:bg-red-700 text-white shadow-sm ring-2 ring-red-300'
                   : highContrast
@@ -234,7 +234,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="sr-only peer"
                 />
                 <span
-                  className={`inline-flex items-center justify-center min-h-[40px] px-1 sm:px-2.5 rounded-lg text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors ${
+                  className={`inline-flex items-center justify-center min-h-[40px] px-1.5 sm:px-2.5 rounded-lg text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors ${
                     highContrast
                       ? 'text-yellow-200 peer-checked:bg-yellow-400 peer-checked:text-black'
                       : 'text-slate-600 hover:text-slate-900 peer-checked:bg-white peer-checked:text-blue-700 peer-checked:shadow-xs'
@@ -253,7 +253,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="sr-only peer"
                 />
                 <span
-                  className={`inline-flex items-center justify-center min-h-[40px] px-1 sm:px-2.5 rounded-lg text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors ${
+                  className={`inline-flex items-center justify-center min-h-[40px] px-1.5 sm:px-2.5 rounded-lg text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors ${
                     highContrast
                       ? 'text-yellow-200 peer-checked:bg-yellow-400 peer-checked:text-black'
                       : 'text-slate-600 hover:text-slate-900 peer-checked:bg-white peer-checked:text-blue-700 peer-checked:shadow-xs'

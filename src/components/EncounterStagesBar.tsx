@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { ArrowRight, Layers, ShieldAlert } from 'lucide-react';
-import type { EncounterStageId } from '../types';
+import type { EncounterStageId, LanguageCode } from '../types';
 import { ENCOUNTER_STAGES } from '../data/encounterStages';
+import { I18N } from '../data/languages';
 import { getItemPlaybackStatus, useTtsPlayback } from '../hooks/useTtsPlayback';
 import { SpeakPauseButton } from './SpeakPauseButton';
 
 interface EncounterStagesBarProps {
+  readingLang?: LanguageCode;
   highContrast: boolean;
   defaultOpenStage?: EncounterStageId | null;
   onToggleSpeak: (cardId: string, text: string, forceEnglish?: boolean) => void;
@@ -13,6 +15,7 @@ interface EncounterStagesBarProps {
 }
 
 export const EncounterStagesBar: React.FC<EncounterStagesBarProps> = ({
+  readingLang = 'en',
   highContrast,
   defaultOpenStage = null,
   onToggleSpeak,
@@ -20,6 +23,7 @@ export const EncounterStagesBar: React.FC<EncounterStagesBarProps> = ({
 }) => {
   const [activeStageId, setActiveStageId] = useState<EncounterStageId | null>(defaultOpenStage);
   const playbackSnap = useTtsPlayback();
+  const dict = I18N[readingLang] || I18N.en;
 
   const selectedStage = ENCOUNTER_STAGES.find((s) => s.id === activeStageId) || null;
 
@@ -44,10 +48,10 @@ export const EncounterStagesBar: React.FC<EncounterStagesBarProps> = ({
           />
           <div>
             <h3 className="text-sm sm:text-base font-extrabold leading-snug">
-              5 Police Encounter Stages
+              {dict.stages_heading}
             </h3>
             <p className={`text-xs ${highContrast ? 'text-yellow-100' : 'text-slate-600'}`}>
-              Tap a stage to check legal threshold, whether you can leave, and next step.
+              {dict.stages_sub}
             </p>
           </div>
         </div>
@@ -190,19 +194,19 @@ export const EncounterStagesBar: React.FC<EncounterStagesBarProps> = ({
           >
             <div className="p-2.5">
               <div className="font-extrabold uppercase tracking-wide text-[10px] opacity-75">
-                Legal Standard
+                {dict.stages_legal_std}
               </div>
               <div className="font-bold mt-0.5 leading-snug">{selectedStage.threshold}</div>
             </div>
             <div className="p-2.5">
               <div className="font-extrabold uppercase tracking-wide text-[10px] opacity-75">
-                Can You Leave?
+                {dict.stages_can_leave}
               </div>
               <div className="font-bold mt-0.5 leading-snug">{selectedStage.canLeave}</div>
             </div>
             <div className="p-2.5">
               <div className="font-extrabold uppercase tracking-wide text-[10px] opacity-75">
-                Identification Rule
+                {dict.stages_id_rule}
               </div>
               <div className="font-bold mt-0.5 leading-snug">{selectedStage.mustIdRule}</div>
             </div>

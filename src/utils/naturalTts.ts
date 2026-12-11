@@ -6,6 +6,7 @@ import type {
   TtsTraceStage,
 } from '../types';
 import bundledManifest from '../data/ttsManifest.json';
+import { markBackendApiUnavailable, shouldSkipBackendApi } from './staticHost';
 import {
   buildNaturalSpokenScript,
   encodeFloat32ToWavBuffer,
@@ -238,10 +239,20 @@ export function isValidMp3Buffer(bytes: Uint8Array): boolean {
   return hasId3 || hasMpegSync;
 }
 
-export function inferAudioMimeType(fileOrContentType = ''): string {
-  const lower = fileOrContentType.toLowerCase();
-  if (lower.includes('.mp3') || lower.includes('audio/mpeg')) return 'audio/mpeg';
-  if (lower.includes('.m4a') || lower.includes('audio/mp4')) return 'audio/mp4';
+export function inferAudioMimeType(fileOrContentType = '', fallbackPath = ''): string {
+  const lower = `${fileOrContentType} ${fallbackPath}`.toLowerCase();
+  if (
+    lower.includes('.mp3') ||
+    lower.includes('audio/mpeg') ||
+    lower.includes('audio/mp3') ||
+    lower.includes('audio/x-mp3') ||
+    lower.includes('audio/x-mpeg')
+  ) {
+    return 'audio/mpeg';
+  }
+  if (lower.includes('.m4a') || lower.includes('audio/mp4') || lower.includes('audio/x-m4a')) {
+    return 'audio/mp4';
+  }
   if (lower.includes('.ogg') || lower.includes('audio/ogg')) return 'audio/ogg';
   if (lower.includes('.opus') || lower.includes('audio/opus')) return 'audio/opus';
   if (lower.includes('.webm') || lower.includes('audio/webm')) return 'audio/webm';
@@ -361,15 +372,21 @@ function recordTrace(entry: TtsTraceEntry, isPii = false): void {
       `[DFTP TTS Trace ${localEntry.traceId}] stage=${localEntry.stage} error=${localEntry.error || localEntry.detail}`
     );
     const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-    if (!isPii && !isOffline && typeof fetch === 'function') {
+    if (!isPii && !isOffline && !shouldSkipBackendApi() && typeof fetch === 'function') {
       const networkPayload = buildSanitizedNetworkTrace(localEntry);
       fetch('/api/tts/trace', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(networkPayload),
-      }).catch(() => {
-        // Static/GitHub Pages or offline mode
-      });
+      })
+        .then((res) => {
+          if (res.status === 404 || res.status === 405) {
+            markBackendApiUnavailable();
+          }
+        })
+        .catch(() => {
+          // Static/GitHub Pages or offline mode
+        });
     }
   }
 }
@@ -552,14 +569,49 @@ export async function resumeNaturalSpeech(): Promise<boolean> {
   return false;
 }
 
+function extractTtsCacheNormalizedPath(rawUrl: string): string | null {
+  if (!rawUrl) return null;
+  let pathname = rawUrl;
+  try {
+    pathname = new URL(
+      rawUrl,
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : 'https://localhost'
+    ).pathname;
+  } catch {
+    pathname = rawUrl.split(/[?#]/)[0];
+  }
+  const match = pathname.match(/(\/tts-cache\/[^?#]+)$/i);
+  return match ? match[1] : null;
+}
+
 async function hasCachedUrlInCaches(
   cacheList: Cache[],
   relPath: string
 ): Promise<boolean> {
   const targetUrl = resolveStaticAssetUrl(relPath);
+  const normalizedTarget = `/${relPath.replace(/^\/+/, '')}`.toLowerCase();
   for (const cache of cacheList) {
-    const match = await cache.match(targetUrl);
-    if (match) return true;
+    try {
+      const match =
+        (await cache.match(targetUrl, { ignoreSearch: true })) ||
+        (await cache.match(targetUrl));
+      if (match) return true;
+      if (typeof cache.keys === 'function') {
+        const reqs = await cache.keys();
+        if (
+          reqs.some((r) => {
+            const p = extractTtsCacheNormalizedPath(r.url);
+            return p !== null && p.toLowerCase() === normalizedTarget;
+          })
+        ) {
+          return true;
+        }
+      }
+    } catch {
+      // Ignore cache lookup failure
+    }
   }
   return false;
 }
@@ -592,9 +644,9 @@ export async function inspectStaticTtsCacheState(): Promise<TtsCacheSyncSnapshot
     for (const cache of openCaches) {
       const reqs = await cache.keys();
       for (const req of reqs) {
-        const match = req.url.match(/(\/tts-cache\/[^?#]+)$/i);
-        if (match) {
-          cachedPaths.add(match[1]);
+        const normalized = extractTtsCacheNormalizedPath(req.url);
+        if (normalized) {
+          cachedPaths.add(normalized);
         }
       }
     }
@@ -604,6 +656,7 @@ export async function inspectStaticTtsCacheState(): Promise<TtsCacheSyncSnapshot
       const normalizedPath = `/${entry.file.replace(/^\/+/, '')}`;
       if (cachedPaths.has(normalizedPath)) {
         cachedCount++;
+        prewarmedStaticKeys.add(entry.key);
       }
     }
 
@@ -659,7 +712,7 @@ export async function prewarmStaticTtsCache(
     const cacheKeys = await caches.keys();
     const precaches = await Promise.all(
       cacheKeys
-        .filter((k) => k === CACHE_NAME || k.includes('workbox-precache'))
+        .filter((k) => k === CACHE_NAME || k.includes('dftp-tts-audio') || k.includes('workbox-precache'))
         .map((k) => caches.open(k))
     );
 
@@ -713,7 +766,7 @@ export async function prewarmStaticTtsCache(
             continue;
           }
           const bytes = new Uint8Array(await res.arrayBuffer());
-          const mimeType = inferAudioMimeType(res.headers.get('content-type') || entry.file);
+          const mimeType = inferAudioMimeType(res.headers.get('content-type') || '', entry.file);
           if (!isValidAudioBuffer(bytes, mimeType)) {
             failedCount++;
             continue;
@@ -784,25 +837,38 @@ async function readFromBrowserCache(key: string, preferredRelPath?: string): Pro
   );
 
   try {
-    const cache = await caches.open(CACHE_NAME);
-    for (const relPath of candidateRelPaths) {
-      const cacheUrl = resolveStaticAssetUrl(relPath);
-      const match = await cache.match(cacheUrl);
-      if (!match) continue;
-      const contentType = (match.headers.get('content-type') || '').toLowerCase();
-      if (contentType && !contentType.includes('audio') && !contentType.includes('octet-stream')) {
-        await cache.delete(cacheUrl);
-        continue;
+    const allKeys = typeof caches.keys === 'function' ? await caches.keys() : [CACHE_NAME];
+    const targetCacheNames = Array.from(
+      new Set([
+        CACHE_NAME,
+        ...allKeys.filter((k) => k.includes('dftp-tts-audio') || k.includes('workbox-precache')),
+      ])
+    );
+
+    for (const cacheName of targetCacheNames) {
+      const cache = await caches.open(cacheName);
+      const isPrimary = cacheName === CACHE_NAME;
+      for (const relPath of candidateRelPaths) {
+        const cacheUrl = resolveStaticAssetUrl(relPath);
+        const match =
+          (await cache.match(cacheUrl, { ignoreSearch: true })) ||
+          (await cache.match(cacheUrl));
+        if (!match) continue;
+        const contentType = (match.headers.get('content-type') || '').toLowerCase();
+        if (contentType && !contentType.includes('audio') && !contentType.includes('octet-stream')) {
+          if (isPrimary) await cache.delete(cacheUrl);
+          continue;
+        }
+        const bytes = new Uint8Array(await match.arrayBuffer());
+        const mimeType = inferAudioMimeType(contentType, relPath);
+        if (!isValidAudioBuffer(bytes, mimeType)) {
+          if (isPrimary) await cache.delete(cacheUrl);
+          continue;
+        }
+        const blob = new Blob([bytes], { type: mimeType });
+        memoryAudioCache.set(key, blob);
+        return blob;
       }
-      const bytes = new Uint8Array(await match.arrayBuffer());
-      const mimeType = inferAudioMimeType(contentType || relPath);
-      if (!isValidAudioBuffer(bytes, mimeType)) {
-        await cache.delete(cacheUrl);
-        continue;
-      }
-      const blob = new Blob([bytes], { type: mimeType });
-      memoryAudioCache.set(key, blob);
-      return blob;
     }
   } catch {
     // Cache Storage unavailable
@@ -1252,7 +1318,7 @@ export async function speakNaturalSpeech(
             throw new Error(`Unexpected content-type "${contentType}" for ${url}`);
           }
           const bytes = new Uint8Array(await res.arrayBuffer());
-          const mimeType = inferAudioMimeType(contentType || manifestEntry.file);
+          const mimeType = inferAudioMimeType(contentType, manifestEntry.file);
           if (!isValidAudioBuffer(bytes, mimeType)) {
             throw new Error(`Invalid static audio header (${mimeType})`);
           }
@@ -1352,10 +1418,10 @@ export async function speakNaturalSpeech(
   }
 
   // Tier 3: Backend Express Local AI / macOS Neural Audio API (POST /api/tts/synthesize)
-  // Never transmit PII payloads to remote/backend APIs, and short-circuit immediately when offline.
+  // Never transmit PII payloads to remote/backend APIs, and short-circuit immediately when offline or statically hosted.
   let backendUnavailable = false;
   const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-  if (isPii || isOffline || typeof fetch !== 'function') {
+  if (isPii || isOffline || shouldSkipBackendApi() || typeof fetch !== 'function') {
     backendUnavailable = true;
   } else {
     const t0 = performance.now();
@@ -1385,9 +1451,13 @@ export async function speakNaturalSpeech(
             !res.ok ||
             (!contentType.includes('audio/wav') &&
               !contentType.includes('audio/mpeg') &&
+              !contentType.includes('audio/mp3') &&
               !contentType.includes('audio/mp4') &&
               !contentType.includes('audio/ogg'))
           ) {
+            if (res.status === 404 || res.status === 405) {
+              markBackendApiUnavailable();
+            }
             const err = new Error(
               `No backend audio response (${res.status}, ${contentType || 'unknown'})`
             ) as Error & { status?: number };

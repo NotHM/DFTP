@@ -14,7 +14,7 @@ import { I18N, LANGUAGES } from '../data/languages';
 import bundledManifest from '../data/ttsManifest.json';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { useTtsCacheSync } from '../hooks/useTtsCacheSync';
-import { prewarmStaticTtsCache } from '../utils/naturalTts';
+import { inspectStaticTtsCacheState, prewarmStaticTtsCache } from '../utils/naturalTts';
 import { PWAInstallButton } from './PWAInstallButton';
 import { OfflineVoiceCacheNotice } from './TtsPlaybackStatusBanner';
 
@@ -124,6 +124,7 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
     };
 
     void inspectOfflineReadiness();
+    void inspectStaticTtsCacheState();
     return () => {
       active = false;
     };
@@ -179,16 +180,16 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
       <aside
         ref={asideRef}
         tabIndex={-1}
-        className={`relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto flex flex-col justify-between p-4 sm:p-5 shadow-2xl border-e transition-colors ${
+        className={`relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto flex flex-col justify-between p-3.5 sm:p-4 shadow-2xl border-e transition-colors ${
           highContrast
             ? 'bg-black border-yellow-400 text-yellow-300'
             : 'bg-white border-slate-200 text-slate-900'
         }`}
       >
-        <div className="space-y-5">
+        <div className="space-y-3.5">
           {/* Drawer Header */}
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-yellow-400/30">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-yellow-400/30">
+            <div className="flex items-center gap-2 min-w-0">
               <span
                 aria-hidden="true"
                 className={`w-8 h-8 rounded-lg inline-flex items-center justify-center text-base leading-none shrink-0 ${
@@ -197,14 +198,14 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
               >
                 🛡️
               </span>
-              <div>
+              <div className="min-w-0">
                 <div className="text-base font-extrabold tracking-tight leading-none">DFTP</div>
                 <div
-                  className={`text-[11px] font-semibold mt-0.5 ${
+                  className={`text-[11px] font-semibold mt-0.5 truncate ${
                     highContrast ? 'text-yellow-200' : 'text-slate-500'
                   }`}
                 >
-                  Workspace &amp; Accessibility
+                  {dict.drawer_workspace_sub}
                 </div>
               </div>
             </div>
@@ -247,6 +248,7 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
             cacheSync={cacheSync}
             isOnline={isOnline}
             highContrast={highContrast}
+            stacked
             onSyncAll={() => void prewarmStaticTtsCache({ force: false, concurrency: 4 })}
           />
 
@@ -256,43 +258,43 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
               type="button"
               data-testid="drawer-real-rights-btn"
               onClick={() => handleNavigate('questioning')}
-              className={`w-full inline-flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-extrabold border-2 transition-colors ${
+              className={`w-full inline-flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition-colors ${
                 highContrast
                   ? 'bg-yellow-400 text-black border-yellow-400 hover:bg-yellow-300'
                   : 'bg-blue-700 hover:bg-blue-800 text-white border-blue-950 shadow-sm'
               }`}
             >
-              <span className="text-left leading-snug">
-                Switch to Real Know Your Rights Mode
+              <span className="text-start leading-snug">
+                {dict.mode_switch_real}
               </span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
             </button>
           ) : (
             <button
               type="button"
               data-testid="drawer-april-fools-btn"
               onClick={() => handleNavigate('april_fools')}
-              className={`w-full inline-flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-extrabold border-2 transition-colors ${
+              className={`w-full inline-flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition-colors ${
                 highContrast
                   ? 'bg-neutral-900 text-yellow-300 border-yellow-400 hover:bg-neutral-800'
                   : 'bg-lime-300 hover:bg-lime-400 text-slate-950 border-slate-950 shadow-[2px_2px_0px_#020617]'
               }`}
             >
-              <span className="text-left leading-snug">
-                DE FUND™ April 1 Parody Site
+              <span className="text-start leading-snug">
+                {dict.mode_switch_af}
               </span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
             </button>
           )}
 
           {/* Active Profile & Settings */}
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <div
               className={`text-[11px] font-extrabold uppercase tracking-wider ${
                 highContrast ? 'text-yellow-200' : 'text-slate-500'
               }`}
             >
-              Active Profile &amp; Preferences
+              {dict.drawer_profile_section}
             </div>
 
             <button
@@ -303,7 +305,7 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
               }}
               data-testid="drawer-profile-switcher"
               title="Switch active user profile"
-              className={`w-full inline-flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+              className={`w-full inline-flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
                 highContrast
                   ? 'bg-neutral-950 border border-yellow-400 text-yellow-300 hover:bg-neutral-900'
                   : 'bg-slate-100 hover:bg-slate-200 text-slate-900'
@@ -313,14 +315,14 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
                 <UserCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">{activeProfile.label}</span>
               </span>
-              <span className="text-[11px] opacity-75 shrink-0">Switch</span>
+              <span className="text-[11px] opacity-75 shrink-0">{dict.drawer_switch_btn}</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleNavigate('settings')}
               data-testid="drawer-settings-btn"
-              className={`w-full inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+              className={`w-full inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
                 activeTab === 'settings'
                   ? highContrast
                     ? 'bg-yellow-400 text-black'
@@ -336,13 +338,13 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
           </div>
 
           {/* Language & Display */}
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             <div
               className={`text-[11px] font-extrabold uppercase tracking-wider ${
                 highContrast ? 'text-yellow-200' : 'text-slate-500'
               }`}
             >
-              Language &amp; Display
+              {dict.drawer_lang_display}
             </div>
 
             <div className="relative flex items-center">
@@ -360,7 +362,7 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
                 value={readingLang}
                 onChange={(e) => onChangeLanguage(e.target.value as LanguageCode)}
                 title="Switch reading language (TTS defaults to English)"
-                className={`w-full min-h-[44px] ps-9 pe-3 py-2 rounded-xl text-xs font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600 ${
+                className={`w-full min-h-[42px] ps-9 pe-3 py-2 rounded-xl text-xs font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600 ${
                   highContrast
                     ? 'bg-black border border-yellow-400 text-yellow-300'
                     : 'bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800'
@@ -376,7 +378,7 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
 
             {readingLang !== 'en' && (
               <div
-                className={`rounded-xl px-3 py-2.5 border space-y-1.5 text-xs font-bold ${
+                className={`rounded-xl px-3 py-2 border space-y-1 text-xs font-bold ${
                   highContrast
                     ? 'bg-neutral-950 border-yellow-400 text-yellow-300'
                     : 'bg-blue-50 border-blue-200 text-blue-950'
@@ -393,7 +395,7 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
                     highContrast ? 'text-white' : 'text-blue-700'
                   }`}
                 >
-                  Switch to English
+                  {dict.drawer_switch_to_en}
                 </button>
               </div>
             )}
@@ -402,8 +404,9 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
               type="button"
               onClick={onToggleContrast}
               aria-pressed={highContrast}
+              aria-label={`${dict.btn_contrast}: ${highContrast ? 'ON' : 'OFF'}`}
               data-testid="drawer-contrast-btn"
-              className={`w-full inline-flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+              className={`w-full inline-flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
                 highContrast
                   ? 'bg-yellow-400 text-black border-2 border-yellow-400'
                   : 'bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800'
@@ -413,13 +416,23 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
                 <Contrast className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{dict.btn_contrast}</span>
               </span>
-              <span className="text-[11px] font-extrabold">{highContrast ? 'ON' : 'OFF'}</span>
+              {' '}
+              <span
+                dir="ltr"
+                className={`px-2 py-0.5 rounded-md text-[11px] font-extrabold shrink-0 ${
+                  highContrast
+                    ? 'bg-black text-yellow-400'
+                    : 'bg-white border border-slate-300 text-slate-700'
+                }`}
+              >
+                {highContrast ? 'ON' : 'OFF'}
+              </span>
             </button>
           </div>
         </div>
 
         {/* Bottom PWA Install Action */}
-        <div className="pt-4 mt-5 border-t border-slate-200/70 dark:border-yellow-400/30">
+        <div className="pt-3 mt-3 border-t border-slate-200/70 dark:border-yellow-400/30">
           <PWAInstallButton highContrast={highContrast} variant="compact" />
         </div>
       </aside>

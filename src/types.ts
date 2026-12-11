@@ -77,7 +77,14 @@ export interface LawyerListing {
   distanceMiles?: number;
   lat: number;
   lon: number;
-  source: 'OpenStreetMap Nominatim' | 'Komoot Photon OSM';
+  source:
+    | 'OpenStreetMap Nominatim'
+    | 'Komoot Photon OSM'
+    | 'Bundled 50-State Directory'
+    | 'State Bar Directory'
+    | 'DOJ EOIR'
+    | 'ImmigrationLawHelp.org'
+    | (string & {});
 }
 
 export interface FreeLegalDirectory {

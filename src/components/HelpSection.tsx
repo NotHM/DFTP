@@ -39,6 +39,11 @@ import {
   mapJurisdictionToStateCode,
   US_STATES,
 } from '../utils/logic';
+import {
+  markBackendApiUnavailable,
+  searchBundledLegalDirectory,
+  shouldSkipBackendApi,
+} from '../utils/staticHost';
 
 const CITY_POLICY_CACHE = crawledCityPoliciesRaw as unknown as CityPolicyCache;
 
@@ -184,6 +189,7 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [usingBundledSearch, setUsingBundledSearch] = useState(false);
   const [data, setData] = useState<LawyerSearchResponse | null>(null);
   const [stateDirectory, setStateDirectory] = useState<StateDirectoryResponse>(
     () => crawledDirectoryFallback as StateDirectoryResponse
@@ -198,10 +204,14 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
   }, [initialCategory, initialCategorySeq]);
 
   useEffect(() => {
-    if (!isOnline) return;
+    if (!isOnline || shouldSkipBackendApi()) return;
     let active = true;
     fetch('/api/state-directory')
       .then((res) => {
+        if (res.status === 404 || res.status === 405) {
+          markBackendApiUnavailable();
+          return null;
+        }
         const ct = res.headers.get('content-type') || '';
         return res.ok && ct.includes('application/json') ? res.json() : null;
       })
@@ -215,6 +225,10 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
       });
     fetch('/api/legal-plans')
       .then((res) => {
+        if (res.status === 404 || res.status === 405) {
+          markBackendApiUnavailable();
+          return null;
+        }
         const ct = res.headers.get('content-type') || '';
         return res.ok && ct.includes('application/json') ? res.json() : null;
       })
@@ -239,18 +253,48 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
       nextCategory?: PracticeArea;
       query?: string;
     }) => {
+      const cat = opts.nextCategory ?? category;
+      const loc = opts.location ?? locationInput;
+      const q = opts.query ?? keywordInput;
+
+      const executeBundledSearch = async () => {
+        const bundled = await searchBundledLegalDirectory({
+          location: loc,
+          lat: opts.lat,
+          lon: opts.lon,
+          category: cat,
+          query: q,
+          isOnline,
+          fallbackStateCode: selectedStateCode || mapJurisdictionToStateCode(jurisdiction),
+          stateDirectory,
+          cityPolicies: CITY_POLICY_CACHE,
+          freeDirectories: OFFLINE_FREE_DIRECTORIES,
+        });
+        setUsingBundledSearch(true);
+        setErrorMsg(null);
+        setData(bundled);
+        if (bundled.resolvedStateCode) {
+          setSelectedStateCode(bundled.resolvedStateCode);
+        }
+        if (opts.lat !== undefined && bundled.locationLabel) {
+          setLocationInput(bundled.locationLabel);
+        }
+      };
+
       if (!isOnline) {
         setErrorMsg(null);
         onShowToast(dict.help_offline_notice);
         return;
       }
-      const cat = opts.nextCategory ?? category;
-      const loc = opts.location ?? locationInput;
-      const q = opts.query ?? keywordInput;
 
       setIsLoading(true);
       setErrorMsg(null);
       try {
+        if (shouldSkipBackendApi()) {
+          await executeBundledSearch();
+          return;
+        }
+
         const params = new URLSearchParams();
         params.set('category', cat);
         if (q.trim()) params.set('query', q.trim());
@@ -263,11 +307,14 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
 
         const res = await fetch(`/api/lawyers/search?${params.toString()}`);
         const ct = res.headers.get('content-type') || '';
-        if (!ct.includes('application/json')) {
-          throw new Error('NON_JSON_RESPONSE');
+        if (res.status === 404 || res.status === 405 || !ct.includes('application/json')) {
+          markBackendApiUnavailable();
+          await executeBundledSearch();
+          return;
         }
         const json = await res.json();
         if (!res.ok) {
+          setUsingBundledSearch(false);
           setErrorMsg(json.error || 'Could not load legal directories.');
           if (Array.isArray(json.freeDirectories)) {
             setData((prev) =>
@@ -278,6 +325,7 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
           }
           return;
         }
+        setUsingBundledSearch(false);
         setData(json as LawyerSearchResponse);
         const detectedState = findUsStateCode(json.locationLabel);
         if (detectedState) {
@@ -287,6 +335,7 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
           setLocationInput(json.locationLabel);
         }
       } catch {
+        setUsingBundledSearch(false);
         setErrorMsg(
           isOnline
             ? 'Unable to reach the free legal directory APIs right now. Use the bundled 50-state & free national directories below.'
@@ -296,7 +345,17 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
         setIsLoading(false);
       }
     },
-    [category, dict.help_offline_notice, isOnline, keywordInput, locationInput, onShowToast]
+    [
+      category,
+      dict.help_offline_notice,
+      isOnline,
+      jurisdiction,
+      keywordInput,
+      locationInput,
+      onShowToast,
+      selectedStateCode,
+      stateDirectory,
+    ]
   );
 
   useEffect(() => {
@@ -578,8 +637,17 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
 
             {data && (
               <span className={`text-xs font-semibold ${highContrast ? 'text-yellow-200' : 'text-slate-500'}`}>
-                Showing {results.length} crowdsourced public directory listing{results.length === 1 ? '' : 's'} near{' '}
-                <strong>{data.locationLabel}</strong> ({dict.osm_unverified_notice})
+                Showing {results.length}{' '}
+                {usingBundledSearch
+                  ? 'bundled state & public legal directory'
+                  : 'crowdsourced public directory'}{' '}
+                listing{results.length === 1 ? '' : 's'} near{' '}
+                <strong>{data.locationLabel}</strong>{' '}
+                (
+                {usingBundledSearch
+                  ? 'static offline-ready directory — confirm bar status & hours directly'
+                  : dict.osm_unverified_notice}
+                )
               </span>
             )}
           </div>
@@ -594,7 +662,16 @@ export const HelpSection: React.FC<HelpSectionProps> = ({
               : 'bg-amber-50 border-amber-200 text-amber-950'
           }`}
         >
-          Few offices in <strong>{data.locationLabel}</strong> explicitly tag that specialty in OpenStreetMap, so nearby general law offices are shown below—call to confirm representation or check the free public defender directories at the bottom.
+          {usingBundledSearch ? (
+            <>
+              Showing statewide bar referral, public defender, and civil rights offices for{' '}
+              <strong>{data.locationLabel}</strong> — use the State Bar referral link or national directories below to filter by specialty.
+            </>
+          ) : (
+            <>
+              Few offices in <strong>{data.locationLabel}</strong> explicitly tag that specialty in OpenStreetMap, so nearby general law offices are shown below—call to confirm representation or check the free public defender directories at the bottom.
+            </>
+          )}
         </div>
       )}
 

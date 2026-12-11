@@ -16,7 +16,7 @@ import type {
   UserProfile,
 } from './types';
 import { FLASHCARDS, IMMIGRANT_CARDS } from './data/flashcards';
-import { LANGUAGES } from './data/languages';
+import { I18N, LANGUAGES } from './data/languages';
 import { MODE_METADATA } from './data/profiles';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { useCourtCamera } from './hooks/useCourtCamera';
@@ -162,6 +162,7 @@ export default function App() {
     profiles.find((p) => p.id === activeProfileId) || profiles[0];
 
   const langDir = LANGUAGES[prefs.readingLang]?.dir || 'ltr';
+  const appDict = I18N[prefs.readingLang] || I18N.en;
 
   useEffect(() => {
     savePersistedState({ profiles, activeProfileId, prefs, customLaws });
@@ -207,7 +208,8 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('dir', langDir);
-  }, [langDir]);
+    document.documentElement.setAttribute('lang', prefs.readingLang || 'en');
+  }, [langDir, prefs.readingLang]);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -835,7 +837,7 @@ export default function App() {
                   CIRCUS / APRIL 1 EDITION
                 </span>
                 {' · '}
-                <span>Need real legal cards or custody protection?</span>
+                <span>{appDict.mode_af_prompt}</span>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
@@ -848,8 +850,8 @@ export default function App() {
                       : 'bg-blue-700 text-white border-slate-950 hover:bg-blue-800 shadow-[2px_2px_0px_#020617]'
                   }`}
                 >
-                  <span>Real Know Your Rights Mode</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{appDict.mode_switch_real}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -861,7 +863,7 @@ export default function App() {
                   }`}
                 >
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Detained SOS</span>
+                  <span>{appDict.nav_detained} SOS</span>
                 </button>
               </div>
             </div>
@@ -875,7 +877,7 @@ export default function App() {
             }`}
           >
             <span className="text-xs font-extrabold">
-              Real Know Your Rights Mode Active
+              {appDict.mode_real_active}
             </span>
             <button
               type="button"
@@ -888,7 +890,7 @@ export default function App() {
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>April 1 De Fund™ Joke Site</span>
+              <span>{appDict.mode_switch_af}</span>
             </button>
           </div>
         )}
@@ -1152,7 +1154,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="pointer-events-none fixed bottom-18 lg:bottom-6 inset-x-4 flex justify-center z-50"
+          className={`pointer-events-none fixed inset-x-4 flex justify-center z-[60] ${
+            modalPayload ? 'top-16 sm:top-20' : 'bottom-18 lg:bottom-6'
+          }`}
         >
           <div className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl border border-white/15 max-w-[min(92vw,28rem)] text-center leading-snug break-words">
             {toastMessage}

@@ -37,6 +37,7 @@ import {
   validateCustomLawInput,
   type LawPresetType,
 } from '../utils/logic';
+import { markBackendApiUnavailable, shouldSkipBackendApi } from '../utils/staticHost';
 import { SpeakPauseButton } from './SpeakPauseButton';
 
 interface LawsSectionProps {
@@ -115,6 +116,7 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
   const [customTopic, setCustomTopic] = useState<LawTopic>('force');
   const [customTitle, setCustomTitle] = useState('');
   const [customQuote, setCustomQuote] = useState('');
+  const [gpsStatusNotice, setGpsStatusNotice] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   const dict = I18N[readingLang] || I18N.en;
@@ -179,6 +181,7 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
   };
 
   const handleSelectCity = (nextKey: string) => {
+    setGpsStatusNotice(null);
     onSelectCityKey(nextKey);
     const city = CITY_POLICY_CACHE.cities[nextKey];
     if (city) {
@@ -188,8 +191,11 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
   };
 
   const handleDetectLocation = () => {
+    setGpsStatusNotice(null);
     if (!navigator.geolocation) {
-      onShowToast('Geolocation unavailable — select your city or state capital from the dropdown.');
+      const msg = 'Geolocation unavailable — select your city or state capital from the dropdown.';
+      setGpsStatusNotice(msg);
+      onShowToast(msg);
       return;
     }
     setIsLocating(true);
@@ -200,14 +206,18 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
           const lon = pos.coords.longitude;
           let matchedCity: CityPolicyRecord | null = null;
           const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
-          if (online) {
+          if (online && !shouldSkipBackendApi()) {
             try {
               const res = await fetch(`/api/policies?lat=${lat}&lon=${lon}`);
-              const ct = res.headers.get('content-type') || '';
-              if (res.ok && ct.includes('application/json')) {
-                const json = await res.json();
-                if (json?.selectedCity?.key) {
-                  matchedCity = json.selectedCity as CityPolicyRecord;
+              if (res.status === 404 || res.status === 405) {
+                markBackendApiUnavailable();
+              } else {
+                const ct = res.headers.get('content-type') || '';
+                if (res.ok && ct.includes('application/json')) {
+                  const json = await res.json();
+                  if (json?.selectedCity?.key) {
+                    matchedCity = json.selectedCity as CityPolicyRecord;
+                  }
                 }
               }
             } catch {
@@ -225,9 +235,9 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
             onSelectCityKey(matchedCity.key);
             onChangeJurisdiction(mapStateToLegacyJurisdiction(matchedCity.stateCode));
             setLocation(`${matchedCity.cityName}, ${matchedCity.stateCode}`);
-            onShowToast(
-              `Location matched: ${matchedCity.cityName}, ${matchedCity.stateCode} (${matchedCity.departmentName})`
-            );
+            const msg = `Location matched: ${matchedCity.cityName}, ${matchedCity.stateCode} (${matchedCity.departmentName})`;
+            setGpsStatusNotice(msg);
+            onShowToast(msg);
           }
         } finally {
           setIsLocating(false);
@@ -235,7 +245,10 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
       },
       () => {
         setIsLocating(false);
-        onShowToast('Location permission denied — choose a city manually.');
+        const msg =
+          'Location permission denied or unavailable — choose a city manually from the dropdown.';
+        setGpsStatusNotice(msg);
+        onShowToast(msg);
       },
       { enableHighAccuracy: false, timeout: 8000 }
     );
@@ -381,7 +394,7 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
         }`}
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <label
                 htmlFor="law-jurisdiction"
@@ -436,9 +449,20 @@ export const LawsSection: React.FC<LawsSectionProps> = ({
                 ))}
               </optgroup>
             </select>
+            {gpsStatusNotice && (
+              <p
+                role="status"
+                data-testid="laws-gps-status-notice"
+                className={`mt-1.5 text-xs font-semibold ${
+                  highContrast ? 'text-yellow-300' : 'text-blue-800'
+                }`}
+              >
+                {gpsStatusNotice}
+              </p>
+            )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="law-topic"
               className={`block text-xs font-extrabold uppercase tracking-wider mb-1.5 md:min-h-[40px] md:flex md:items-center ${

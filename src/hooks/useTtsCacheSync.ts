@@ -22,9 +22,20 @@ export function useTtsCacheSync(autoPrewarmIdle = false): TtsCacheSyncSnapshot {
     let active = true;
     void inspectStaticTtsCacheState();
 
+    const onSwChange = () => {
+      if (active) void inspectStaticTtsCacheState();
+    };
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.ready?.then(onSwChange).catch(() => {});
+      navigator.serviceWorker.addEventListener?.('controllerchange', onSwChange);
+    }
+
     if (!autoPrewarmIdle || typeof window === 'undefined') {
       return () => {
         active = false;
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.removeEventListener?.('controllerchange', onSwChange);
+        }
       };
     }
 
@@ -37,6 +48,9 @@ export function useTtsCacheSync(autoPrewarmIdle = false): TtsCacheSyncSnapshot {
     return () => {
       active = false;
       window.clearTimeout(timer);
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener?.('controllerchange', onSwChange);
+      }
     };
   }, [autoPrewarmIdle]);
 

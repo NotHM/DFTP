@@ -28,6 +28,11 @@ import {
   parseFamilyPhoneList,
   resolveNearestAddressOffline,
 } from '../utils/arrestedProtocol';
+import {
+  markBackendApiUnavailable,
+  reverseGeocodePublic,
+  shouldSkipBackendApi,
+} from '../utils/staticHost';
 import { copyTextSafely } from '../utils/storage';
 import { SpeakPauseButton } from './SpeakPauseButton';
 import { getItemPlaybackStatus, useTtsPlayback } from '../hooks/useTtsPlayback';
@@ -103,10 +108,43 @@ export const ArrestedProtocolPanel: React.FC<ArrestedProtocolPanelProps> = ({
       if (!isOnline || typeof fetch !== 'function') {
         return offlineFix;
       }
+      if (shouldSkipBackendApi()) {
+        const publicRev = await reverseGeocodePublic(lat, lon);
+        if (!publicRev?.formattedAddress) return offlineFix;
+        return {
+          lat,
+          lon,
+          streetAddress: publicRev.streetAddress || offlineFix.streetAddress,
+          city: publicRev.city || offlineFix.city,
+          stateCode: publicRev.stateCode || offlineFix.stateCode,
+          formattedAddress: publicRev.formattedAddress,
+          mapsUrl: publicRev.mapsUrl || offlineFix.mapsUrl,
+          capturedAtIso: new Date().toISOString(),
+          source: publicRev.source || 'OpenStreetMap Photon',
+        };
+      }
       try {
         const res = await fetch(`/api/reverse-geocode?lat=${lat}&lon=${lon}`, {
           signal: AbortSignal.timeout(4500),
         });
+        if (res.status === 404 || res.status === 405) {
+          markBackendApiUnavailable();
+          const publicRev = await reverseGeocodePublic(lat, lon);
+          if (publicRev?.formattedAddress) {
+            return {
+              lat,
+              lon,
+              streetAddress: publicRev.streetAddress || offlineFix.streetAddress,
+              city: publicRev.city || offlineFix.city,
+              stateCode: publicRev.stateCode || offlineFix.stateCode,
+              formattedAddress: publicRev.formattedAddress,
+              mapsUrl: publicRev.mapsUrl || offlineFix.mapsUrl,
+              capturedAtIso: new Date().toISOString(),
+              source: publicRev.source || 'OpenStreetMap Photon',
+            };
+          }
+          return offlineFix;
+        }
         const ct = res.headers.get('content-type') || '';
         if (!res.ok || !ct.includes('application/json')) return offlineFix;
         const json = (await res.json()) as Partial<ArrestedLocationFix>;

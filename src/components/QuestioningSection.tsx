@@ -156,6 +156,7 @@ export const QuestioningSection: React.FC<QuestioningSectionProps> = ({
 
       {/* Interactive Police Encounter Stages Explainer */}
       <EncounterStagesBar
+        readingLang={readingLang}
         highContrast={highContrast}
         onToggleSpeak={onToggleSpeak}
         onNavigateTarget={onNavigateStageTarget}
@@ -281,7 +282,7 @@ export const QuestioningSection: React.FC<QuestioningSectionProps> = ({
       <div
         role="tablist"
         aria-label="Encounter location subviews"
-        className={`flex items-center gap-1.5 p-1.5 rounded-2xl border overflow-x-auto no-scrollbar snap-x [&>button]:shrink-0 [&>button]:snap-start ${
+        className={`flex items-center gap-1.5 p-1.5 pe-4 rounded-2xl border overflow-x-auto no-scrollbar snap-x [&>button]:shrink-0 [&>button]:snap-start ${
           highContrast ? 'bg-black border-yellow-400' : 'bg-slate-100 border-slate-200'
         }`}
       >
@@ -320,15 +321,26 @@ export const QuestioningSection: React.FC<QuestioningSectionProps> = ({
             : 'bg-white border-slate-200 text-slate-900 shadow-xs'
         }`}
       >
-        <div>
-          <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider">
-            {dict.quick_phrases_heading}
-          </h3>
-          <p className={`text-xs mt-0.5 ${highContrast ? 'text-yellow-100' : 'text-slate-600'}`}>
-            {dict.quick_phrases_sub}
-          </p>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+              {dict.quick_phrases_heading}
+            </h3>
+            <p className={`text-xs mt-0.5 ${highContrast ? 'text-yellow-100' : 'text-slate-600'}`}>
+              {dict.quick_phrases_sub}
+            </p>
+          </div>
+          <span
+            aria-hidden="true"
+            className={`sm:hidden shrink-0 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold ${
+              highContrast ? 'bg-yellow-400/20 text-yellow-300' : 'bg-slate-100 text-slate-600'
+            }`}
+          >
+            <span>{dict.quick_phrases_swipe_hint}</span>
+            <ArrowRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
+          </span>
         </div>
-        <div className="grid grid-flow-col auto-cols-[85%] grid-rows-2 gap-2 overflow-x-auto pb-1 snap-x sm:grid-flow-row sm:auto-cols-auto sm:grid-rows-none sm:grid-cols-2 sm:overflow-visible [&>*:last-child:nth-child(odd)]:sm:col-span-2 [&>button]:w-full [&>button]:justify-start [&>button]:text-start [&>button]:rounded-xl [&>button]:min-h-[44px] [&>button]:snap-start">
+        <div className="grid grid-flow-col auto-cols-[80%] grid-rows-2 gap-2 overflow-x-auto pe-4 pb-1 snap-x sm:grid-flow-row sm:auto-cols-auto sm:grid-rows-none sm:grid-cols-2 sm:overflow-visible sm:pe-0 [&>*:last-child:nth-child(odd)]:sm:col-span-2 [&>button]:w-full [&>button]:justify-start [&>button]:text-start [&>button]:rounded-xl [&>button]:min-h-[44px] [&>button]:snap-start">
           {visibleQuickPhrases.map((item) => {
             const label = readingLang !== 'en' ? item.i18n[readingLang] || item.en : item.en;
             const phraseStatus = getItemPlaybackStatus(playbackSnap, `qp:${item.id}`);

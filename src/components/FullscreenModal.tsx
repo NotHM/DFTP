@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import type {
+  CityPolicyCache,
   FullscreenModalPayload,
   JurisdictionCode,
   LanguageCode,
@@ -19,10 +20,16 @@ import type {
   TextScale,
 } from '../types';
 import { I18N, LANGUAGES } from '../data/languages';
+import crawledCityPoliciesRaw from '../data/crawledCityPolicies.json';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { useWakeLock } from '../hooks/useWakeLock';
 import { getItemPlaybackStatus, useTtsPlayback } from '../hooks/useTtsPlayback';
-import { extractDialablePhone, resolveNonEmergencyDispatch } from '../utils/logic';
+import {
+  extractDialablePhone,
+  resolveCityPolicyForContext,
+  resolveNonEmergencyDispatch,
+} from '../utils/logic';
+import { markBackendApiUnavailable, shouldSkipBackendApi } from '../utils/staticHost';
 import {
   clearTtsPlaybackNotice,
   pauseNaturalSpeech,
@@ -55,6 +62,7 @@ interface FullscreenModalProps {
 }
 
 const UNLOCK_HOLD_MS = 1200;
+const CITY_POLICY_CACHE = crawledCityPoliciesRaw as unknown as CityPolicyCache;
 
 export const FullscreenModal: React.FC<FullscreenModalProps> = ({
   payload,
@@ -102,6 +110,31 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
 
   const fetchNonEmergency = useCallback(
     async (lat?: number, lon?: number) => {
+      const resolveLocalFallback = (): NonEmergencyInfo => {
+        if (typeof lat === 'number' && typeof lon === 'number') {
+          const nearest = resolveCityPolicyForContext({
+            lat,
+            lon,
+            cityPolicies: CITY_POLICY_CACHE.cities || {},
+          });
+          if (nearest) {
+            return resolveNonEmergencyDispatch({
+              jurisdiction,
+              city: nearest.cityName,
+              state: nearest.stateName,
+              nearbyStationName: nearest.departmentName,
+              nearbyStationPhone: nearest.nonEmergencyPhone,
+            });
+          }
+        }
+        return resolveNonEmergencyDispatch({ jurisdiction });
+      };
+
+      if (shouldSkipBackendApi()) {
+        setNonEmergency(resolveLocalFallback());
+        return;
+      }
+
       try {
         const params = new URLSearchParams();
         params.set('jurisdiction', jurisdiction);
@@ -110,17 +143,25 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
           params.set('lon', String(lon));
         }
         const res = await fetch(`/api/non-emergency?${params.toString()}`);
+        if (res.status === 404 || res.status === 405) {
+          markBackendApiUnavailable();
+          setNonEmergency(resolveLocalFallback());
+          return;
+        }
         if (res.ok) {
-          const json = (await res.json()) as NonEmergencyInfo;
-          if (json && json.dialHref && json.phone) {
-            setNonEmergency(json);
-            return;
+          const ct = res.headers.get('content-type') || '';
+          if (ct.includes('application/json')) {
+            const json = (await res.json()) as NonEmergencyInfo;
+            if (json && json.dialHref && json.phone) {
+              setNonEmergency(json);
+              return;
+            }
           }
         }
       } catch {
         // Offline or network error: retain deterministic local non-emergency dispatch fallback
       }
-      setNonEmergency(resolveNonEmergencyDispatch({ jurisdiction }));
+      setNonEmergency(resolveLocalFallback());
     },
     [jurisdiction]
   );
@@ -263,16 +304,16 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
 
   const scaleClasses: Record<TextScale, { h: string; b: string }> = {
     standard: {
-      h: 'text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-balance',
-      b: 'text-lg sm:text-2xl font-semibold text-slate-200 leading-relaxed whitespace-pre-line',
+      h: 'text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-balance',
+      b: 'text-base sm:text-xl lg:text-2xl font-semibold text-slate-200 leading-relaxed whitespace-pre-line',
     },
     large: {
-      h: 'text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-balance',
-      b: 'text-xl sm:text-3xl font-bold text-slate-100 leading-relaxed whitespace-pre-line',
+      h: 'text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-balance',
+      b: 'text-lg sm:text-2xl lg:text-3xl font-bold text-slate-100 leading-relaxed whitespace-pre-line',
     },
     xlarge: {
-      h: 'text-5xl sm:text-7xl font-extrabold tracking-tight leading-none text-balance',
-      b: 'text-2xl sm:text-4xl font-extrabold text-white leading-snug whitespace-pre-line',
+      h: 'text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none text-balance',
+      b: 'text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug whitespace-pre-line',
     },
   };
   const chosenScale = scaleClasses[textScale] || scaleClasses.standard;
@@ -407,12 +448,12 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
 
       <div
         dir={langMeta.dir}
-        className={`flex-1 min-h-0 overflow-y-auto px-5 py-5 sm:p-10 text-center transition-transform duration-300 ${
+        className={`flex-1 min-h-0 overflow-y-auto px-4 py-3 sm:px-8 sm:py-6 text-center transition-transform duration-300 ${
           isFlipped ? 'rotate-180' : ''
         }`}
       >
-        <div className="min-h-full w-full flex flex-col items-center justify-center py-2">
-          <div className="max-w-3xl w-full space-y-4 sm:space-y-5">
+        <div className="min-h-full w-full flex flex-col items-center py-1">
+          <div className="my-auto max-w-3xl w-full space-y-3 sm:space-y-4">
             {!isTouchLocked && (
               <TtsPlaybackStatusBanner
                 playback={playbackSnap}
@@ -462,7 +503,7 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
             )}
 
             {payload.legal && (
-              <div className="pt-4 border-t border-white/20 text-xs sm:text-base font-semibold text-amber-300">
+              <div className="pt-3 border-t border-white/20 text-xs sm:text-sm font-semibold text-amber-300">
                 {payload.legal}
               </div>
             )}
@@ -499,22 +540,22 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
       {!isTouchLocked && showLawyerStrip && (
         <div
           data-testid="urgent-lawyer-bar"
-          className="px-3 sm:px-5 py-3 bg-black/80 border-t border-white/20 shrink-0 space-y-2.5"
+          className="px-3 sm:px-5 py-2 sm:py-2.5 bg-black/80 border-t border-white/20 shrink-0 space-y-2"
         >
-          <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-2">
+          <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {dialHref ? (
               <a
                 href={dialHref}
-                className="max-w-full min-w-0 inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                className="max-w-full min-w-0 inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
               >
                 <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">Call Your Lawyer ({attorneyRaw})</span>
+                <span className="truncate">Call Your Lawyer · {attorneyRaw}</span>
               </a>
             ) : attorneyRaw ? (
               <button
                 type="button"
                 onClick={() => onCopy(attorneyRaw)}
-                className="max-w-full min-w-0 inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                className="max-w-full min-w-0 inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
               >
                 <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">Your Lawyer: {attorneyRaw}</span>
@@ -523,7 +564,7 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
               <button
                 type="button"
                 onClick={onConfigureAttorney}
-                className="max-w-full min-w-0 inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                className="max-w-full min-w-0 inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
               >
                 <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">Call / Save Your Lawyer</span>
@@ -534,24 +575,24 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
               href={nonEmergency.dialHref}
               data-testid="non-emergency-call-btn"
               title={`${nonEmergency.source}: ${nonEmergency.note}`}
-              className="max-w-full min-w-0 inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
+              className="max-w-full min-w-0 inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
             >
               <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">Non-Emergency ({nonEmergency.phone})</span>
+              <span className="truncate">Non-Emergency · {nonEmergency.phone}</span>
             </a>
 
             <button
               type="button"
               onClick={() => setShowDirectoryLinks((prev) => !prev)}
               aria-expanded={showDirectoryLinks}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold whitespace-nowrap transition-colors"
             >
               <span>{showDirectoryLinks ? 'Hide Free Directories' : 'More Free Defenders & Legal Aid'}</span>
             </button>
           </div>
 
           {showDirectoryLinks && (
-            <div className="max-w-3xl max-h-[34vh] overflow-y-auto mx-auto rounded-xl bg-white/10 border border-white/20 p-3 text-xs text-slate-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <div className="max-w-3xl max-h-[24vh] overflow-y-auto mx-auto rounded-xl bg-white/10 border border-white/20 p-2.5 text-xs text-slate-100 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
               <button
                 type="button"
                 onClick={handleLocateNonEmergency}

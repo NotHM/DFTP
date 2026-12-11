@@ -202,7 +202,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   );
 
   return (
-    <section aria-labelledby="settings-heading" className="space-y-5">
+    <section aria-labelledby="settings-heading" className="space-y-5 min-w-0 max-w-full">
       <div>
         <h2 id="settings-heading" className="text-2xl font-extrabold tracking-tight">
           {dict.settings_title}
@@ -213,12 +213,12 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
       </div>
 
       {/* Saved User Profiles */}
-      <div className={`rounded-2xl p-4 space-y-3 border ${surfaceClass}`}>
+      <div className={`rounded-2xl p-4 space-y-3 border min-w-0 ${surfaceClass}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-extrabold">Saved User Profiles</h3>
+            <h3 className="text-base font-extrabold">{dict.settings_saved_profiles}</h3>
             <p className={`text-xs ${hc ? 'text-yellow-100' : 'text-slate-500'}`}>
-              Tap a profile to activate it across the entire app.
+              {dict.settings_saved_profiles_sub}
             </p>
           </div>
           <button
@@ -231,7 +231,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
             }`}
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>New Profile</span>
+            <span>{dict.settings_new_profile}</span>
           </button>
         </div>
 
@@ -244,7 +244,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 key={p.id}
                 type="button"
                 onClick={() => onSelectProfile(p.id)}
-                className={`text-start rounded-xl p-3 transition-colors flex items-center justify-between gap-2.5 border min-h-[44px] ${
+                className={`min-w-0 text-start rounded-xl p-3 transition-colors flex items-center justify-between gap-2.5 border min-h-[44px] ${
                   hc
                     ? isActive
                       ? 'border-2 border-yellow-400 bg-neutral-900 text-white'
@@ -254,10 +254,12 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                       : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-900'
                 }`}
               >
-                <div className="min-w-0">
-                  <div className="text-sm font-extrabold truncate">{p.label}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-extrabold leading-snug break-words line-clamp-2">
+                    {p.label}
+                  </div>
                   <div
-                    className={`text-[11px] font-semibold truncate ${
+                    className={`text-[11px] font-semibold leading-snug break-words ${
                       hc ? 'text-yellow-300' : 'text-slate-600'
                     }`}
                   >
@@ -287,7 +289,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className={`rounded-2xl p-4 sm:p-5 space-y-4 border ${surfaceClass}`}
+        className={`rounded-2xl p-4 sm:p-5 space-y-4 border min-w-0 ${surfaceClass}`}
       >
         <div
           className={`flex flex-wrap items-center justify-between gap-2 border-b pb-3 ${
@@ -295,7 +297,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
           }`}
         >
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-extrabold">Customize Active Profile</h3>
+            <h3 className="text-base font-extrabold">{dict.settings_customize_profile}</h3>
             {hasUnsavedChanges && (
               <span
                 className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${
@@ -339,7 +341,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
+          <div className="min-w-0">
             <label htmlFor="prof-label" className="block text-sm font-bold mb-1.5">
               Profile Label
             </label>
@@ -349,11 +351,11 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               placeholder="e.g., My Everyday Card"
-              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
+              className={`w-full min-w-0 max-w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="prof-mode" className="block text-sm font-bold mb-1.5">
               User Mode / Role
             </label>
@@ -366,7 +368,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 const meta = MODE_METADATA[nextMode];
                 if (meta) onShowToast(`Mode headline: "${meta.headline}"`);
               }}
-              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
+              className={`w-full min-w-0 max-w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
             >
               <option value="ally_observer">Legal Observer / 1st Amendment Mode (Default)</option>
               <option value="rights_silence">5th Amendment Silence &amp; Interpreter Mode</option>
@@ -563,7 +565,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-800'
             }`}
           >
-            Preview Full-Screen Card
+            {dict.settings_preview_card}
           </button>
           <button
             type="submit"
@@ -575,19 +577,19 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                   : 'bg-blue-700 hover:bg-blue-800 text-white'
             }`}
           >
-            Save Active Profile
+            {dict.settings_save_profile}
           </button>
         </div>
       </form>
 
       {/* 2-Col Desktop Workspace: Display & Voice + Emergency Vault & Offline App */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 lg:items-start gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:items-start gap-5 min-w-0">
         {/* Display & Voice Preferences */}
-        <div className={`rounded-2xl p-4 sm:p-5 space-y-4 border ${surfaceClass}`}>
-          <h3 className="text-base font-extrabold">Display &amp; Voice Preferences</h3>
+        <div className={`rounded-2xl p-4 sm:p-5 space-y-4 border min-w-0 max-w-full ${surfaceClass}`}>
+          <h3 className="text-base font-extrabold">{dict.settings_display_voice}</h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 min-w-0">
+            <div className="min-w-0">
               <label htmlFor="pref-text-scale" className="block text-xs font-bold mb-1.5">
                 Full-Screen Card Text Size
               </label>
@@ -595,14 +597,14 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 id="pref-text-scale"
                 value={prefs.textScale}
                 onChange={(e) => onUpdatePrefs({ textScale: e.target.value as TextScale })}
-                className={`w-full min-h-[44px] px-3 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
+                className={`w-full min-w-0 max-w-full min-h-[44px] px-3 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
               >
                 <option value="standard">Standard (Balanced)</option>
                 <option value="large">Large (High Distance Readability)</option>
                 <option value="xlarge">Extra Large (Maximum Visibility)</option>
               </select>
             </div>
-            <div>
+            <div className="min-w-0">
               <label htmlFor="pref-speech-rate" className="block text-xs font-bold mb-1.5">
                 Text-to-Speech Voice Speed
               </label>
@@ -612,7 +614,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 onChange={(e) =>
                   onUpdatePrefs({ speechRate: parseFloat(e.target.value) || 0.95 })
                 }
-                className={`w-full min-h-[44px] px-3 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
+                className={`w-full min-w-0 max-w-full min-h-[44px] px-3 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
               >
                 <option value="0.8">Slow &amp; Deliberate (0.8x)</option>
                 <option value="0.95">Clear Normal (0.95x)</option>
@@ -737,8 +739,8 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 }}
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+                <div className="min-w-0">
                   <label htmlFor="pref-tts-engine" className="block text-xs font-bold mb-1">
                     ONNX Voice Model
                   </label>
@@ -749,7 +751,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                     onChange={(e) =>
                       onUpdatePrefs({ ttsEngine: e.target.value as OnnxVoiceEngineId })
                     }
-                    className={`w-full min-h-[42px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
+                    className={`w-full min-w-0 max-w-full min-h-[42px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
                   >
                     {ONNX_VOICE_MODELS.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -759,7 +761,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                   </select>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label htmlFor="pref-tts-voice" className="block text-xs font-bold mb-1">
                     Kokoro Phoneme Voice Persona
                   </label>
@@ -770,7 +772,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                     onChange={(e) =>
                       onUpdatePrefs({ ttsVoice: e.target.value as KokoroVoiceId })
                     }
-                    className={`w-full min-h-[42px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
+                    className={`w-full min-w-0 max-w-full min-h-[42px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
                   >
                     {KOKORO_VOICE_PRESETS.map((v) => {
                       const count = voiceCounts[v.id] || 0;
@@ -793,11 +795,11 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
         </div>
 
         {/* Emergency Vault Encryption & Offline PWA Card */}
-        <div className={`rounded-2xl p-4 sm:p-5 space-y-4 border ${surfaceClass}`}>
+        <div className={`rounded-2xl p-4 sm:p-5 space-y-4 border min-w-0 max-w-full ${surfaceClass}`}>
           {/* Pre-Set Emergency Vault Encryption Password (AES-256-GCM) */}
           <div
             data-testid="settings-vault-password-section"
-            className={`rounded-xl p-3.5 border space-y-3 ${
+            className={`rounded-xl p-3.5 border space-y-3 min-w-0 ${
               hc ? 'border-yellow-400/70 bg-black' : 'border-red-200 bg-red-50/40'
             }`}
           >
@@ -832,7 +834,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
             </div>
 
             {onSetupVaultPassword && (
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+              <div className="space-y-2.5 min-w-0">
                 <label htmlFor="pref-vault-password" className="sr-only">
                   Pre-set emergency vault encryption password
                 </label>
@@ -847,42 +849,44 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                       ? 'New password to rotate key...'
                       : 'Pre-Set Password (min 4 chars)...'
                   }
-                  className={`flex-1 min-h-[44px] px-3 py-2 rounded-xl border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
+                  className={`w-full min-w-0 max-w-full min-h-[44px] px-3.5 py-2 rounded-xl border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
                 />
-                <button
-                  type="button"
-                  data-testid="save-vault-password-btn"
-                  disabled={isSavingVaultPwd}
-                  onClick={() => {
-                    setIsSavingVaultPwd(true);
-                    void onSetupVaultPassword(vaultPwdInput).then((ok) => {
-                      if (ok) setVaultPwdInput('');
-                      setIsSavingVaultPwd(false);
-                    });
-                  }}
-                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-colors ${
-                    hc
-                      ? 'bg-yellow-400 text-black hover:bg-yellow-300'
-                      : 'bg-slate-900 hover:bg-slate-800 text-white'
-                  }`}
-                >
-                  {vaultConfig ? 'Update Key Password' : 'Save Pre-Set Password'}
-                </button>
-
-                {vaultConfig && onClearVaultPassword && (
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={onClearVaultPassword}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[44px] px-3 py-2 rounded-xl border text-xs font-bold whitespace-nowrap ${
+                    data-testid="save-vault-password-btn"
+                    disabled={isSavingVaultPwd}
+                    onClick={() => {
+                      setIsSavingVaultPwd(true);
+                      void onSetupVaultPassword(vaultPwdInput).then((ok) => {
+                        if (ok) setVaultPwdInput('');
+                        setIsSavingVaultPwd(false);
+                      });
+                    }}
+                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-colors ${
                       hc
-                        ? 'border-yellow-400 bg-black text-yellow-300 hover:bg-neutral-900'
-                        : 'border-red-200 bg-red-50 hover:bg-red-100 text-red-800'
+                        ? 'bg-yellow-400 text-black hover:bg-yellow-300'
+                        : 'bg-slate-900 hover:bg-slate-800 text-white'
                     }`}
                   >
-                    <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Remove Key</span>
+                    {vaultConfig ? 'Update Key Password' : 'Save Pre-Set Password'}
                   </button>
-                )}
+
+                  {vaultConfig && onClearVaultPassword && (
+                    <button
+                      type="button"
+                      onClick={onClearVaultPassword}
+                      className={`inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-bold whitespace-nowrap ${
+                        hc
+                          ? 'border-yellow-400 bg-black text-yellow-300 hover:bg-neutral-900'
+                          : 'border-red-200 bg-red-50 hover:bg-red-100 text-red-800'
+                      }`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Remove Key</span>
+                    </button>
+                  )}
+                </div>
               </div>
             )}
           </div>
