@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* April Fools Neo-Brutalist + Retro Thermal Receipt Utilities */
+.af-card {
+  border-width: 2px;
+  border-style: solid;
+  border-color: #020617;
+  box-shadow: 4px 4px 0px #020617;
+}
+
+.dark .af-card {
+  border-color: #facc15;
+  box-shadow: 4px 4px 0px #facc15;
+}
+
+@keyframes af-hazard-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 0;
+  }
+}
+
+.af-hazard-bar {
+  background-image: linear-gradient(
+    -45deg,
+    #fbbf24 25%,
+    #1e293b 25%,
+    #1e293b 50%,
+    #fbbf24 50%,
+    #fbbf24 75%,
+    #1e293b 75%,
+    #1e293b 100%
+  );
+  background-size: 20px 20px;
+  animation: af-hazard-scroll 1.6s linear infinite;
+}
+
+@keyframes af-stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.9) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.af-stamp-badge {
+  transform: rotate(-6deg);
+  animation: af-stamp-slam 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.af-receipt-edge {
+  --af-receipt-bg: #fefce8;
+  position: relative;
+}
+
+.dark .af-receipt-edge {
+  --af-receipt-bg: #09090b;
+}
+
+.af-receipt-edge::before,
+.af-receipt-edge::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 10px;
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.af-receipt-edge::before {
+  background-image: conic-gradient(
+    from 135deg at 50% 0%,
+    var(--af-receipt-bg) 90deg,
+    transparent 0
+  );
+}
+
+.af-receipt-edge::after {
+  background-image: conic-gradient(
+    from -45deg at 50% 100%,
+    var(--af-receipt-bg) 90deg,
+    transparent 0
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .af-hazard-bar,
+  .af-stamp-badge {
+    animation: none !important;
+  }
+}

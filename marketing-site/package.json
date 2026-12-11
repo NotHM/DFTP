@@ -1,0 +1,13 @@
+{
+  "name": "dftp-marketing-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Standalone marketing website for the DFTP civil rights defense mobile app",
+  "scripts": {
+    "dev": "vite --port 4174",
+    "build": "vite build",
+    "preview": "vite preview --port 4175",
+    "lint": "tsc --noEmit"
+  }
+}

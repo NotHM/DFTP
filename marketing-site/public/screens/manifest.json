@@ -1,0 +1,101 @@
+{
+  "generatedAtIso": "2026-12-01T19:43:03.641Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2,
+    "mobile": true
+  },
+  "totalViews": 8,
+  "views": [
+    {
+      "index": 1,
+      "id": "03-stage-1-questioning",
+      "file": "03-stage-1-questioning.png",
+      "title": "03 · Stage 1: Questioning",
+      "subtitle": "/?tab=questioning · Consensual Contact Stage",
+      "urlPath": "/?tab=questioning",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:42:59.774Z"
+    },
+    {
+      "index": 2,
+      "id": "05-stage-3-detained",
+      "file": "05-stage-3-detained.png",
+      "title": "05 · Stage 3: Detained Guide",
+      "subtitle": "/?tab=questioning · Terry Stop Custody Threshold",
+      "urlPath": "/?tab=questioning",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:43:00.439Z"
+    },
+    {
+      "index": 3,
+      "id": "06-stage-4-arrested",
+      "file": "06-stage-4-arrested.png",
+      "title": "06 · Stage 4: Arrested Guide",
+      "subtitle": "/?tab=questioning · Custodial Arrest Threshold",
+      "urlPath": "/?tab=questioning",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:43:00.998Z"
+    },
+    {
+      "index": 4,
+      "id": "10-detained-custody-arrested",
+      "file": "10-detained-custody-arrested.png",
+      "title": "10 · Detained & Arrested Protocol",
+      "subtitle": "/?tab=detained · Lock, GPS/SMS, 15% Battery Vault",
+      "urlPath": "/?tab=detained",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:43:01.407Z"
+    },
+    {
+      "index": 5,
+      "id": "13-doorstep-warrants",
+      "file": "13-doorstep-warrants.png",
+      "title": "13 · Doorstep & Warrants Checker",
+      "subtitle": "/?tab=detained · Judicial vs Administrative ICE Checks",
+      "urlPath": "/?tab=detained",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:43:01.967Z"
+    },
+    {
+      "index": 6,
+      "id": "14-laws-and-city-policies",
+      "file": "14-laws-and-city-policies.png",
+      "title": "14 · Laws & City Policy Quotes",
+      "subtitle": "/?tab=laws_rights · 56 Cities & Quote Builder",
+      "urlPath": "/?tab=laws_rights",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:43:02.358Z"
+    },
+    {
+      "index": 7,
+      "id": "18-settings-voice-and-vault",
+      "file": "18-settings-voice-and-vault.png",
+      "title": "18 · Settings: Offline Voice & Vault",
+      "subtitle": "/?tab=settings · 272 Pre-Cached MP3s & AES-GCM",
+      "urlPath": "/?tab=settings",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:43:02.976Z"
+    },
+    {
+      "index": 8,
+      "id": "20-urgent-fullscreen-modal",
+      "file": "20-urgent-fullscreen-modal.png",
+      "title": "20 · Urgent Fullscreen Display",
+      "subtitle": "High-Visibility Constitutional Card Overlay",
+      "urlPath": "/?tab=detained",
+      "width": 390,
+      "height": 844,
+      "capturedAtIso": "2026-12-01T19:43:03.641Z"
+    }
+  ]
+}

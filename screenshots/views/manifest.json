@@ -1,0 +1,232 @@
+{
+  "generatedAtIso": "2026-12-01T19:38:41.605Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "viewport": {
+    "width": 1280,
+    "height": 860,
+    "deviceScaleFactor": 1
+  },
+  "totalViews": 20,
+  "views": [
+    {
+      "index": 1,
+      "id": "01-april-fools-hub",
+      "file": "01-april-fools-hub.png",
+      "title": "01 · April Fools Parody Hub",
+      "subtitle": "/?tab=april_fools · Parody Landing View",
+      "urlPath": "/?tab=april_fools",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:32.056Z"
+    },
+    {
+      "index": 2,
+      "id": "02-documents-vault",
+      "file": "02-documents-vault.png",
+      "title": "02 · Documents & Vault",
+      "subtitle": "/?tab=documents · IDs & Encrypted Vault",
+      "urlPath": "/?tab=documents",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:32.497Z"
+    },
+    {
+      "index": 3,
+      "id": "03-stage-1-questioning",
+      "file": "03-stage-1-questioning.png",
+      "title": "03 · Stage 1: Questioning",
+      "subtitle": "/?tab=questioning · Consensual Contact Stage",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:33.050Z"
+    },
+    {
+      "index": 4,
+      "id": "04-stage-2-investigated",
+      "file": "04-stage-2-investigated.png",
+      "title": "04 · Stage 2: Investigated",
+      "subtitle": "/?tab=questioning · Reasonable Suspicion Stage",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:33.599Z"
+    },
+    {
+      "index": 5,
+      "id": "05-stage-3-detained",
+      "file": "05-stage-3-detained.png",
+      "title": "05 · Stage 3: Detained Guide",
+      "subtitle": "/?tab=questioning · Terry Stop Custody Threshold",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:34.135Z"
+    },
+    {
+      "index": 6,
+      "id": "06-stage-4-arrested",
+      "file": "06-stage-4-arrested.png",
+      "title": "06 · Stage 4: Arrested Guide",
+      "subtitle": "/?tab=questioning · Custodial Arrest Threshold",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:34.681Z"
+    },
+    {
+      "index": 7,
+      "id": "07-stage-5-charged",
+      "file": "07-stage-5-charged.png",
+      "title": "07 · Stage 5: Charged Guide",
+      "subtitle": "/?tab=questioning · Formal Charge & Counsel Threshold",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:35.225Z"
+    },
+    {
+      "index": 8,
+      "id": "08-questioning-flashcards",
+      "file": "08-questioning-flashcards.png",
+      "title": "08 · Questioning Quick Phrases & Cards",
+      "subtitle": "/?tab=questioning · 1-Click Speak & Flashcards",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:35.743Z"
+    },
+    {
+      "index": 9,
+      "id": "09-questioning-checklist",
+      "file": "09-questioning-checklist.png",
+      "title": "09 · Questioning Lawyer Checklist",
+      "subtitle": "/?tab=questioning · Duress & Reasonable Person Record",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:36.262Z"
+    },
+    {
+      "index": 10,
+      "id": "10-detained-custody-arrested",
+      "file": "10-detained-custody-arrested.png",
+      "title": "10 · Detained & Arrested Protocol",
+      "subtitle": "/?tab=detained · Lock, GPS/SMS, 15% Battery Vault",
+      "urlPath": "/?tab=detained",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:36.619Z"
+    },
+    {
+      "index": 11,
+      "id": "11-detained-flashcards",
+      "file": "11-detained-flashcards.png",
+      "title": "11 · Detained & Custody Cards",
+      "subtitle": "/?tab=detained · Scenario Flashcards & Immunity Traps",
+      "urlPath": "/?tab=detained",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:37.128Z"
+    },
+    {
+      "index": 12,
+      "id": "12-detained-checklist-prompts",
+      "file": "12-detained-checklist-prompts.png",
+      "title": "12 · Detention Checklist & Prompts",
+      "subtitle": "/?tab=detained · Edwards Invocation & Accountability",
+      "urlPath": "/?tab=detained",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:37.643Z"
+    },
+    {
+      "index": 13,
+      "id": "13-doorstep-warrants",
+      "file": "13-doorstep-warrants.png",
+      "title": "13 · Doorstep & Warrants Checker",
+      "subtitle": "/?tab=detained · Judicial vs Administrative ICE Checks",
+      "urlPath": "/?tab=detained",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:38.225Z"
+    },
+    {
+      "index": 14,
+      "id": "14-laws-and-city-policies",
+      "file": "14-laws-and-city-policies.png",
+      "title": "14 · Laws & City Policy Quotes",
+      "subtitle": "/?tab=laws_rights · 56 Cities & Quote Builder",
+      "urlPath": "/?tab=laws_rights",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:38.570Z"
+    },
+    {
+      "index": 15,
+      "id": "15-know-your-rights",
+      "file": "15-know-your-rights.png",
+      "title": "15 · Know Your Rights Guides",
+      "subtitle": "/?tab=laws_rights · Plain-Language Rights Breakdown",
+      "urlPath": "/?tab=laws_rights",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:39.097Z"
+    },
+    {
+      "index": 16,
+      "id": "16-help-legal-aid",
+      "file": "16-help-legal-aid.png",
+      "title": "16 · Help & Legal Aid",
+      "subtitle": "/?tab=help · 50-State Directory, Defenders & Plans",
+      "urlPath": "/?tab=help",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:39.439Z"
+    },
+    {
+      "index": 17,
+      "id": "17-settings-observer",
+      "file": "17-settings-observer.png",
+      "title": "17 · Settings & Observer Profile",
+      "subtitle": "/?tab=settings · Legal Observer Default (Deaf Hidden)",
+      "urlPath": "/?tab=settings",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:39.788Z"
+    },
+    {
+      "index": 18,
+      "id": "18-settings-voice-and-vault",
+      "file": "18-settings-voice-and-vault.png",
+      "title": "18 · Settings: Offline Voice & Vault",
+      "subtitle": "/?tab=settings · 272 Pre-Cached MP3s & AES-GCM",
+      "urlPath": "/?tab=settings",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:40.361Z"
+    },
+    {
+      "index": 19,
+      "id": "19-left-menu-drawer",
+      "file": "19-left-menu-drawer.png",
+      "title": "19 · Left Navigation & Cache Drawer",
+      "subtitle": "Slide-Out Menu · Offline Readiness & Language",
+      "urlPath": "/?tab=questioning",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:41.002Z"
+    },
+    {
+      "index": 20,
+      "id": "20-urgent-fullscreen-modal",
+      "file": "20-urgent-fullscreen-modal.png",
+      "title": "20 · Urgent Fullscreen Display",
+      "subtitle": "High-Visibility Constitutional Card Overlay",
+      "urlPath": "/?tab=detained",
+      "width": 1280,
+      "height": 860,
+      "capturedAtIso": "2026-12-01T19:38:41.605Z"
+    }
+  ]
+}

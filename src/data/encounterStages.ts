@@ -1,0 +1,195 @@
+import type { EncounterChecklistItem, EncounterStageInfo } from '../types';
+
+export const ENCOUNTER_STAGES: EncounterStageInfo[] = [
+  {
+    id: 'questioning',
+    order: 1,
+    title: 'Questioning',
+    badge: 'Stage 1 · Consensual Contact',
+    threshold: 'No suspicion required — voluntary conversation',
+    canLeave: 'Generally yes, if a reasonable person would feel free to walk away',
+    mustIdRule: 'Varies by state; in pure consensual talk with no detention, no ID duty typically applies unless driving',
+    summary:
+      'An officer approaches in public or knocks and asks questions without commanding you to stay. Silence and walking away calmly usually remain lawful.',
+    rules: [
+      'Ask once calmly: "Am I being detained, or am I free to leave?"',
+      'Do not volunteer explanations, stories, or excuses; anything said can later support probable cause.',
+      'Keep hands visible and keep physical control of your phone when showing screens.',
+    ],
+    legalCitation: 'Florida v. Bostick, 501 U.S. 429 (1991); Salinas v. Texas (2013).',
+    targetActionLabel: 'Open Questioning Checklist',
+    targetTab: 'questioning',
+    spokenPhrase: 'Am I being detained, or am I free to leave?',
+  },
+  {
+    id: 'investigated',
+    order: 2,
+    title: 'Investigated',
+    badge: 'Stage 2 · Terry Investigative Stop',
+    threshold: 'Reasonable, articulable suspicion of a crime or infraction',
+    canLeave: 'No — brief temporary hold to confirm or dispel suspicion',
+    mustIdRule: 'Drivers must carry/present physical license & registration; Stop-and-ID states (e.g. AZ A.R.S. § 13-2412) may require full name if lawfully detained',
+    summary:
+      'You are briefly stopped (e.g., traffic pull-over or pedestrian stop) while officers check an infraction or suspicion. You are not free to leave, yet not formally under arrest.',
+    rules: [
+      'Do NOT run or physically resist; state "I do not consent to any searches" if asked to search your vehicle, pockets, or phone.',
+      'Comply with lawful physical-license/Stop-and-ID identity rules where required, then stop answering investigative questions.',
+      'Officers may ask "routine" questions — clearly state that you invoke your 5th Amendment right to remain silent.',
+    ],
+    legalCitation: 'Terry v. Ohio, 392 U.S. 1 (1968); Hiibel v. Sixth Judicial District Court (2004).',
+    targetActionLabel: 'Review Stop & ID Rules',
+    targetTab: 'laws_rights',
+    spokenPhrase: 'I do not consent to any searches of my person, vehicle, or phone.',
+  },
+  {
+    id: 'detained',
+    order: 3,
+    title: 'Detained / Custody',
+    badge: 'Stage 3 · Custodial Restraint & Miranda',
+    threshold: 'Freedom restrained to degree of formal arrest / interrogation',
+    canLeave: 'No — held in handcuffs, cruiser, holding room, or blocked exit',
+    mustIdRule: 'Booking identity may still be requested; substantive interrogation requires Miranda warnings first',
+    summary:
+      'You are no longer briefly stopped — you are held under restraint or custodial interrogation. Simply staying silent can be misinterpreted unless explicitly invoked.',
+    rules: [
+      'Speak or display unmistakably: "I am invoking my 5th Amendment right to remain silent and I want an attorney."',
+      'Once counsel is invoked (Edwards v. Arizona), do not re-start questioning or sign any waiver forms.',
+      'If applicable, demand a qualified spoken-language or accessibility interpreter before any questioning or paperwork.',
+    ],
+    legalCitation: 'Miranda v. Arizona (1966); Berghuis v. Thompkins (2010); Edwards v. Arizona (1981).',
+    targetActionLabel: 'Open Detention Checklist',
+    targetTab: 'detained',
+    spokenPhrase:
+      'I want an attorney and, if needed, a qualified interpreter before any discussion.',
+  },
+  {
+    id: 'arrested',
+    order: 4,
+    title: 'Arrested',
+    badge: 'Stage 4 · Formal Custody (Probable Cause)',
+    threshold: 'Probable cause or signed judicial arrest warrant',
+    canLeave: 'No — formal arrest, search incident to arrest, transport & booking',
+    mustIdRule: 'Refuse device passcodes/searches without a warrant; do not resist arrest physically',
+    summary:
+      'Officers place you under formal arrest and will soon inventory your property. Protect attorney/family notice, location, recording, and digital vault BEFORE surrendering your device.',
+    rules: [
+      'Immediately run Arrested Protocol: notify your attorney & family with your exact current street address and city.',
+      'Start location sharing + timestamped court recording (auto-stops & encrypts when battery drops to <= 15%).',
+      'Lock hardware phone with your strong passcode (disable FaceID/TouchID via Side Button lockdown on iOS or Power Lockdown on Android).',
+    ],
+    legalCitation: 'Riley v. California, 573 U.S. 373 (2014); U.S. Const. Amends. IV, V & VI.',
+    targetActionLabel: 'Launch Arrested Protocol',
+    targetTab: 'arrested',
+    spokenPhrase: 'I am exercising my Fifth Amendment right to remain silent and requesting an attorney.',
+  },
+  {
+    id: 'charged',
+    order: 5,
+    title: 'Charged / Cited',
+    badge: 'Stage 5 · Formal Prosecution & Arraignment',
+    threshold: 'Criminal citation, prosecutor complaint, information, or indictment',
+    canLeave: 'Release depends on citation release, bail/OR bond, or court order',
+    mustIdRule: '6th Amendment right to counsel attaches to formally charged offenses',
+    summary:
+      'Charges have been filed or a court citation issued. Every jail call, tablet message, and recorded visit is typically monitored — discuss case facts only with counsel.',
+    rules: [
+      'NEVER discuss facts of the incident over jail phone lines, kiosks, texts, or police transport cameras.',
+      'Request an appointed public defender at first appearance if you cannot afford private counsel.',
+      'Preserve your encrypted DFTP recordings, SHA-256 hashes, timestamps, and medical photos strictly for your attorney.',
+    ],
+    legalCitation: 'U.S. Const. Amend. VI (Gideon v. Wainwright; Rothgery v. Gillespie County).',
+    targetActionLabel: 'Find Public Defender / Counsel',
+    targetTab: 'help',
+    spokenPhrase: 'I am exercising my Fifth Amendment right to remain silent and requesting an attorney.',
+  },
+];
+
+export const QUESTIONING_CHECKLIST: EncounterChecklistItem[] = [
+  {
+    id: 'q-chk-hands',
+    stage: 'questioning',
+    title: 'Keep hands clearly visible & posture calm',
+    detail: 'Avoid sudden pockets/glovebox reaches; verbally announce before reaching for physical license/insurance.',
+    legalTag: 'Safety First',
+  },
+  {
+    id: 'q-chk-status',
+    stage: 'questioning',
+    title: 'Clarify status: "Am I being detained, or am I free to leave?"',
+    detail: 'Establishes on the record whether this is voluntary questioning or a Terry investigative stop.',
+    legalTag: 'Florida v. Bostick',
+  },
+  {
+    id: 'q-chk-phone',
+    stage: 'questioning',
+    title: 'Hold your unlocked phone yourself (never hand it over)',
+    detail: 'Show flashcard or insurance screen through glass or at chest level while keeping physical possession.',
+    legalTag: 'Riley v. California',
+  },
+  {
+    id: 'q-chk-id',
+    stage: 'questioning',
+    title: 'Provide ONLY mandatory physical ID if lawfully stopped/driving',
+    detail: 'Check local Stop-and-ID rules (e.g., AZ A.R.S. § 13-2412) vs. voluntary pedestrian questioning.',
+    legalTag: 'Stop-and-ID Limits',
+  },
+  {
+    id: 'q-chk-silence',
+    stage: 'questioning',
+    title: 'Explicitly invoke 5th Amendment silence & non-consent to searches',
+    detail: 'Say or display: "I remain silent, want counsel, and do not consent to any searches."',
+    legalTag: '5th & 4th Amends.',
+  },
+  {
+    id: 'q-chk-record',
+    stage: 'questioning',
+    title: 'Enable Court Timestamp Camera / Audio if safe and lawful',
+    detail: 'Public recording from a safe, non-interfering distance preserves objective video & SHA-256 hashes.',
+    legalTag: '1st Amendment',
+  },
+];
+
+export const DETENTION_CHECKLIST: EncounterChecklistItem[] = [
+  {
+    id: 'd-chk-grounds',
+    stage: 'detained',
+    title: 'Ask calmly whether detained or arrested & note badge/agency',
+    detail: 'Do not argue facts roadside; quietly remember or record officer name, badge #, patrol car #, and time.',
+    legalTag: 'Trial Record',
+  },
+  {
+    id: 'd-chk-edwards',
+    stage: 'detained',
+    title: 'Speak & display unambiguous counsel demand (Berghuis / Edwards)',
+    detail: 'Merely staying mute may not halt interrogation — demand "a lawyer before any questioning," then STOP talking.',
+    legalTag: 'Edwards v. Arizona',
+  },
+  {
+    id: 'd-chk-interpreter',
+    stage: 'detained',
+    title: 'Demand qualified interpreter in your language & counsel',
+    detail: 'Insist on a qualified interpreter before substantive interviews or waivers; detained foreign nationals may also demand immediate notification to their consulate under Vienna Convention Art. 36.',
+    legalTag: 'Language & Consular Rights',
+  },
+  {
+    id: 'd-chk-nowaiver',
+    stage: 'detained',
+    title: 'Refuse to sign ANY waiver, consent, or statement without lawyer',
+    detail: 'Never sign voluntary departure, Miranda waivers, or handwritten statements before counsel reviews them.',
+    legalTag: '6th Amendment',
+  },
+  {
+    id: 'd-chk-jailcalls',
+    stage: 'detained',
+    title: 'Stay silent in police cruisers, holding cells & jail phone calls',
+    detail: 'Assume cruiser microphones, holding rooms, and recorded jail lines are actively monitored.',
+    legalTag: 'Custodial Privacy',
+  },
+  {
+    id: 'd-chk-arrested-trigger',
+    stage: 'detained',
+    title: 'If told you are under arrest: Trigger Arrested Protocol immediately',
+    detail: 'Text attorney/family your street address & city, share location, lock hardware phone, & encrypt local vault.',
+    legalTag: 'Device Defense',
+  },
+];

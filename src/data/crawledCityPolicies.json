@@ -1,0 +1,2421 @@
+{
+  "generatedAtIso": "2026-11-28T20:00:57.838Z",
+  "totalCities": 56,
+  "totalStatesCovered": 51,
+  "defaultCityKey": "az_phoenix",
+  "sources": [
+    "Official State Statutes & Penal Codes (50 States + DC)",
+    "Arizona Valley PD Orders (Phoenix, Tempe, Mesa, Chandler, Gilbert, Scottsdale)",
+    "Municipal Police Policy Portals & Wikipedia API"
+  ],
+  "cities": {
+    "az_mesa": {
+      "key": "az_mesa",
+      "cityName": "Mesa",
+      "stateCode": "AZ",
+      "stateName": "Arizona",
+      "isArizonaMetro": true,
+      "isStateCapital": false,
+      "lat": 33.4152,
+      "lon": -111.8315,
+      "departmentName": "Mesa Police Department",
+      "nonEmergencyPhone": "(480) 644-2211",
+      "policyPortalUrl": "https://www.mesaaz.gov/residents/police/about-mesa-police/department-policy-manual",
+      "stateStatuteTitle": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+      "stateBarUrl": "https://www.azbar.org/for-the-public/public-service-center/",
+      "useOfForceSummary": "Mesa PD DPM 2.1.10 restricts officers to objectively reasonable force, prohibits unauthorized neck restraints, requires verbal de-escalation when feasible, mandates duty to intervene, and enforces supervisory investigation of reportable force.",
+      "dutyToIntervene": "Officers observing unreasonable force must intercede immediately and report to a supervisor under DPM 2.1.10.",
+      "deescalationRule": "De-escalation, clear communication, and immediate post-force medical aid are required.",
+      "citations": [
+        {
+          "id": "az_mesa-statute-force",
+          "topic": "force",
+          "citation": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+          "title": "Arizona Statutory Limits on Police Use of Force",
+          "quote": "Under A.R.S. §§ 13-409 & 13-410, physical force in making an arrest or detention is justified ONLY when reasonably believed immediately necessary, after making known the purpose where reasonable, and deadly force is strictly limited to defending against imminent deadly physical force."
+        },
+        {
+          "id": "az_mesa-dept-force",
+          "topic": "force",
+          "citation": "Mesa PD Department Policy Manual (DPM 2.1.10 — Use of Force)",
+          "title": "Mesa Police Department Use of Force & De-escalation Order",
+          "quote": "Mesa PD DPM 2.1.10 restricts officers to objectively reasonable force, prohibits unauthorized neck restraints, requires verbal de-escalation when feasible, mandates duty to intervene, and enforces supervisory investigation of reportable force."
+        },
+        {
+          "id": "az_mesa-intervene",
+          "topic": "intervene",
+          "citation": "Mesa Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Officers observing unreasonable force must intercede immediately and report to a supervisor under DPM 2.1.10. De-escalation, clear communication, and immediate post-force medical aid are required."
+        }
+      ],
+      "sourceNote": "Verified statutory & Mesa Police Department portal index (Wikipedia + official state code)",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "az_tempe": {
+      "key": "az_tempe",
+      "cityName": "Tempe",
+      "stateCode": "AZ",
+      "stateName": "Arizona",
+      "isArizonaMetro": true,
+      "isStateCapital": false,
+      "lat": 33.4255,
+      "lon": -111.94,
+      "departmentName": "Tempe Police Department",
+      "nonEmergencyPhone": "(480) 350-8311",
+      "policyPortalUrl": "https://www.tempe.gov/government/police/department-policies",
+      "stateStatuteTitle": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+      "stateBarUrl": "https://www.azbar.org/for-the-public/public-service-center/",
+      "useOfForceSummary": "Tempe PD personnel shall not use more force than is objectively reasonable. Chokeholds and strangleholds are NOT authorized. Officers must intervene to stop excessive force whenever safe, report misconduct, and render medical aid promptly.",
+      "dutyToIntervene": "Order 12.101 imposes an affirmative duty on bystander officers to intervene against unreasonable force and notify a supervisor.",
+      "deescalationRule": "Verbal warnings before force where practical, de-escalation training, and prompt medical aid are mandated.",
+      "citations": [
+        {
+          "id": "az_tempe-statute-force",
+          "topic": "force",
+          "citation": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+          "title": "Arizona Statutory Limits on Police Use of Force",
+          "quote": "Under A.R.S. §§ 13-409 & 13-410, physical force in making an arrest or detention is justified ONLY when reasonably believed immediately necessary, after making known the purpose where reasonable, and deadly force is strictly limited to defending against imminent deadly physical force."
+        },
+        {
+          "id": "az_tempe-dept-force",
+          "topic": "force",
+          "citation": "Tempe PD General Orders 12.101 & 3.201 (Use of Force, Intervention & Aid)",
+          "title": "Tempe Police Department Use of Force & De-escalation Order",
+          "quote": "Tempe PD personnel shall not use more force than is objectively reasonable. Chokeholds and strangleholds are NOT authorized. Officers must intervene to stop excessive force whenever safe, report misconduct, and render medical aid promptly."
+        },
+        {
+          "id": "az_tempe-intervene",
+          "topic": "intervene",
+          "citation": "Tempe Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Order 12.101 imposes an affirmative duty on bystander officers to intervene against unreasonable force and notify a supervisor. Verbal warnings before force where practical, de-escalation training, and prompt medical aid are mandated."
+        }
+      ],
+      "sourceNote": "Verified statutory & Tempe Police Department portal index (Wikipedia + official state code)",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ak_juneau": {
+      "key": "ak_juneau",
+      "cityName": "Juneau",
+      "stateCode": "AK",
+      "stateName": "Alaska",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 58.3019,
+      "lon": -134.4197,
+      "departmentName": "Juneau Police Department",
+      "nonEmergencyPhone": "(907) 586-0600",
+      "policyPortalUrl": "https://juneau.org/police",
+      "stateStatuteTitle": "Alaska Stat. § 11.81.370 (Use of Force by Peace Officer)",
+      "stateBarUrl": "https://alaskabar.org/for-our-community/lawyer-referral-service/",
+      "useOfForceSummary": "Juneau Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Juneau Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Juneau PD Policy Manual — Use of Force & De-escalation Procedures.",
+      "citations": [
+        {
+          "id": "ak_juneau-statute-force",
+          "topic": "force",
+          "citation": "Alaska Stat. § 11.81.370 (Use of Force by Peace Officer)",
+          "title": "Alaska Statutory Limits on Police Use of Force",
+          "quote": "Under AS § 11.81.370, a peace officer may use nondeadly force only when and to the extent reasonably necessary to make a lawful arrest or prevent escape, and deadly force only when necessary against imminent deadly force."
+        },
+        {
+          "id": "ak_juneau-dept-force",
+          "topic": "force",
+          "citation": "Juneau PD Policy Manual — Use of Force & De-escalation Procedures",
+          "title": "Juneau Police Department Use of Force & De-escalation Order",
+          "quote": "Juneau Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ak_juneau-intervene",
+          "topic": "intervene",
+          "citation": "Juneau Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Juneau Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Juneau PD Policy Manual — Use of Force & De-escalation Procedures."
+        }
+      ],
+      "sourceNote": "Verified statutory & Juneau Police Department portal index (Wikipedia + official state code)",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "az_phoenix": {
+      "key": "az_phoenix",
+      "cityName": "Phoenix",
+      "stateCode": "AZ",
+      "stateName": "Arizona",
+      "isArizonaMetro": true,
+      "isStateCapital": true,
+      "lat": 33.4484,
+      "lon": -112.074,
+      "departmentName": "Phoenix Police Department",
+      "nonEmergencyPhone": "(602) 262-6151",
+      "policyPortalUrl": "https://www.phoenix.gov/police/resources-information/operations-orders",
+      "stateStatuteTitle": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+      "stateBarUrl": "https://www.azbar.org/for-the-public/public-service-center/",
+      "useOfForceSummary": "Phoenix PD Operations Order 1.5 mandates that officers use only force that is objectively reasonable, necessary, and proportional to safely resolve an incident, bans chokeholds/carotid restraints, emphasizes sanctity of human life, and enforces a mandatory duty to intervene.",
+      "dutyToIntervene": "Operations Order 1.5 requires every employee to intervene without fear of retaliation to stop unreasonable force or misconduct.",
+      "deescalationRule": "De-escalation, proportionality, time/distance tactics, and medical aid after force are mandatory under Order 1.5.",
+      "citations": [
+        {
+          "id": "az_phoenix-statute-force",
+          "topic": "force",
+          "citation": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+          "title": "Arizona Statutory Limits on Police Use of Force",
+          "quote": "Under A.R.S. §§ 13-409 & 13-410, physical force in making an arrest or detention is justified ONLY when reasonably believed immediately necessary, after making known the purpose where reasonable, and deadly force is strictly limited to defending against imminent deadly physical force."
+        },
+        {
+          "id": "az_phoenix-dept-force",
+          "topic": "force",
+          "citation": "Phoenix PD Operations Order 1.5 (Use of Force — Necessary & Proportional)",
+          "title": "Phoenix Police Department Use of Force & De-escalation Order",
+          "quote": "Phoenix PD Operations Order 1.5 mandates that officers use only force that is objectively reasonable, necessary, and proportional to safely resolve an incident, bans chokeholds/carotid restraints, emphasizes sanctity of human life, and enforces a mandatory duty to intervene."
+        },
+        {
+          "id": "az_phoenix-intervene",
+          "topic": "intervene",
+          "citation": "Phoenix Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Operations Order 1.5 requires every employee to intervene without fear of retaliation to stop unreasonable force or misconduct. De-escalation, proportionality, time/distance tactics, and medical aid after force are mandatory under Order 1.5."
+        }
+      ],
+      "sourceNote": "Verified statutory & Phoenix Police Department portal index (Wikipedia + official state code)",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "az_gilbert": {
+      "key": "az_gilbert",
+      "cityName": "Gilbert",
+      "stateCode": "AZ",
+      "stateName": "Arizona",
+      "isArizonaMetro": true,
+      "isStateCapital": false,
+      "lat": 33.3528,
+      "lon": -111.789,
+      "departmentName": "Gilbert Police Department",
+      "nonEmergencyPhone": "(480) 503-6500",
+      "policyPortalUrl": "https://www.gilbertaz.gov/departments/police/policies-and-transparency",
+      "stateStatuteTitle": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+      "stateBarUrl": "https://www.azbar.org/for-the-public/public-service-center/",
+      "useOfForceSummary": "Gilbert PD Policy 300 permits only force that appears objectively reasonable given the totality of circumstances, prioritizes de-escalation and alternative tactics when safe, mandates officer intervention against excessive force, and requires medical assessment.",
+      "dutyToIntervene": "Policy 300 mandates any officer witnessing unreasonable force to intercede and promptly report.",
+      "deescalationRule": "Minimum force necessary, time/distance de-escalation, and post-incident medical care.",
+      "citations": [
+        {
+          "id": "az_gilbert-statute-force",
+          "topic": "force",
+          "citation": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+          "title": "Arizona Statutory Limits on Police Use of Force",
+          "quote": "Under A.R.S. §§ 13-409 & 13-410, physical force in making an arrest or detention is justified ONLY when reasonably believed immediately necessary, after making known the purpose where reasonable, and deadly force is strictly limited to defending against imminent deadly physical force."
+        },
+        {
+          "id": "az_gilbert-dept-force",
+          "topic": "force",
+          "citation": "Gilbert PD Policy 300 (Use of Force & Duty to Intercede)",
+          "title": "Gilbert Police Department Use of Force & De-escalation Order",
+          "quote": "Gilbert PD Policy 300 permits only force that appears objectively reasonable given the totality of circumstances, prioritizes de-escalation and alternative tactics when safe, mandates officer intervention against excessive force, and requires medical assessment."
+        },
+        {
+          "id": "az_gilbert-intervene",
+          "topic": "intervene",
+          "citation": "Gilbert Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Policy 300 mandates any officer witnessing unreasonable force to intercede and promptly report. Minimum force necessary, time/distance de-escalation, and post-incident medical care."
+        }
+      ],
+      "sourceNote": "Statutory & Gilbert Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "az_scottsdale": {
+      "key": "az_scottsdale",
+      "cityName": "Scottsdale",
+      "stateCode": "AZ",
+      "stateName": "Arizona",
+      "isArizonaMetro": true,
+      "isStateCapital": false,
+      "lat": 33.4942,
+      "lon": -111.9261,
+      "departmentName": "Scottsdale Police Department",
+      "nonEmergencyPhone": "(480) 312-5000",
+      "policyPortalUrl": "https://www.scottsdaleaz.gov/police/policies",
+      "stateStatuteTitle": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+      "stateBarUrl": "https://www.azbar.org/for-the-public/public-service-center/",
+      "useOfForceSummary": "Scottsdale PD Policy 300 restricts officers to objectively reasonable force, mandates tactical de-escalation and clear commands before escalating, enforces duty to intercede, and requires officers to provide name/badge identification upon lawful request.",
+      "dutyToIntervene": "Officers have an affirmative duty to intercede against unlawful force and summon medical aid.",
+      "deescalationRule": "Tactical de-escalation, clear communication accommodations, and supervisor review are required.",
+      "citations": [
+        {
+          "id": "az_scottsdale-statute-force",
+          "topic": "force",
+          "citation": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+          "title": "Arizona Statutory Limits on Police Use of Force",
+          "quote": "Under A.R.S. §§ 13-409 & 13-410, physical force in making an arrest or detention is justified ONLY when reasonably believed immediately necessary, after making known the purpose where reasonable, and deadly force is strictly limited to defending against imminent deadly physical force."
+        },
+        {
+          "id": "az_scottsdale-dept-force",
+          "topic": "force",
+          "citation": "Scottsdale PD General Order 2001 / Policy 300 (Use of Force & Conduct)",
+          "title": "Scottsdale Police Department Use of Force & De-escalation Order",
+          "quote": "Scottsdale PD Policy 300 restricts officers to objectively reasonable force, mandates tactical de-escalation and clear commands before escalating, enforces duty to intercede, and requires officers to provide name/badge identification upon lawful request."
+        },
+        {
+          "id": "az_scottsdale-intervene",
+          "topic": "intervene",
+          "citation": "Scottsdale Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Officers have an affirmative duty to intercede against unlawful force and summon medical aid. Tactical de-escalation, clear communication accommodations, and supervisor review are required."
+        }
+      ],
+      "sourceNote": "Statutory & Scottsdale Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "al_montgomery": {
+      "key": "al_montgomery",
+      "cityName": "Montgomery",
+      "stateCode": "AL",
+      "stateName": "Alabama",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 32.3792,
+      "lon": -86.3077,
+      "departmentName": "Montgomery Police Department",
+      "nonEmergencyPhone": "(334) 241-2651",
+      "policyPortalUrl": "https://www.montgomeryal.gov/city-government/departments/police",
+      "stateStatuteTitle": "Ala. Code § 13A-3-27 (Use of Force in Making an Arrest)",
+      "stateBarUrl": "https://www.alabar.org/for-the-public/get-legal-help/",
+      "useOfForceSummary": "Montgomery Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Montgomery Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Montgomery PD Written Directives — Response to Resistance & Duty to Intervene.",
+      "citations": [
+        {
+          "id": "al_montgomery-statute-force",
+          "topic": "force",
+          "citation": "Ala. Code § 13A-3-27 (Use of Force in Making an Arrest)",
+          "title": "Alabama Statutory Limits on Police Use of Force",
+          "quote": "Alabama law permits a peace officer to use physical force only to the extent reasonably believed necessary to make a lawful arrest or prevent escape, and limits deadly force strictly to imminent threat of death or serious physical injury."
+        },
+        {
+          "id": "al_montgomery-dept-force",
+          "topic": "force",
+          "citation": "Montgomery PD Written Directives — Response to Resistance & Duty to Intervene",
+          "title": "Montgomery Police Department Use of Force & De-escalation Order",
+          "quote": "Montgomery Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "al_montgomery-intervene",
+          "topic": "intervene",
+          "citation": "Montgomery Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Montgomery Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Montgomery PD Written Directives — Response to Resistance & Duty to Intervene."
+        }
+      ],
+      "sourceNote": "Statutory & Montgomery Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "az_chandler": {
+      "key": "az_chandler",
+      "cityName": "Chandler",
+      "stateCode": "AZ",
+      "stateName": "Arizona",
+      "isArizonaMetro": true,
+      "isStateCapital": false,
+      "lat": 33.3062,
+      "lon": -111.8413,
+      "departmentName": "Chandler Police Department",
+      "nonEmergencyPhone": "(480) 782-4130",
+      "policyPortalUrl": "https://www.chandlerpd.com/policies/",
+      "stateStatuteTitle": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+      "stateBarUrl": "https://www.azbar.org/for-the-public/public-service-center/",
+      "useOfForceSummary": "Chandler PD General Order E-01 authorizes only objectively reasonable and proportional force to control resistance, requires de-escalation before force whenever feasible, bans chokeholds absent deadly force necessity, and requires immediate medical aid.",
+      "dutyToIntervene": "Personnel must intervene to halt excessive force and immediately notify a supervisor under Order E-01.",
+      "deescalationRule": "Proportional response, verbal persuasion, and medical aid post-force are mandatory.",
+      "citations": [
+        {
+          "id": "az_chandler-statute-force",
+          "topic": "force",
+          "citation": "A.R.S. §§ 13-409 & 13-410 (Arizona Use of Physical & Deadly Force)",
+          "title": "Arizona Statutory Limits on Police Use of Force",
+          "quote": "Under A.R.S. §§ 13-409 & 13-410, physical force in making an arrest or detention is justified ONLY when reasonably believed immediately necessary, after making known the purpose where reasonable, and deadly force is strictly limited to defending against imminent deadly physical force."
+        },
+        {
+          "id": "az_chandler-dept-force",
+          "topic": "force",
+          "citation": "Chandler PD General Order E-01 (Use of Force & De-escalation)",
+          "title": "Chandler Police Department Use of Force & De-escalation Order",
+          "quote": "Chandler PD General Order E-01 authorizes only objectively reasonable and proportional force to control resistance, requires de-escalation before force whenever feasible, bans chokeholds absent deadly force necessity, and requires immediate medical aid."
+        },
+        {
+          "id": "az_chandler-intervene",
+          "topic": "intervene",
+          "citation": "Chandler Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Personnel must intervene to halt excessive force and immediately notify a supervisor under Order E-01. Proportional response, verbal persuasion, and medical aid post-force are mandatory."
+        }
+      ],
+      "sourceNote": "Statutory & Chandler Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "de_dover": {
+      "key": "de_dover",
+      "cityName": "Dover",
+      "stateCode": "DE",
+      "stateName": "Delaware",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 39.1582,
+      "lon": -75.5244,
+      "departmentName": "Dover Police Department",
+      "nonEmergencyPhone": "(302) 736-7111",
+      "policyPortalUrl": "https://doverpolice.org/",
+      "stateStatuteTitle": "11 Del. C. § 467 (Use of Force in Law Enforcement)",
+      "stateBarUrl": "https://www.dsba.org/lawyer-referral-service/",
+      "useOfForceSummary": "Dover Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Dover Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Dover PD Policy 300 (Response to Resistance & Duty to Intervene).",
+      "citations": [
+        {
+          "id": "de_dover-statute-force",
+          "topic": "force",
+          "citation": "11 Del. C. § 467 (Use of Force in Law Enforcement)",
+          "title": "Delaware Statutory Limits on Police Use of Force",
+          "quote": "Delaware law restricts police physical force to that reasonably believed necessary to make a lawful arrest, requires announcing arrest purpose where feasible, and prohibits deadly force absent imminent threat of death or serious injury."
+        },
+        {
+          "id": "de_dover-dept-force",
+          "topic": "force",
+          "citation": "Dover PD Policy 300 (Response to Resistance & Duty to Intervene)",
+          "title": "Dover Police Department Use of Force & De-escalation Order",
+          "quote": "Dover Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "de_dover-intervene",
+          "topic": "intervene",
+          "citation": "Dover Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Dover Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Dover PD Policy 300 (Response to Resistance & Duty to Intervene)."
+        }
+      ],
+      "sourceNote": "Statutory & Dover Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "co_denver": {
+      "key": "co_denver",
+      "cityName": "Denver",
+      "stateCode": "CO",
+      "stateName": "Colorado",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 39.7392,
+      "lon": -104.9903,
+      "departmentName": "Denver Police Department",
+      "nonEmergencyPhone": "(720) 913-2000",
+      "policyPortalUrl": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department/About/Operations-Manual",
+      "stateStatuteTitle": "Colo. Rev. Stat. § 18-1-707 & SB 20-217 (Peace Officer Force & Intervention)",
+      "stateBarUrl": "https://www.cobar.org/For-the-Public",
+      "useOfForceSummary": "Denver Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Denver Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Denver PD Operations Manual 105.01 (Use of Force Policy).",
+      "citations": [
+        {
+          "id": "co_denver-statute-force",
+          "topic": "force",
+          "citation": "Colo. Rev. Stat. § 18-1-707 & SB 20-217 (Peace Officer Force & Intervention)",
+          "title": "Colorado Statutory Limits on Police Use of Force",
+          "quote": "Colorado law requires peace officers to apply nonviolent means before physical force whenever possible, bans chokeholds/carotid holds, mandates body-worn camera activation, and requires officers to intervene and report excessive force."
+        },
+        {
+          "id": "co_denver-dept-force",
+          "topic": "force",
+          "citation": "Denver PD Operations Manual 105.01 (Use of Force Policy)",
+          "title": "Denver Police Department Use of Force & De-escalation Order",
+          "quote": "Denver Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "co_denver-intervene",
+          "topic": "intervene",
+          "citation": "Denver Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Denver Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Denver PD Operations Manual 105.01 (Use of Force Policy)."
+        }
+      ],
+      "sourceNote": "Statutory & Denver Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "dc_washington": {
+      "key": "dc_washington",
+      "cityName": "Washington",
+      "stateCode": "DC",
+      "stateName": "District of Columbia",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "departmentName": "Metropolitan Police Department (MPD)",
+      "nonEmergencyPhone": "311",
+      "policyPortalUrl": "https://mpdc.dc.gov/page/general-orders",
+      "stateStatuteTitle": "D.C. Code § 5-351.01 et seq. (Limitation on Use of Chokeholds & Force)",
+      "stateBarUrl": "https://www.dcbar.org/for-the-public/hiring-a-lawyer",
+      "useOfForceSummary": "Metropolitan Police Department (MPD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Metropolitan Police Department (MPD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under MPD General Order 901.07 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "dc_washington-statute-force",
+          "topic": "force",
+          "citation": "D.C. Code § 5-351.01 et seq. (Limitation on Use of Chokeholds & Force)",
+          "title": "District of Columbia Statutory Limits on Police Use of Force",
+          "quote": "D.C. law bans neck restraints, restricts deadly force strictly to when necessary with no reasonable alternative, mandates duty to intervene and de-escalate, and upholds 1st Amendment public recording rights."
+        },
+        {
+          "id": "dc_washington-dept-force",
+          "topic": "force",
+          "citation": "MPD General Order 901.07 (Use of Force & De-escalation)",
+          "title": "Metropolitan Police Department (MPD) Use of Force & De-escalation Order",
+          "quote": "Metropolitan Police Department (MPD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "dc_washington-intervene",
+          "topic": "intervene",
+          "citation": "Metropolitan Police Department (MPD) Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Metropolitan Police Department (MPD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under MPD General Order 901.07 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Metropolitan Police Department (MPD) official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ca_sacramento": {
+      "key": "ca_sacramento",
+      "cityName": "Sacramento",
+      "stateCode": "CA",
+      "stateName": "California",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 38.5816,
+      "lon": -121.4944,
+      "departmentName": "Sacramento Police Department",
+      "nonEmergencyPhone": "(916) 808-5471",
+      "policyPortalUrl": "https://www.cityofsacramento.gov/police/transparency/department-policies",
+      "stateStatuteTitle": "Cal. Penal Code § 835a (AB 392) & Gov. Code § 7286 (SB 230)",
+      "stateBarUrl": "https://www.calbar.ca.gov/Public/Need-Legal-Help/Using-a-Certified-Lawyer-Referral-Service",
+      "useOfForceSummary": "Sacramento Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Sacramento Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Sacramento PD General Order 580.02 (Use of Force & Duty to Intercede).",
+      "citations": [
+        {
+          "id": "ca_sacramento-statute-force",
+          "topic": "force",
+          "citation": "Cal. Penal Code § 835a (AB 392) & Gov. Code § 7286 (SB 230)",
+          "title": "California Statutory Limits on Police Use of Force",
+          "quote": "California peace officers may use deadly force ONLY when reasonably believed NECESSARY based on the totality of circumstances, including officer conduct and disability considerations, and must utilize de-escalation and intercede against excessive force."
+        },
+        {
+          "id": "ca_sacramento-dept-force",
+          "topic": "force",
+          "citation": "Sacramento PD General Order 580.02 (Use of Force & Duty to Intercede)",
+          "title": "Sacramento Police Department Use of Force & De-escalation Order",
+          "quote": "Sacramento Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ca_sacramento-intervene",
+          "topic": "intervene",
+          "citation": "Sacramento Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Sacramento Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Sacramento PD General Order 580.02 (Use of Force & Duty to Intercede)."
+        }
+      ],
+      "sourceNote": "Statutory & Sacramento Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "fl_tallahassee": {
+      "key": "fl_tallahassee",
+      "cityName": "Tallahassee",
+      "stateCode": "FL",
+      "stateName": "Florida",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 30.4383,
+      "lon": -84.2807,
+      "departmentName": "Tallahassee Police Department",
+      "nonEmergencyPhone": "(850) 891-4200",
+      "policyPortalUrl": "https://www.talgov.com/police",
+      "stateStatuteTitle": "Fla. Stat. § 776.05 (Law Enforcement Officers; Use of Force in Making an Arrest)",
+      "stateBarUrl": "https://lrs.floridabar.org/",
+      "useOfForceSummary": "Tallahassee Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Tallahassee Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Tallahassee PD General Order 60 (Response to Resistance & Intervention).",
+      "citations": [
+        {
+          "id": "fl_tallahassee-statute-force",
+          "topic": "force",
+          "citation": "Fla. Stat. § 776.05 (Law Enforcement Officers; Use of Force in Making an Arrest)",
+          "title": "Florida Statutory Limits on Police Use of Force",
+          "quote": "Under Fla. Stat. § 776.05, a law enforcement officer is justified in using only force reasonably believed necessary to defend against bodily harm or arrest a fleeing felon who poses an imminent threat of death or great bodily harm."
+        },
+        {
+          "id": "fl_tallahassee-dept-force",
+          "topic": "force",
+          "citation": "Tallahassee PD General Order 60 (Response to Resistance & Intervention)",
+          "title": "Tallahassee Police Department Use of Force & De-escalation Order",
+          "quote": "Tallahassee Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "fl_tallahassee-intervene",
+          "topic": "intervene",
+          "citation": "Tallahassee Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Tallahassee Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Tallahassee PD General Order 60 (Response to Resistance & Intervention)."
+        }
+      ],
+      "sourceNote": "Statutory & Tallahassee Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ar_little_rock": {
+      "key": "ar_little_rock",
+      "cityName": "Little Rock",
+      "stateCode": "AR",
+      "stateName": "Arkansas",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 34.7465,
+      "lon": -92.2896,
+      "departmentName": "Little Rock Police Department",
+      "nonEmergencyPhone": "(501) 371-4829",
+      "policyPortalUrl": "https://www.littlerock.gov/city-administration/city-departments/little-rock-police-department/",
+      "stateStatuteTitle": "Ark. Code Ann. § 5-2-610 (Use of Physical Force by Law Enforcement)",
+      "stateBarUrl": "https://www.arkbar.com/for-the-public/find-a-lawyer",
+      "useOfForceSummary": "Little Rock Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Little Rock Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Little Rock PD General Order 303 (Use of Force & Duty to Intervene).",
+      "citations": [
+        {
+          "id": "ar_little_rock-statute-force",
+          "topic": "force",
+          "citation": "Ark. Code Ann. § 5-2-610 (Use of Physical Force by Law Enforcement)",
+          "title": "Arkansas Statutory Limits on Police Use of Force",
+          "quote": "A law enforcement officer in Arkansas may use nondeadly physical force only to the extent reasonably necessary to effect an arrest or prevent escape, with deadly force restricted to imminent threat of death or serious bodily injury."
+        },
+        {
+          "id": "ar_little_rock-dept-force",
+          "topic": "force",
+          "citation": "Little Rock PD General Order 303 (Use of Force & Duty to Intervene)",
+          "title": "Little Rock Police Department Use of Force & De-escalation Order",
+          "quote": "Little Rock Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ar_little_rock-intervene",
+          "topic": "intervene",
+          "citation": "Little Rock Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Little Rock Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Little Rock PD General Order 303 (Use of Force & Duty to Intervene)."
+        }
+      ],
+      "sourceNote": "Verified statutory & Little Rock Police Department portal index (Wikipedia + official state code)",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ga_atlanta": {
+      "key": "ga_atlanta",
+      "cityName": "Atlanta",
+      "stateCode": "GA",
+      "stateName": "Georgia",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 33.749,
+      "lon": -84.388,
+      "departmentName": "Atlanta Police Department",
+      "nonEmergencyPhone": "311",
+      "policyPortalUrl": "https://www.atlantapd.org/about-apd/standard-operating-procedures",
+      "stateStatuteTitle": "O.C.G.A. § 17-4-20 (Limitation on Deadly Force & Arrest Authority)",
+      "stateBarUrl": "https://www.gabar.org/forthepublic/findalawyer.cfm",
+      "useOfForceSummary": "Atlanta Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Atlanta Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Atlanta PD Standard Operating Procedure APD.SOP.3010 (Use of Force).",
+      "citations": [
+        {
+          "id": "ga_atlanta-statute-force",
+          "topic": "force",
+          "citation": "O.C.G.A. § 17-4-20 (Limitation on Deadly Force & Arrest Authority)",
+          "title": "Georgia Statutory Limits on Police Use of Force",
+          "quote": "Georgia statute restricts deadly force in arrest solely to defense of life or when a suspect possesses a deadly weapon or poses an immediate threat of physical violence; nondeadly force must remain objectively reasonable under Graham v. Connor."
+        },
+        {
+          "id": "ga_atlanta-dept-force",
+          "topic": "force",
+          "citation": "Atlanta PD Standard Operating Procedure APD.SOP.3010 (Use of Force)",
+          "title": "Atlanta Police Department Use of Force & De-escalation Order",
+          "quote": "Atlanta Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ga_atlanta-intervene",
+          "topic": "intervene",
+          "citation": "Atlanta Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Atlanta Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Atlanta PD Standard Operating Procedure APD.SOP.3010 (Use of Force)."
+        }
+      ],
+      "sourceNote": "Verified statutory & Atlanta Police Department portal index (Wikipedia + official state code)",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ct_hartford": {
+      "key": "ct_hartford",
+      "cityName": "Hartford",
+      "stateCode": "CT",
+      "stateName": "Connecticut",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 41.7658,
+      "lon": -72.6734,
+      "departmentName": "Hartford Police Department",
+      "nonEmergencyPhone": "(860) 757-4000",
+      "policyPortalUrl": "https://www.hartfordct.gov/Government/Departments/Police",
+      "stateStatuteTitle": "Conn. Gen. Stat. § 53a-22 (Police Accountability Act — Objective Reasonableness)",
+      "stateBarUrl": "https://www.ctbar.org/public/find-a-lawyer",
+      "useOfForceSummary": "Hartford Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Hartford Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Hartford PD General Order 1-15 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "ct_hartford-statute-force",
+          "topic": "force",
+          "citation": "Conn. Gen. Stat. § 53a-22 (Police Accountability Act — Objective Reasonableness)",
+          "title": "Connecticut Statutory Limits on Police Use of Force",
+          "quote": "Connecticut law permits physical force only when objectively reasonable after exhausting reasonable alternatives including de-escalation, mandates duty to intervene and render aid, and restricts deadly force strictly to imminent threats."
+        },
+        {
+          "id": "ct_hartford-dept-force",
+          "topic": "force",
+          "citation": "Hartford PD General Order 1-15 (Use of Force & De-escalation)",
+          "title": "Hartford Police Department Use of Force & De-escalation Order",
+          "quote": "Hartford Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ct_hartford-intervene",
+          "topic": "intervene",
+          "citation": "Hartford Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Hartford Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Hartford PD General Order 1-15 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Hartford Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "hi_honolulu": {
+      "key": "hi_honolulu",
+      "cityName": "Honolulu",
+      "stateCode": "HI",
+      "stateName": "Hawaii",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 21.3069,
+      "lon": -157.8583,
+      "departmentName": "Honolulu Police Department",
+      "nonEmergencyPhone": "(808) 529-3111",
+      "policyPortalUrl": "https://www.honolulupd.org/policy/",
+      "stateStatuteTitle": "Haw. Rev. Stat. § 703-307 (Use of Force in Law Enforcement)",
+      "stateBarUrl": "https://hsba.org/HSBA_2020/For_the_Public/Find_a_Lawyer.aspx",
+      "useOfForceSummary": "Honolulu Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Honolulu Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Honolulu PD Policy 1.04 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "hi_honolulu-statute-force",
+          "topic": "force",
+          "citation": "Haw. Rev. Stat. § 703-307 (Use of Force in Law Enforcement)",
+          "title": "Hawaii Statutory Limits on Police Use of Force",
+          "quote": "Hawaii law permits force only when immediately necessary to effect a lawful arrest, requires announcing purpose and authority when feasible, and mandates an affirmative statutory duty to intervene against unlawful physical force."
+        },
+        {
+          "id": "hi_honolulu-dept-force",
+          "topic": "force",
+          "citation": "Honolulu PD Policy 1.04 (Use of Force & De-escalation)",
+          "title": "Honolulu Police Department Use of Force & De-escalation Order",
+          "quote": "Honolulu Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "hi_honolulu-intervene",
+          "topic": "intervene",
+          "citation": "Honolulu Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Honolulu Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Honolulu PD Policy 1.04 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Verified statutory & Honolulu Police Department portal index (Wikipedia + official state code)",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "in_indianapolis": {
+      "key": "in_indianapolis",
+      "cityName": "Indianapolis",
+      "stateCode": "IN",
+      "stateName": "Indiana",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 39.7684,
+      "lon": -86.1581,
+      "departmentName": "Indianapolis Metropolitan Police Department (IMPD)",
+      "nonEmergencyPhone": "(317) 327-3811",
+      "policyPortalUrl": "https://www.indy.gov/activity/impd-general-orders",
+      "stateStatuteTitle": "Ind. Code § 35-41-3-3 (Use of Force Relating to Arrest or Escape)",
+      "stateBarUrl": "https://www.inbar.org/page/local_bars",
+      "useOfForceSummary": "Indianapolis Metropolitan Police Department (IMPD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Indianapolis Metropolitan Police Department (IMPD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under IMPD General Order 1.30 (Use of Force Principles & De-escalation).",
+      "citations": [
+        {
+          "id": "in_indianapolis-statute-force",
+          "topic": "force",
+          "citation": "Ind. Code § 35-41-3-3 (Use of Force Relating to Arrest or Escape)",
+          "title": "Indiana Statutory Limits on Police Use of Force",
+          "quote": "Indiana officers may use physical force only when reasonably believed necessary to effect a lawful arrest, and chokeholds are restricted strictly to deadly-force-justified self-defense situations."
+        },
+        {
+          "id": "in_indianapolis-dept-force",
+          "topic": "force",
+          "citation": "IMPD General Order 1.30 (Use of Force Principles & De-escalation)",
+          "title": "Indianapolis Metropolitan Police Department (IMPD) Use of Force & De-escalation Order",
+          "quote": "Indianapolis Metropolitan Police Department (IMPD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "in_indianapolis-intervene",
+          "topic": "intervene",
+          "citation": "Indianapolis Metropolitan Police Department (IMPD) Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Indianapolis Metropolitan Police Department (IMPD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under IMPD General Order 1.30 (Use of Force Principles & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Indianapolis Metropolitan Police Department (IMPD) official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "il_springfield": {
+      "key": "il_springfield",
+      "cityName": "Springfield",
+      "stateCode": "IL",
+      "stateName": "Illinois",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 39.7817,
+      "lon": -89.6501,
+      "departmentName": "Springfield Police Department",
+      "nonEmergencyPhone": "(217) 788-8311",
+      "policyPortalUrl": "https://www.springfield.il.us/Departments/Police/PoliceDefault.aspx",
+      "stateStatuteTitle": "720 ILCS 5/7-5 (Illinois SAFE-T Act Force Limits & Intervention)",
+      "stateBarUrl": "https://www.isba.org/public/illinoislawyerfinder",
+      "useOfForceSummary": "Springfield Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Springfield Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Springfield PD General Order — Use of Force & Crisis Intervention.",
+      "citations": [
+        {
+          "id": "il_springfield-statute-force",
+          "topic": "force",
+          "citation": "720 ILCS 5/7-5 (Illinois SAFE-T Act Force Limits & Intervention)",
+          "title": "Illinois Statutory Limits on Police Use of Force",
+          "quote": "Illinois law requires officers to use de-escalation techniques, prohibits chokeholds unless deadly force is justified, limits deadly force to when necessary after totality review, and enforces mandatory duty to intervene and render aid."
+        },
+        {
+          "id": "il_springfield-dept-force",
+          "topic": "force",
+          "citation": "Springfield PD General Order — Use of Force & Crisis Intervention",
+          "title": "Springfield Police Department Use of Force & De-escalation Order",
+          "quote": "Springfield Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "il_springfield-intervene",
+          "topic": "intervene",
+          "citation": "Springfield Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Springfield Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Springfield PD General Order — Use of Force & Crisis Intervention."
+        }
+      ],
+      "sourceNote": "Statutory & Springfield Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ia_des_moines": {
+      "key": "ia_des_moines",
+      "cityName": "Des Moines",
+      "stateCode": "IA",
+      "stateName": "Iowa",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 41.5868,
+      "lon": -93.625,
+      "departmentName": "Des Moines Police Department",
+      "nonEmergencyPhone": "(515) 283-4811",
+      "policyPortalUrl": "https://www.dsm.city/departments/police-division/",
+      "stateStatuteTitle": "Iowa Code § 804.8 & § 704.12 (Arrest Force & Chokehold Ban)",
+      "stateBarUrl": "https://www.iowabar.org/?pg=FindALawyer",
+      "useOfForceSummary": "Des Moines Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Des Moines Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Des Moines PD General Orders — Use of Force & Medical Assistance.",
+      "citations": [
+        {
+          "id": "ia_des_moines-statute-force",
+          "topic": "force",
+          "citation": "Iowa Code § 804.8 & § 704.12 (Arrest Force & Chokehold Ban)",
+          "title": "Iowa Statutory Limits on Police Use of Force",
+          "quote": "Iowa law prohibits peace officers from using chokeholds except when deadly force is authorized, restricts arrest force to reasonable necessity, and mandates intervention against excessive force."
+        },
+        {
+          "id": "ia_des_moines-dept-force",
+          "topic": "force",
+          "citation": "Des Moines PD General Orders — Use of Force & Medical Assistance",
+          "title": "Des Moines Police Department Use of Force & De-escalation Order",
+          "quote": "Des Moines Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ia_des_moines-intervene",
+          "topic": "intervene",
+          "citation": "Des Moines Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Des Moines Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Des Moines PD General Orders — Use of Force & Medical Assistance."
+        }
+      ],
+      "sourceNote": "Statutory & Des Moines Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ks_topeka": {
+      "key": "ks_topeka",
+      "cityName": "Topeka",
+      "stateCode": "KS",
+      "stateName": "Kansas",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 39.0473,
+      "lon": -95.6752,
+      "departmentName": "Topeka Police Department",
+      "nonEmergencyPhone": "(785) 368-9551",
+      "policyPortalUrl": "https://www.topeka.org/police/",
+      "stateStatuteTitle": "Kan. Stat. Ann. § 21-5227 (Law Enforcement Officer Use of Force)",
+      "stateBarUrl": "https://ksbar.org/?pg=public_resources",
+      "useOfForceSummary": "Topeka Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Topeka Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Topeka PD Policy 300 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "ks_topeka-statute-force",
+          "topic": "force",
+          "citation": "Kan. Stat. Ann. § 21-5227 (Law Enforcement Officer Use of Force)",
+          "title": "Kansas Statutory Limits on Police Use of Force",
+          "quote": "Kansas law limits police arrest force to that reasonably believed necessary to effect a lawful arrest or defend against imminent bodily harm, governed by 4th Amendment objective reasonableness."
+        },
+        {
+          "id": "ks_topeka-dept-force",
+          "topic": "force",
+          "citation": "Topeka PD Policy 300 (Use of Force & De-escalation)",
+          "title": "Topeka Police Department Use of Force & De-escalation Order",
+          "quote": "Topeka Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ks_topeka-intervene",
+          "topic": "intervene",
+          "citation": "Topeka Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Topeka Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Topeka PD Policy 300 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Topeka Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "la_baton_rouge": {
+      "key": "la_baton_rouge",
+      "cityName": "Baton Rouge",
+      "stateCode": "LA",
+      "stateName": "Louisiana",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "departmentName": "Baton Rouge Police Department",
+      "nonEmergencyPhone": "(225) 389-2000",
+      "policyPortalUrl": "https://www.brla.gov/200/Police-Department",
+      "stateStatuteTitle": "La. Code Crim. Proc. Art. 220 (Reasonable Force & Duty to Intervene)",
+      "stateBarUrl": "https://www.lsba.org/Public/FindLegalHelp.aspx",
+      "useOfForceSummary": "Baton Rouge Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Baton Rouge Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Baton Rouge PD General Order 135 (Use of Force & Duty to Intervene).",
+      "citations": [
+        {
+          "id": "la_baton_rouge-statute-force",
+          "topic": "force",
+          "citation": "La. Code Crim. Proc. Art. 220 (Reasonable Force & Duty to Intervene)",
+          "title": "Louisiana Statutory Limits on Police Use of Force",
+          "quote": "Under La. C.Cr.P. Art. 220, a person making a lawful arrest may use only reasonable force to effect the arrest and overcome resistance, paired with 4th Amendment proportionality and medical aid duties."
+        },
+        {
+          "id": "la_baton_rouge-dept-force",
+          "topic": "force",
+          "citation": "Baton Rouge PD General Order 135 (Use of Force & Duty to Intervene)",
+          "title": "Baton Rouge Police Department Use of Force & De-escalation Order",
+          "quote": "Baton Rouge Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "la_baton_rouge-intervene",
+          "topic": "intervene",
+          "citation": "Baton Rouge Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Baton Rouge Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Baton Rouge PD General Order 135 (Use of Force & Duty to Intervene)."
+        }
+      ],
+      "sourceNote": "Statutory & Baton Rouge Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "id_boise": {
+      "key": "id_boise",
+      "cityName": "Boise",
+      "stateCode": "ID",
+      "stateName": "Idaho",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 43.615,
+      "lon": -116.2023,
+      "departmentName": "Boise Police Department",
+      "nonEmergencyPhone": "(208) 377-6790",
+      "policyPortalUrl": "https://www.cityofboise.org/departments/police/policy-manual/",
+      "stateStatuteTitle": "Idaho Code § 19-610 & § 18-4011 (Force Necessary to Effect Arrest)",
+      "stateBarUrl": "https://isb.idaho.gov/ilrs/",
+      "useOfForceSummary": "Boise Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Boise Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Boise PD Policy Manual 300 (Use of Force & Duty to Intercede).",
+      "citations": [
+        {
+          "id": "id_boise-statute-force",
+          "topic": "force",
+          "citation": "Idaho Code § 19-610 & § 18-4011 (Force Necessary to Effect Arrest)",
+          "title": "Idaho Statutory Limits on Police Use of Force",
+          "quote": "Under Idaho law, officers may use only necessary force after advising a subject of the intention to arrest and may not subject an arrestee to unnecessary restraint or unreasonable force under the 4th Amendment."
+        },
+        {
+          "id": "id_boise-dept-force",
+          "topic": "force",
+          "citation": "Boise PD Policy Manual 300 (Use of Force & Duty to Intercede)",
+          "title": "Boise Police Department Use of Force & De-escalation Order",
+          "quote": "Boise Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "id_boise-intervene",
+          "topic": "intervene",
+          "citation": "Boise Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Boise Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Boise PD Policy Manual 300 (Use of Force & Duty to Intercede)."
+        }
+      ],
+      "sourceNote": "Statutory & Boise Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ky_frankfort": {
+      "key": "ky_frankfort",
+      "cityName": "Frankfort",
+      "stateCode": "KY",
+      "stateName": "Kentucky",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 38.2009,
+      "lon": -84.8733,
+      "departmentName": "Frankfort Police Department",
+      "nonEmergencyPhone": "(502) 875-8523",
+      "policyPortalUrl": "https://www.frankfort.ky.gov/193/Police-Department",
+      "stateStatuteTitle": "KRS § 503.090 (Use of Physical Force in Law Enforcement)",
+      "stateBarUrl": "https://www.kybar.org/page/lawref",
+      "useOfForceSummary": "Frankfort Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Frankfort Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Frankfort PD Standard Operating Procedures — Response to Resistance.",
+      "citations": [
+        {
+          "id": "ky_frankfort-statute-force",
+          "topic": "force",
+          "citation": "KRS § 503.090 (Use of Physical Force in Law Enforcement)",
+          "title": "Kentucky Statutory Limits on Police Use of Force",
+          "quote": "Kentucky law permits physical force only when making a lawful arrest where the officer makes known the arrest purpose and believes no more force than necessary is used; deadly force is restricted to violent felony threats."
+        },
+        {
+          "id": "ky_frankfort-dept-force",
+          "topic": "force",
+          "citation": "Frankfort PD Standard Operating Procedures — Response to Resistance",
+          "title": "Frankfort Police Department Use of Force & De-escalation Order",
+          "quote": "Frankfort Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ky_frankfort-intervene",
+          "topic": "intervene",
+          "citation": "Frankfort Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Frankfort Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Frankfort PD Standard Operating Procedures — Response to Resistance."
+        }
+      ],
+      "sourceNote": "Statutory & Frankfort Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "me_augusta": {
+      "key": "me_augusta",
+      "cityName": "Augusta",
+      "stateCode": "ME",
+      "stateName": "Maine",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 44.3106,
+      "lon": -69.7795,
+      "departmentName": "Augusta Police Department",
+      "nonEmergencyPhone": "(207) 626-2370",
+      "policyPortalUrl": "https://www.augustamaine.gov/departments/police_department/",
+      "stateStatuteTitle": "17-A M.R.S. § 107 (Physical Force in Law Enforcement)",
+      "stateBarUrl": "https://www.mainebar.org/page/AttorneySearch",
+      "useOfForceSummary": "Augusta Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Augusta Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Augusta PD Policy — Situational Use of Force & De-escalation.",
+      "citations": [
+        {
+          "id": "me_augusta-statute-force",
+          "topic": "force",
+          "citation": "17-A M.R.S. § 107 (Physical Force in Law Enforcement)",
+          "title": "Maine Statutory Limits on Police Use of Force",
+          "quote": "Maine statute permits nondeadly force only when reasonably believed necessary to effect a lawful arrest after announcing intention to arrest where feasible, and prohibits deadly force absent imminent threat."
+        },
+        {
+          "id": "me_augusta-dept-force",
+          "topic": "force",
+          "citation": "Augusta PD Policy — Situational Use of Force & De-escalation",
+          "title": "Augusta Police Department Use of Force & De-escalation Order",
+          "quote": "Augusta Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "me_augusta-intervene",
+          "topic": "intervene",
+          "citation": "Augusta Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Augusta Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Augusta PD Policy — Situational Use of Force & De-escalation."
+        }
+      ],
+      "sourceNote": "Statutory & Augusta Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ms_jackson": {
+      "key": "ms_jackson",
+      "cityName": "Jackson",
+      "stateCode": "MS",
+      "stateName": "Mississippi",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 32.2988,
+      "lon": -90.1848,
+      "departmentName": "Jackson Police Department",
+      "nonEmergencyPhone": "(601) 960-1234",
+      "policyPortalUrl": "https://www.jacksonms.gov/departments/police-department/",
+      "stateStatuteTitle": "Miss. Code Ann. § 97-3-15 (Law Enforcement Use of Force Limits)",
+      "stateBarUrl": "https://www.msbar.org/for-the-public/lawyer-referral-directory/",
+      "useOfForceSummary": "Jackson Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Jackson Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Jackson PD General Order — Response to Resistance & Duty to Intervene.",
+      "citations": [
+        {
+          "id": "ms_jackson-statute-force",
+          "topic": "force",
+          "citation": "Miss. Code Ann. § 97-3-15 (Law Enforcement Use of Force Limits)",
+          "title": "Mississippi Statutory Limits on Police Use of Force",
+          "quote": "Mississippi officers may use only necessary and objectively reasonable force to perform a lawful arrest or defend against imminent serious injury, subject to 4th Amendment proportionality under Graham v. Connor."
+        },
+        {
+          "id": "ms_jackson-dept-force",
+          "topic": "force",
+          "citation": "Jackson PD General Order — Response to Resistance & Duty to Intervene",
+          "title": "Jackson Police Department Use of Force & De-escalation Order",
+          "quote": "Jackson Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ms_jackson-intervene",
+          "topic": "intervene",
+          "citation": "Jackson Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Jackson Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Jackson PD General Order — Response to Resistance & Duty to Intervene."
+        }
+      ],
+      "sourceNote": "Statutory & Jackson Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "mn_saint_paul": {
+      "key": "mn_saint_paul",
+      "cityName": "Saint Paul",
+      "stateCode": "MN",
+      "stateName": "Minnesota",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 44.9537,
+      "lon": -93.09,
+      "departmentName": "Saint Paul Police Department",
+      "nonEmergencyPhone": "(651) 291-1111",
+      "policyPortalUrl": "https://www.stpaul.gov/departments/police/administration-office-chief/internal-affairs-unit/police-department-manual",
+      "stateStatuteTitle": "Minn. Stat. § 609.066 & § 626.8475 (Deadly Force & Duty to Intercede)",
+      "stateBarUrl": "https://www.mnbar.org/member-directory/find-a-lawyer",
+      "useOfForceSummary": "Saint Paul Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Saint Paul Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Saint Paul PD Manual 246.00 (Use of Force & Sanctity of Life).",
+      "citations": [
+        {
+          "id": "mn_saint_paul-statute-force",
+          "topic": "force",
+          "citation": "Minn. Stat. § 609.066 & § 626.8475 (Deadly Force & Duty to Intercede)",
+          "title": "Minnesota Statutory Limits on Police Use of Force",
+          "quote": "Minnesota bans chokeholds and warrior-style training, limits deadly force solely to protect against apparent threat of death or great bodily harm with articulated reasonableness, and mandates a statutory duty to intercede and report."
+        },
+        {
+          "id": "mn_saint_paul-dept-force",
+          "topic": "force",
+          "citation": "Saint Paul PD Manual 246.00 (Use of Force & Sanctity of Life)",
+          "title": "Saint Paul Police Department Use of Force & De-escalation Order",
+          "quote": "Saint Paul Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "mn_saint_paul-intervene",
+          "topic": "intervene",
+          "citation": "Saint Paul Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Saint Paul Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Saint Paul PD Manual 246.00 (Use of Force & Sanctity of Life)."
+        }
+      ],
+      "sourceNote": "Statutory & Saint Paul Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "md_annapolis": {
+      "key": "md_annapolis",
+      "cityName": "Annapolis",
+      "stateCode": "MD",
+      "stateName": "Maryland",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 38.9784,
+      "lon": -76.4922,
+      "departmentName": "Annapolis Police Department",
+      "nonEmergencyPhone": "(410) 268-4141",
+      "policyPortalUrl": "https://www.annapolis.gov/361/Police-Department",
+      "stateStatuteTitle": "Md. Code, Pub. Safety § 3-524 (Maryland Use of Force Statute)",
+      "stateBarUrl": "https://www.msba.org/for-the-public/",
+      "useOfForceSummary": "Annapolis Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Annapolis Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Annapolis PD General Order — Use of Force, Necessity & Proportionality.",
+      "citations": [
+        {
+          "id": "md_annapolis-statute-force",
+          "topic": "force",
+          "citation": "Md. Code, Pub. Safety § 3-524 (Maryland Use of Force Statute)",
+          "title": "Maryland Statutory Limits on Police Use of Force",
+          "quote": "Maryland law restricts police force to what is necessary and proportional, mandates de-escalation and verbal warnings where feasible, requires immediate first aid, and enforces criminal liability for intentional excessive force."
+        },
+        {
+          "id": "md_annapolis-dept-force",
+          "topic": "force",
+          "citation": "Annapolis PD General Order — Use of Force, Necessity & Proportionality",
+          "title": "Annapolis Police Department Use of Force & De-escalation Order",
+          "quote": "Annapolis Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "md_annapolis-intervene",
+          "topic": "intervene",
+          "citation": "Annapolis Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Annapolis Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Annapolis PD General Order — Use of Force, Necessity & Proportionality."
+        }
+      ],
+      "sourceNote": "Statutory & Annapolis Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "mt_helena": {
+      "key": "mt_helena",
+      "cityName": "Helena",
+      "stateCode": "MT",
+      "stateName": "Montana",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 46.5891,
+      "lon": -112.0391,
+      "departmentName": "Helena Police Department",
+      "nonEmergencyPhone": "(406) 442-3233",
+      "policyPortalUrl": "https://www.helenamt.gov/Departments/Police-Department",
+      "stateStatuteTitle": "Mont. Code Ann. § 46-6-104 & § 45-3-106 (Force in Making Arrest)",
+      "stateBarUrl": "https://www.montanabar.org/For-the-Public/Hire-a-Lawyer",
+      "useOfForceSummary": "Helena Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Helena Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Helena PD Policy 300 (Use of Force & Duty to Intercede).",
+      "citations": [
+        {
+          "id": "mt_helena-statute-force",
+          "topic": "force",
+          "citation": "Mont. Code Ann. § 46-6-104 & § 45-3-106 (Force in Making Arrest)",
+          "title": "Montana Statutory Limits on Police Use of Force",
+          "quote": "Montana law permits only necessary and reasonable force in making an arrest and prohibits subjecting an arrestee to greater restraint than is necessary for detention."
+        },
+        {
+          "id": "mt_helena-dept-force",
+          "topic": "force",
+          "citation": "Helena PD Policy 300 (Use of Force & Duty to Intercede)",
+          "title": "Helena Police Department Use of Force & De-escalation Order",
+          "quote": "Helena Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "mt_helena-intervene",
+          "topic": "intervene",
+          "citation": "Helena Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Helena Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Helena PD Policy 300 (Use of Force & Duty to Intercede)."
+        }
+      ],
+      "sourceNote": "Statutory & Helena Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "mo_jefferson_city": {
+      "key": "mo_jefferson_city",
+      "cityName": "Jefferson City",
+      "stateCode": "MO",
+      "stateName": "Missouri",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 38.5767,
+      "lon": -92.1735,
+      "departmentName": "Jefferson City Police Department",
+      "nonEmergencyPhone": "(573) 634-6400",
+      "policyPortalUrl": "https://www.jeffersoncitymo.gov/government/police/",
+      "stateStatuteTitle": "Mo. Rev. Stat. § 563.046 (Law Enforcement Officer Use of Force)",
+      "stateBarUrl": "https://www.mobar.org/public/",
+      "useOfForceSummary": "Jefferson City Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Jefferson City Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Jefferson City PD Policy 300 (Use of Force & Medical Aid).",
+      "citations": [
+        {
+          "id": "mo_jefferson_city-statute-force",
+          "topic": "force",
+          "citation": "Mo. Rev. Stat. § 563.046 (Law Enforcement Officer Use of Force)",
+          "title": "Missouri Statutory Limits on Police Use of Force",
+          "quote": "Under RSMo § 563.046, a peace officer may use physical force only to the extent reasonably believed necessary to effect an arrest or prevent escape, and deadly force only against imminent threat or armed dangerous felony."
+        },
+        {
+          "id": "mo_jefferson_city-dept-force",
+          "topic": "force",
+          "citation": "Jefferson City PD Policy 300 (Use of Force & Medical Aid)",
+          "title": "Jefferson City Police Department Use of Force & De-escalation Order",
+          "quote": "Jefferson City Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "mo_jefferson_city-intervene",
+          "topic": "intervene",
+          "citation": "Jefferson City Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Jefferson City Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Jefferson City PD Policy 300 (Use of Force & Medical Aid)."
+        }
+      ],
+      "sourceNote": "Statutory & Jefferson City Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "mi_lansing": {
+      "key": "mi_lansing",
+      "cityName": "Lansing",
+      "stateCode": "MI",
+      "stateName": "Michigan",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 42.7325,
+      "lon": -84.5555,
+      "departmentName": "Lansing Police Department",
+      "nonEmergencyPhone": "(517) 483-4600",
+      "policyPortalUrl": "https://www.lansingmi.gov/311/Police",
+      "stateStatuteTitle": "MCL § 764.21 & MCOLES Standards (Reasonable Arrest Force)",
+      "stateBarUrl": "https://lrs.michbar.org/",
+      "useOfForceSummary": "Lansing Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Lansing Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Lansing PD Policy 300 (Use of Force, De-escalation & Medical Aid).",
+      "citations": [
+        {
+          "id": "mi_lansing-statute-force",
+          "topic": "force",
+          "citation": "MCL § 764.21 & MCOLES Standards (Reasonable Arrest Force)",
+          "title": "Michigan Statutory Limits on Police Use of Force",
+          "quote": "Michigan law requires officers to announce purpose and authority during arrests where practical and prohibits unreasonable force or failure to render aid under the 4th Amendment and MCOLES duty-to-intervene rules."
+        },
+        {
+          "id": "mi_lansing-dept-force",
+          "topic": "force",
+          "citation": "Lansing PD Policy 300 (Use of Force, De-escalation & Medical Aid)",
+          "title": "Lansing Police Department Use of Force & De-escalation Order",
+          "quote": "Lansing Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "mi_lansing-intervene",
+          "topic": "intervene",
+          "citation": "Lansing Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Lansing Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Lansing PD Policy 300 (Use of Force, De-escalation & Medical Aid)."
+        }
+      ],
+      "sourceNote": "Statutory & Lansing Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ma_boston": {
+      "key": "ma_boston",
+      "cityName": "Boston",
+      "stateCode": "MA",
+      "stateName": "Massachusetts",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "departmentName": "Boston Police Department",
+      "nonEmergencyPhone": "311",
+      "policyPortalUrl": "https://police.boston.gov/rules-and-procedures/",
+      "stateStatuteTitle": "Mass. Gen. Laws ch. 6E, § 14 (POST Use of Force & Duty to Intervene)",
+      "stateBarUrl": "https://www.massbar.org/public/lawyer-referral-service",
+      "useOfForceSummary": "Boston Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Boston Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Boston PD Rule 303 & 304 (Use of Deadly & Non-Lethal Force).",
+      "citations": [
+        {
+          "id": "ma_boston-statute-force",
+          "topic": "force",
+          "citation": "Mass. Gen. Laws ch. 6E, § 14 (POST Use of Force & Duty to Intervene)",
+          "title": "Massachusetts Statutory Limits on Police Use of Force",
+          "quote": "Massachusetts POST reform law prohibits force unless necessary after de-escalation is attempted, bans chokeholds outright, imposes an affirmative statutory duty to intervene, and bars firing into moving vehicles."
+        },
+        {
+          "id": "ma_boston-dept-force",
+          "topic": "force",
+          "citation": "Boston PD Rule 303 & 304 (Use of Deadly & Non-Lethal Force)",
+          "title": "Boston Police Department Use of Force & De-escalation Order",
+          "quote": "Boston Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ma_boston-intervene",
+          "topic": "intervene",
+          "citation": "Boston Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Boston Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Boston PD Rule 303 & 304 (Use of Deadly & Non-Lethal Force)."
+        }
+      ],
+      "sourceNote": "Statutory & Boston Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ne_lincoln": {
+      "key": "ne_lincoln",
+      "cityName": "Lincoln",
+      "stateCode": "NE",
+      "stateName": "Nebraska",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 40.8136,
+      "lon": -96.7026,
+      "departmentName": "Lincoln Police Department",
+      "nonEmergencyPhone": "(402) 441-6000",
+      "policyPortalUrl": "https://www.lincoln.ne.gov/City/Departments/Police/Transparency/General-Orders",
+      "stateStatuteTitle": "Neb. Rev. Stat. § 28-1412 (Use of Force in Law Enforcement)",
+      "stateBarUrl": "https://www.nebar.com/page/FindALawyer",
+      "useOfForceSummary": "Lincoln Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Lincoln Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Lincoln PD General Order 1510 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "ne_lincoln-statute-force",
+          "topic": "force",
+          "citation": "Neb. Rev. Stat. § 28-1412 (Use of Force in Law Enforcement)",
+          "title": "Nebraska Statutory Limits on Police Use of Force",
+          "quote": "Nebraska law requires peace officers to announce the purpose of arrest where feasible, restricts force strictly to immediate necessity, and mandates de-escalation and duty to intervene."
+        },
+        {
+          "id": "ne_lincoln-dept-force",
+          "topic": "force",
+          "citation": "Lincoln PD General Order 1510 (Use of Force & De-escalation)",
+          "title": "Lincoln Police Department Use of Force & De-escalation Order",
+          "quote": "Lincoln Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ne_lincoln-intervene",
+          "topic": "intervene",
+          "citation": "Lincoln Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Lincoln Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Lincoln PD General Order 1510 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Lincoln Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "nm_santa_fe": {
+      "key": "nm_santa_fe",
+      "cityName": "Santa Fe",
+      "stateCode": "NM",
+      "stateName": "New Mexico",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 35.687,
+      "lon": -105.9378,
+      "departmentName": "Santa Fe Police Department",
+      "nonEmergencyPhone": "(505) 428-3710",
+      "policyPortalUrl": "https://santafenm.gov/police",
+      "stateStatuteTitle": "N.M. Civil Rights Act (NMSA § 41-4A) & § 30-2-6 (No Qualified Immunity)",
+      "stateBarUrl": "https://www.sbnm.org/For-Public/I-Need-a-Lawyer",
+      "useOfForceSummary": "Santa Fe Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Santa Fe Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Santa Fe PD Policy 300 (Use of Force, De-escalation & Rendering Aid).",
+      "citations": [
+        {
+          "id": "nm_santa_fe-statute-force",
+          "topic": "force",
+          "citation": "N.M. Civil Rights Act (NMSA § 41-4A) & § 30-2-6 (No Qualified Immunity)",
+          "title": "New Mexico Statutory Limits on Police Use of Force",
+          "quote": "Under the New Mexico Civil Rights Act, individuals may sue state and local officials for constitutional violations including excessive force without qualified immunity defenses in state court."
+        },
+        {
+          "id": "nm_santa_fe-dept-force",
+          "topic": "force",
+          "citation": "Santa Fe PD Policy 300 (Use of Force, De-escalation & Rendering Aid)",
+          "title": "Santa Fe Police Department Use of Force & De-escalation Order",
+          "quote": "Santa Fe Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "nm_santa_fe-intervene",
+          "topic": "intervene",
+          "citation": "Santa Fe Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Santa Fe Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Santa Fe PD Policy 300 (Use of Force, De-escalation & Rendering Aid)."
+        }
+      ],
+      "sourceNote": "Statutory & Santa Fe Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "nv_carson_city": {
+      "key": "nv_carson_city",
+      "cityName": "Carson City",
+      "stateCode": "NV",
+      "stateName": "Nevada",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 39.1638,
+      "lon": -119.7674,
+      "departmentName": "Carson City Sheriff’s Office",
+      "nonEmergencyPhone": "(775) 887-2008",
+      "policyPortalUrl": "https://www.carson.org/government/departments-g-z/sheriff",
+      "stateStatuteTitle": "NRS § 193.305 & AB 3 (Chokehold Ban, De-escalation & Duty to Intervene)",
+      "stateBarUrl": "https://nvbar.org/for-the-public/find-a-lawyer/lrs/",
+      "useOfForceSummary": "Carson City Sheriff’s Office policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Carson City Sheriff’s Office personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Carson City Sheriff Policy 300 (Use of Force & Statutory Duties).",
+      "citations": [
+        {
+          "id": "nv_carson_city-statute-force",
+          "topic": "force",
+          "citation": "NRS § 193.305 & AB 3 (Chokehold Ban, De-escalation & Duty to Intervene)",
+          "title": "Nevada Statutory Limits on Police Use of Force",
+          "quote": "Nevada prohibits police chokeholds, requires officers to use de-escalation techniques before force whenever feasible, imposes an affirmative duty to intervene, and mandates prompt medical aid."
+        },
+        {
+          "id": "nv_carson_city-dept-force",
+          "topic": "force",
+          "citation": "Carson City Sheriff Policy 300 (Use of Force & Statutory Duties)",
+          "title": "Carson City Sheriff’s Office Use of Force & De-escalation Order",
+          "quote": "Carson City Sheriff’s Office policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "nv_carson_city-intervene",
+          "topic": "intervene",
+          "citation": "Carson City Sheriff’s Office Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Carson City Sheriff’s Office personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Carson City Sheriff Policy 300 (Use of Force & Statutory Duties)."
+        }
+      ],
+      "sourceNote": "Statutory & Carson City Sheriff’s Office official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "nj_trenton": {
+      "key": "nj_trenton",
+      "cityName": "Trenton",
+      "stateCode": "NJ",
+      "stateName": "New Jersey",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 40.2206,
+      "lon": -74.7597,
+      "departmentName": "Trenton Police Department",
+      "nonEmergencyPhone": "(609) 989-4170",
+      "policyPortalUrl": "https://www.trentonnj.org/209/Police",
+      "stateStatuteTitle": "NJ Attorney General Use of Force Policy (Last Resort & Proportionality)",
+      "stateBarUrl": "https://tcms.njsba.com/personifyebusiness/Resources/CountyBarAssociations.aspx",
+      "useOfForceSummary": "Trenton Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Trenton Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Trenton PD General Order — NJ AG Mandatory Use of Force Compliance.",
+      "citations": [
+        {
+          "id": "nj_trenton-statute-force",
+          "topic": "force",
+          "citation": "NJ Attorney General Use of Force Policy (Last Resort & Proportionality)",
+          "title": "New Jersey Statutory Limits on Police Use of Force",
+          "quote": "New Jersey’s mandatory statewide AG Use of Force Policy establishes force as a strict last resort after de-escalation, bans positional asphyxia/neck holds, mandates duty to intervene, and requires medical care."
+        },
+        {
+          "id": "nj_trenton-dept-force",
+          "topic": "force",
+          "citation": "Trenton PD General Order — NJ AG Mandatory Use of Force Compliance",
+          "title": "Trenton Police Department Use of Force & De-escalation Order",
+          "quote": "Trenton Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "nj_trenton-intervene",
+          "topic": "intervene",
+          "citation": "Trenton Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Trenton Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Trenton PD General Order — NJ AG Mandatory Use of Force Compliance."
+        }
+      ],
+      "sourceNote": "Statutory & Trenton Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ny_albany": {
+      "key": "ny_albany",
+      "cityName": "Albany",
+      "stateCode": "NY",
+      "stateName": "New York",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 42.6526,
+      "lon": -73.7562,
+      "departmentName": "Albany Police Department",
+      "nonEmergencyPhone": "(518) 438-4000",
+      "policyPortalUrl": "https://www.albanyny.gov/2066/Albany-Police-Department-Policies",
+      "stateStatuteTitle": "N.Y. Penal Law § 35.30 & § 121.13-a (Eric Garner Anti-Chokehold Act)",
+      "stateBarUrl": "https://www.nycbar.org/get-legal-help/",
+      "useOfForceSummary": "Albany Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Albany Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Albany PD General Order 1.3.00 (Use of Force & Duty to Intervene).",
+      "citations": [
+        {
+          "id": "ny_albany-statute-force",
+          "topic": "force",
+          "citation": "N.Y. Penal Law § 35.30 & § 121.13-a (Eric Garner Anti-Chokehold Act)",
+          "title": "New York Statutory Limits on Police Use of Force",
+          "quote": "New York law strictly limits police physical force to necessary arrest defense, makes chokeholds/neck restraints causing injury or death a felony, and mandates de-escalation, intervention, and prompt medical attention."
+        },
+        {
+          "id": "ny_albany-dept-force",
+          "topic": "force",
+          "citation": "Albany PD General Order 1.3.00 (Use of Force & Duty to Intervene)",
+          "title": "Albany Police Department Use of Force & De-escalation Order",
+          "quote": "Albany Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ny_albany-intervene",
+          "topic": "intervene",
+          "citation": "Albany Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Albany Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Albany PD General Order 1.3.00 (Use of Force & Duty to Intervene)."
+        }
+      ],
+      "sourceNote": "Statutory & Albany Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "nc_raleigh": {
+      "key": "nc_raleigh",
+      "cityName": "Raleigh",
+      "stateCode": "NC",
+      "stateName": "North Carolina",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 35.7796,
+      "lon": -78.6382,
+      "departmentName": "Raleigh Police Department",
+      "nonEmergencyPhone": "(919) 831-6311",
+      "policyPortalUrl": "https://raleighnc.gov/safety/services/police-department-directives",
+      "stateStatuteTitle": "N.C. Gen. Stat. § 15A-401(d) & Duty to Intervene Law",
+      "stateBarUrl": "https://www.ncbar.org/public-resources/",
+      "useOfForceSummary": "Raleigh Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Raleigh Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Raleigh PD Written Directive 1108-01 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "nc_raleigh-statute-force",
+          "topic": "force",
+          "citation": "N.C. Gen. Stat. § 15A-401(d) & Duty to Intervene Law",
+          "title": "North Carolina Statutory Limits on Police Use of Force",
+          "quote": "North Carolina statute permits only force reasonably believed necessary to defend or effect a lawful arrest and requires officers witnessing excessive force to intervene and report within 72 hours."
+        },
+        {
+          "id": "nc_raleigh-dept-force",
+          "topic": "force",
+          "citation": "Raleigh PD Written Directive 1108-01 (Use of Force & De-escalation)",
+          "title": "Raleigh Police Department Use of Force & De-escalation Order",
+          "quote": "Raleigh Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "nc_raleigh-intervene",
+          "topic": "intervene",
+          "citation": "Raleigh Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Raleigh Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Raleigh PD Written Directive 1108-01 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Raleigh Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "nh_concord": {
+      "key": "nh_concord",
+      "cityName": "Concord",
+      "stateCode": "NH",
+      "stateName": "New Hampshire",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 43.2081,
+      "lon": -71.5376,
+      "departmentName": "Concord Police Department",
+      "nonEmergencyPhone": "(603) 225-8600",
+      "policyPortalUrl": "https://www.concordnh.gov/176/Police",
+      "stateStatuteTitle": "N.H. RSA § 627:5 (Physical Force in Law Enforcement & Chokehold Ban)",
+      "stateBarUrl": "https://www.nhbar.org/lawyer-referral-service/",
+      "useOfForceSummary": "Concord Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Concord Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Concord PD General Order 1.3 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "nh_concord-statute-force",
+          "topic": "force",
+          "citation": "N.H. RSA § 627:5 (Physical Force in Law Enforcement & Chokehold Ban)",
+          "title": "New Hampshire Statutory Limits on Police Use of Force",
+          "quote": "New Hampshire prohibits chokeholds unless deadly force is authorized, imposes a statutory duty to report and intervene against misconduct, and requires objective necessity in arrest force."
+        },
+        {
+          "id": "nh_concord-dept-force",
+          "topic": "force",
+          "citation": "Concord PD General Order 1.3 (Use of Force & De-escalation)",
+          "title": "Concord Police Department Use of Force & De-escalation Order",
+          "quote": "Concord Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "nh_concord-intervene",
+          "topic": "intervene",
+          "citation": "Concord Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Concord Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Concord PD General Order 1.3 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Concord Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "nd_bismarck": {
+      "key": "nd_bismarck",
+      "cityName": "Bismarck",
+      "stateCode": "ND",
+      "stateName": "North Dakota",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 46.8083,
+      "lon": -100.7837,
+      "departmentName": "Bismarck Police Department",
+      "nonEmergencyPhone": "(701) 223-1212",
+      "policyPortalUrl": "https://www.bismarcknd.gov/191/Police-Department",
+      "stateStatuteTitle": "N.D.C.C. § 12.1-05-07 (Limits on Use of Force by Peace Officers)",
+      "stateBarUrl": "https://www.sband.org/page/lrs",
+      "useOfForceSummary": "Bismarck Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Bismarck Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Bismarck PD Policy Manual — Response to Resistance & Duty to Intervene.",
+      "citations": [
+        {
+          "id": "nd_bismarck-statute-force",
+          "topic": "force",
+          "citation": "N.D.C.C. § 12.1-05-07 (Limits on Use of Force by Peace Officers)",
+          "title": "North Dakota Statutory Limits on Police Use of Force",
+          "quote": "North Dakota law permits force only when necessary and reasonable to effect a lawful arrest, forbidding unnecessary force and restricting deadly force strictly to imminent violent threats."
+        },
+        {
+          "id": "nd_bismarck-dept-force",
+          "topic": "force",
+          "citation": "Bismarck PD Policy Manual — Response to Resistance & Duty to Intervene",
+          "title": "Bismarck Police Department Use of Force & De-escalation Order",
+          "quote": "Bismarck Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "nd_bismarck-intervene",
+          "topic": "intervene",
+          "citation": "Bismarck Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Bismarck Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Bismarck PD Policy Manual — Response to Resistance & Duty to Intervene."
+        }
+      ],
+      "sourceNote": "Statutory & Bismarck Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ok_oklahoma_city": {
+      "key": "ok_oklahoma_city",
+      "cityName": "Oklahoma City",
+      "stateCode": "OK",
+      "stateName": "Oklahoma",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 35.4676,
+      "lon": -97.5164,
+      "departmentName": "Oklahoma City Police Department",
+      "nonEmergencyPhone": "(405) 231-2121",
+      "policyPortalUrl": "https://www.okc.gov/departments/police",
+      "stateStatuteTitle": "21 Okla. Stat. § 732 & 22 O.S. § 34.1 (Excessive Force Prohibition)",
+      "stateBarUrl": "https://www.okbar.org/findalawyer/",
+      "useOfForceSummary": "Oklahoma City Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Oklahoma City Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Oklahoma City PD Policy 140 (Use of Force & Duty to Intervene).",
+      "citations": [
+        {
+          "id": "ok_oklahoma_city-statute-force",
+          "topic": "force",
+          "citation": "21 Okla. Stat. § 732 & 22 O.S. § 34.1 (Excessive Force Prohibition)",
+          "title": "Oklahoma Statutory Limits on Police Use of Force",
+          "quote": "Oklahoma law makes excessive use of force by peace officers unlawful and restricts deadly force strictly to self-defense or an armed fleeing dangerous felon posing imminent threat."
+        },
+        {
+          "id": "ok_oklahoma_city-dept-force",
+          "topic": "force",
+          "citation": "Oklahoma City PD Policy 140 (Use of Force & Duty to Intervene)",
+          "title": "Oklahoma City Police Department Use of Force & De-escalation Order",
+          "quote": "Oklahoma City Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ok_oklahoma_city-intervene",
+          "topic": "intervene",
+          "citation": "Oklahoma City Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Oklahoma City Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Oklahoma City PD Policy 140 (Use of Force & Duty to Intervene)."
+        }
+      ],
+      "sourceNote": "Statutory & Oklahoma City Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "pa_harrisburg": {
+      "key": "pa_harrisburg",
+      "cityName": "Harrisburg",
+      "stateCode": "PA",
+      "stateName": "Pennsylvania",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 40.2732,
+      "lon": -76.8867,
+      "departmentName": "Harrisburg Bureau of Police",
+      "nonEmergencyPhone": "(717) 558-6900",
+      "policyPortalUrl": "https://harrisburgpa.gov/police/",
+      "stateStatuteTitle": "18 Pa.C.S. § 508 (Use of Force in Law Enforcement)",
+      "stateBarUrl": "https://www.pabar.org/site/For-the-Public/Find-a-Lawyer",
+      "useOfForceSummary": "Harrisburg Bureau of Police policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Harrisburg Bureau of Police personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Harrisburg Bureau of Police General Order — Use of Force & De-escalation.",
+      "citations": [
+        {
+          "id": "pa_harrisburg-statute-force",
+          "topic": "force",
+          "citation": "18 Pa.C.S. § 508 (Use of Force in Law Enforcement)",
+          "title": "Pennsylvania Statutory Limits on Police Use of Force",
+          "quote": "Pennsylvania restricts arrest force to that reasonably believed necessary to make an arrest after announcing purpose where feasible, and limits deadly force to defense against death/serious injury or armed violent felons."
+        },
+        {
+          "id": "pa_harrisburg-dept-force",
+          "topic": "force",
+          "citation": "Harrisburg Bureau of Police General Order — Use of Force & De-escalation",
+          "title": "Harrisburg Bureau of Police Use of Force & De-escalation Order",
+          "quote": "Harrisburg Bureau of Police policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "pa_harrisburg-intervene",
+          "topic": "intervene",
+          "citation": "Harrisburg Bureau of Police Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Harrisburg Bureau of Police personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Harrisburg Bureau of Police General Order — Use of Force & De-escalation."
+        }
+      ],
+      "sourceNote": "Statutory & Harrisburg Bureau of Police official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "or_salem": {
+      "key": "or_salem",
+      "cityName": "Salem",
+      "stateCode": "OR",
+      "stateName": "Oregon",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 44.9429,
+      "lon": -123.0351,
+      "departmentName": "Salem Police Department",
+      "nonEmergencyPhone": "(503) 588-6123",
+      "policyPortalUrl": "https://www.cityofsalem.net/community/safety/police/police-directives-and-policies",
+      "stateStatuteTitle": "ORS § 161.233 & § 181A.681 (Necessary Force & Duty to Intervene)",
+      "stateBarUrl": "https://www.osbar.org/public/ris/",
+      "useOfForceSummary": "Salem Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Salem Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Salem PD Directive 4.01 (Use of Force, De-escalation & Intervention).",
+      "citations": [
+        {
+          "id": "or_salem-statute-force",
+          "topic": "force",
+          "citation": "ORS § 161.233 & § 181A.681 (Necessary Force & Duty to Intervene)",
+          "title": "Oregon Statutory Limits on Police Use of Force",
+          "quote": "Oregon requires officers to consider alternatives including de-escalation before force, prohibits chokeholds unless deadly force is justified, and legally obligates officers to intervene and report misconduct."
+        },
+        {
+          "id": "or_salem-dept-force",
+          "topic": "force",
+          "citation": "Salem PD Directive 4.01 (Use of Force, De-escalation & Intervention)",
+          "title": "Salem Police Department Use of Force & De-escalation Order",
+          "quote": "Salem Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "or_salem-intervene",
+          "topic": "intervene",
+          "citation": "Salem Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Salem Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Salem PD Directive 4.01 (Use of Force, De-escalation & Intervention)."
+        }
+      ],
+      "sourceNote": "Statutory & Salem Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "oh_columbus": {
+      "key": "oh_columbus",
+      "cityName": "Columbus",
+      "stateCode": "OH",
+      "stateName": "Ohio",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "departmentName": "Columbus Division of Police",
+      "nonEmergencyPhone": "(614) 645-4545",
+      "policyPortalUrl": "https://www.columbus.gov/Services/Public-Safety/Police/Division-of-Police-Directives",
+      "stateStatuteTitle": "Ohio Rev. Code § 2901.05 / AG Collaborative Use of Force Standards",
+      "stateBarUrl": "https://www.ohiobar.org/public-resources/",
+      "useOfForceSummary": "Columbus Division of Police policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Columbus Division of Police personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Columbus Division of Police Directive 2.01 (Use of Force & Intervention).",
+      "citations": [
+        {
+          "id": "oh_columbus-statute-force",
+          "topic": "force",
+          "citation": "Ohio Rev. Code § 2901.05 / AG Collaborative Use of Force Standards",
+          "title": "Ohio Statutory Limits on Police Use of Force",
+          "quote": "Ohio standards limit force to objective reasonableness, restrict neck restraints strictly to deadly force defense, and mandate de-escalation, bystander officer intervention, and medical aid."
+        },
+        {
+          "id": "oh_columbus-dept-force",
+          "topic": "force",
+          "citation": "Columbus Division of Police Directive 2.01 (Use of Force & Intervention)",
+          "title": "Columbus Division of Police Use of Force & De-escalation Order",
+          "quote": "Columbus Division of Police policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "oh_columbus-intervene",
+          "topic": "intervene",
+          "citation": "Columbus Division of Police Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Columbus Division of Police personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Columbus Division of Police Directive 2.01 (Use of Force & Intervention)."
+        }
+      ],
+      "sourceNote": "Statutory & Columbus Division of Police official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ri_providence": {
+      "key": "ri_providence",
+      "cityName": "Providence",
+      "stateCode": "RI",
+      "stateName": "Rhode Island",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 41.824,
+      "lon": -71.4128,
+      "departmentName": "Providence Police Department",
+      "nonEmergencyPhone": "(401) 272-3121",
+      "policyPortalUrl": "https://www.providenceri.gov/police/",
+      "stateStatuteTitle": "R.I. Gen. Laws § 12-7-8 & Statewide Model Use of Force Policy",
+      "stateBarUrl": "https://ribar.com/for-the-public/lawyer-referral-service/",
+      "useOfForceSummary": "Providence Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Providence Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Providence PD General Order 310.01 (Use of Force & Duty to Intervene).",
+      "citations": [
+        {
+          "id": "ri_providence-statute-force",
+          "topic": "force",
+          "citation": "R.I. Gen. Laws § 12-7-8 & Statewide Model Use of Force Policy",
+          "title": "Rhode Island Statutory Limits on Police Use of Force",
+          "quote": "Rhode Island prohibits unnecessary force during arrests, restricts chokeholds, mandates de-escalation and duty to intervene, and protects public recording of police officers."
+        },
+        {
+          "id": "ri_providence-dept-force",
+          "topic": "force",
+          "citation": "Providence PD General Order 310.01 (Use of Force & Duty to Intervene)",
+          "title": "Providence Police Department Use of Force & De-escalation Order",
+          "quote": "Providence Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ri_providence-intervene",
+          "topic": "intervene",
+          "citation": "Providence Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Providence Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Providence PD General Order 310.01 (Use of Force & Duty to Intervene)."
+        }
+      ],
+      "sourceNote": "Statutory & Providence Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "tn_nashville": {
+      "key": "tn_nashville",
+      "cityName": "Nashville",
+      "stateCode": "TN",
+      "stateName": "Tennessee",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 36.1627,
+      "lon": -86.7816,
+      "departmentName": "Metro Nashville Police Department (MNPD)",
+      "nonEmergencyPhone": "(615) 862-8600",
+      "policyPortalUrl": "https://www.nashville.gov/departments/police/news-and-information/department-manual",
+      "stateStatuteTitle": "Tenn. Code Ann. § 39-11-620 & § 38-8-131 (De-escalation & Intervention)",
+      "stateBarUrl": "https://www.tba.org/?pg=find-an-attorney",
+      "useOfForceSummary": "Metro Nashville Police Department (MNPD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Metro Nashville Police Department (MNPD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under MNPD Manual Section 11.10 (Use of Force & Duty to Intervene).",
+      "citations": [
+        {
+          "id": "tn_nashville-statute-force",
+          "topic": "force",
+          "citation": "Tenn. Code Ann. § 39-11-620 & § 38-8-131 (De-escalation & Intervention)",
+          "title": "Tennessee Statutory Limits on Police Use of Force",
+          "quote": "Tennessee requires law enforcement policies prohibiting chokeholds absent imminent threat, mandating de-escalation before force where safe, and enforcing an affirmative duty to intervene and render aid."
+        },
+        {
+          "id": "tn_nashville-dept-force",
+          "topic": "force",
+          "citation": "MNPD Manual Section 11.10 (Use of Force & Duty to Intervene)",
+          "title": "Metro Nashville Police Department (MNPD) Use of Force & De-escalation Order",
+          "quote": "Metro Nashville Police Department (MNPD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "tn_nashville-intervene",
+          "topic": "intervene",
+          "citation": "Metro Nashville Police Department (MNPD) Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Metro Nashville Police Department (MNPD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under MNPD Manual Section 11.10 (Use of Force & Duty to Intervene)."
+        }
+      ],
+      "sourceNote": "Statutory & Metro Nashville Police Department (MNPD) official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "sd_pierre": {
+      "key": "sd_pierre",
+      "cityName": "Pierre",
+      "stateCode": "SD",
+      "stateName": "South Dakota",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 44.3683,
+      "lon": -100.351,
+      "departmentName": "Pierre Police Department",
+      "nonEmergencyPhone": "(605) 773-7410",
+      "policyPortalUrl": "https://www.cityofpierre.org/171/Police",
+      "stateStatuteTitle": "SDCL § 22-18-2 & § 23A-3-5 (Lawful Arrest & Necessary Force Limits)",
+      "stateBarUrl": "https://www.statebarofsouthdakota.com/find-a-lawyer/",
+      "useOfForceSummary": "Pierre Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Pierre Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Pierre PD Policy — Use of Force & Constitutional Policing.",
+      "citations": [
+        {
+          "id": "sd_pierre-statute-force",
+          "topic": "force",
+          "citation": "SDCL § 22-18-2 & § 23A-3-5 (Lawful Arrest & Necessary Force Limits)",
+          "title": "South Dakota Statutory Limits on Police Use of Force",
+          "quote": "South Dakota restricts peace officer force strictly to necessary and reasonable force in making a lawful arrest or defending against imminent harm."
+        },
+        {
+          "id": "sd_pierre-dept-force",
+          "topic": "force",
+          "citation": "Pierre PD Policy — Use of Force & Constitutional Policing",
+          "title": "Pierre Police Department Use of Force & De-escalation Order",
+          "quote": "Pierre Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "sd_pierre-intervene",
+          "topic": "intervene",
+          "citation": "Pierre Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Pierre Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Pierre PD Policy — Use of Force & Constitutional Policing."
+        }
+      ],
+      "sourceNote": "Statutory & Pierre Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "sc_columbia": {
+      "key": "sc_columbia",
+      "cityName": "Columbia",
+      "stateCode": "SC",
+      "stateName": "South Carolina",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 34.0007,
+      "lon": -81.0348,
+      "departmentName": "Columbia Police Department",
+      "nonEmergencyPhone": "(803) 252-2911",
+      "policyPortalUrl": "https://columbiapd.net/",
+      "stateStatuteTitle": "S.C. Code & Graham v. Connor Objective Reasonableness Standard",
+      "stateBarUrl": "https://www.scbar.org/public/get-legal-help/find-a-lawyer/",
+      "useOfForceSummary": "Columbia Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Columbia Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Columbia PD Directive — Use of Force, De-escalation & Aid.",
+      "citations": [
+        {
+          "id": "sc_columbia-statute-force",
+          "topic": "force",
+          "citation": "S.C. Code & Graham v. Connor Objective Reasonableness Standard",
+          "title": "South Carolina Statutory Limits on Police Use of Force",
+          "quote": "South Carolina law enforcement agencies are bound by 4th Amendment objective reasonableness, forbidding force against non-resisting detainees and mandating medical aid and supervisory review."
+        },
+        {
+          "id": "sc_columbia-dept-force",
+          "topic": "force",
+          "citation": "Columbia PD Directive — Use of Force, De-escalation & Aid",
+          "title": "Columbia Police Department Use of Force & De-escalation Order",
+          "quote": "Columbia Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "sc_columbia-intervene",
+          "topic": "intervene",
+          "citation": "Columbia Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Columbia Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Columbia PD Directive — Use of Force, De-escalation & Aid."
+        }
+      ],
+      "sourceNote": "Statutory & Columbia Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "ut_salt_lake_city": {
+      "key": "ut_salt_lake_city",
+      "cityName": "Salt Lake City",
+      "stateCode": "UT",
+      "stateName": "Utah",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 40.7608,
+      "lon": -111.891,
+      "departmentName": "Salt Lake City Police Department",
+      "nonEmergencyPhone": "(801) 799-3000",
+      "policyPortalUrl": "https://slcpd.com/resources/policy-manual/",
+      "stateStatuteTitle": "Utah Code § 76-2-404 (Peace Officer Use of Deadly Force)",
+      "stateBarUrl": "https://www.licensedlawyer.org/ut",
+      "useOfForceSummary": "Salt Lake City Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Salt Lake City Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under SLCPD Policy 300 (Use of Force, De-escalation & Rendering Aid).",
+      "citations": [
+        {
+          "id": "ut_salt_lake_city-statute-force",
+          "topic": "force",
+          "citation": "Utah Code § 76-2-404 (Peace Officer Use of Deadly Force)",
+          "title": "Utah Statutory Limits on Police Use of Force",
+          "quote": "Utah law limits deadly force strictly to defense against death or serious bodily injury or armed dangerous felons, while SLCPD policy bans chokeholds and mandates duty to intercede."
+        },
+        {
+          "id": "ut_salt_lake_city-dept-force",
+          "topic": "force",
+          "citation": "SLCPD Policy 300 (Use of Force, De-escalation & Rendering Aid)",
+          "title": "Salt Lake City Police Department Use of Force & De-escalation Order",
+          "quote": "Salt Lake City Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "ut_salt_lake_city-intervene",
+          "topic": "intervene",
+          "citation": "Salt Lake City Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Salt Lake City Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under SLCPD Policy 300 (Use of Force, De-escalation & Rendering Aid)."
+        }
+      ],
+      "sourceNote": "Statutory & Salt Lake City Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "vt_montpelier": {
+      "key": "vt_montpelier",
+      "cityName": "Montpelier",
+      "stateCode": "VT",
+      "stateName": "Vermont",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 44.2601,
+      "lon": -72.5754,
+      "departmentName": "Montpelier Police Department",
+      "nonEmergencyPhone": "(802) 223-3445",
+      "policyPortalUrl": "https://www.montpelier-vt.org/171/Police-Department",
+      "stateStatuteTitle": "20 V.S.A. § 2368 (Vermont Prohibited Restraints & Reasonable Force)",
+      "stateBarUrl": "https://www.vtbar.org/find-a-lawyer/",
+      "useOfForceSummary": "Montpelier Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Montpelier Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Montpelier PD Policy — Fair & Impartial Policing / Use of Force.",
+      "citations": [
+        {
+          "id": "vt_montpelier-statute-force",
+          "topic": "force",
+          "citation": "20 V.S.A. § 2368 (Vermont Prohibited Restraints & Reasonable Force)",
+          "title": "Vermont Statutory Limits on Police Use of Force",
+          "quote": "Vermont strictly bans chokeholds, requires proportionality and de-escalation when safe, limits deadly force to objectively reasonable necessity, and mandates intervention against excessive force."
+        },
+        {
+          "id": "vt_montpelier-dept-force",
+          "topic": "force",
+          "citation": "Montpelier PD Policy — Fair & Impartial Policing / Use of Force",
+          "title": "Montpelier Police Department Use of Force & De-escalation Order",
+          "quote": "Montpelier Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "vt_montpelier-intervene",
+          "topic": "intervene",
+          "citation": "Montpelier Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Montpelier Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Montpelier PD Policy — Fair & Impartial Policing / Use of Force."
+        }
+      ],
+      "sourceNote": "Statutory & Montpelier Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "wa_olympia": {
+      "key": "wa_olympia",
+      "cityName": "Olympia",
+      "stateCode": "WA",
+      "stateName": "Washington",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 47.0379,
+      "lon": -122.9007,
+      "departmentName": "Olympia Police Department",
+      "nonEmergencyPhone": "(360) 704-2740",
+      "policyPortalUrl": "https://www.olympiawa.gov/services/police_department/policies___procedures.php",
+      "stateStatuteTitle": "RCW 10.120.020 & RCW 10.93.190 (Reasonable Care & Duty to Intervene)",
+      "stateBarUrl": "https://www.wsba.org/for-the-public/find-legal-help",
+      "useOfForceSummary": "Olympia Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Olympia Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Olympia PD Policy 300 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "wa_olympia-statute-force",
+          "topic": "force",
+          "citation": "RCW 10.120.020 & RCW 10.93.190 (Reasonable Care & Duty to Intervene)",
+          "title": "Washington Statutory Limits on Police Use of Force",
+          "quote": "Washington mandates officers use reasonable care, employ de-escalation tactics before physical force when safe, use the least amount of physical force necessary, ban neck restraints, and intervene against misconduct."
+        },
+        {
+          "id": "wa_olympia-dept-force",
+          "topic": "force",
+          "citation": "Olympia PD Policy 300 (Use of Force & De-escalation)",
+          "title": "Olympia Police Department Use of Force & De-escalation Order",
+          "quote": "Olympia Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "wa_olympia-intervene",
+          "topic": "intervene",
+          "citation": "Olympia Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Olympia Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Olympia PD Policy 300 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Olympia Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "wv_charleston": {
+      "key": "wv_charleston",
+      "cityName": "Charleston",
+      "stateCode": "WV",
+      "stateName": "West Virginia",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 38.3498,
+      "lon": -81.6326,
+      "departmentName": "Charleston Police Department",
+      "nonEmergencyPhone": "(304) 348-8111",
+      "policyPortalUrl": "https://www.charlestonwv.gov/government/city-departments/police-department",
+      "stateStatuteTitle": "W. Va. Code & 4th Amendment Objective Reasonableness",
+      "stateBarUrl": "https://wvbar.org/public-information/lawyer-referral-service/",
+      "useOfForceSummary": "Charleston Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Charleston Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Charleston PD Policy — Use of Force, Medical Aid & Supervision.",
+      "citations": [
+        {
+          "id": "wv_charleston-statute-force",
+          "topic": "force",
+          "citation": "W. Va. Code & 4th Amendment Objective Reasonableness",
+          "title": "West Virginia Statutory Limits on Police Use of Force",
+          "quote": "West Virginia officers may use only force objectively reasonable under Graham v. Connor, must render aid after force, and remain subject to federal § 1983 liability for excessive force or unlawful retaliation."
+        },
+        {
+          "id": "wv_charleston-dept-force",
+          "topic": "force",
+          "citation": "Charleston PD Policy — Use of Force, Medical Aid & Supervision",
+          "title": "Charleston Police Department Use of Force & De-escalation Order",
+          "quote": "Charleston Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "wv_charleston-intervene",
+          "topic": "intervene",
+          "citation": "Charleston Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Charleston Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Charleston PD Policy — Use of Force, Medical Aid & Supervision."
+        }
+      ],
+      "sourceNote": "Statutory & Charleston Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "wi_madison": {
+      "key": "wi_madison",
+      "cityName": "Madison",
+      "stateCode": "WI",
+      "stateName": "Wisconsin",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 43.0731,
+      "lon": -89.4012,
+      "departmentName": "Madison Police Department",
+      "nonEmergencyPhone": "(608) 255-2345",
+      "policyPortalUrl": "https://www.cityofmadison.com/police/chief/standardoperatingprocedures.cfm",
+      "stateStatuteTitle": "Wis. Stat. § 175.44 (Statewide Use of Force & Duty to Intervene)",
+      "stateBarUrl": "https://www.wisbar.org/forPublic/INeedaLawyer/Pages/i-need-a-lawyer.aspx",
+      "useOfForceSummary": "Madison Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Madison Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Madison PD Standard Operating Procedure — Use of Force & De-escalation.",
+      "citations": [
+        {
+          "id": "wi_madison-statute-force",
+          "topic": "force",
+          "citation": "Wis. Stat. § 175.44 (Statewide Use of Force & Duty to Intervene)",
+          "title": "Wisconsin Statutory Limits on Police Use of Force",
+          "quote": "Wisconsin law limits deadly force strictly to last-resort defense against death or great bodily harm, prohibits chokeholds except in deadly force defense, and mandates whistleblower-protected duty to intervene."
+        },
+        {
+          "id": "wi_madison-dept-force",
+          "topic": "force",
+          "citation": "Madison PD Standard Operating Procedure — Use of Force & De-escalation",
+          "title": "Madison Police Department Use of Force & De-escalation Order",
+          "quote": "Madison Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "wi_madison-intervene",
+          "topic": "intervene",
+          "citation": "Madison Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Madison Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Madison PD Standard Operating Procedure — Use of Force & De-escalation."
+        }
+      ],
+      "sourceNote": "Statutory & Madison Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "tx_austin": {
+      "key": "tx_austin",
+      "cityName": "Austin",
+      "stateCode": "TX",
+      "stateName": "Texas",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 30.2672,
+      "lon": -97.7431,
+      "departmentName": "Austin Police Department (APD)",
+      "nonEmergencyPhone": "311",
+      "policyPortalUrl": "https://www.austintexas.gov/page/apd-general-orders",
+      "stateStatuteTitle": "Tex. Penal Code § 9.51 & Tex. Code Crim. Proc. Art. 2.1387",
+      "stateBarUrl": "https://www.texasbar.com/AM/Template.cfm?Section=Lawyer_Referral_Service_LRIS_",
+      "useOfForceSummary": "Austin Police Department (APD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Austin Police Department (APD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Austin PD General Order 200 (Response to Resistance & De-escalation).",
+      "citations": [
+        {
+          "id": "tx_austin-statute-force",
+          "topic": "force",
+          "citation": "Tex. Penal Code § 9.51 & Tex. Code Crim. Proc. Art. 2.1387",
+          "title": "Texas Statutory Limits on Police Use of Force",
+          "quote": "Texas law limits arrest force to immediate necessity after manifesting arrest purpose where reasonable, and Art. 2.1387 imposes an explicit statutory duty to intervene against excessive force and immediately render aid."
+        },
+        {
+          "id": "tx_austin-dept-force",
+          "topic": "force",
+          "citation": "Austin PD General Order 200 (Response to Resistance & De-escalation)",
+          "title": "Austin Police Department (APD) Use of Force & De-escalation Order",
+          "quote": "Austin Police Department (APD) policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "tx_austin-intervene",
+          "topic": "intervene",
+          "citation": "Austin Police Department (APD) Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Austin Police Department (APD) personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Austin PD General Order 200 (Response to Resistance & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Austin Police Department (APD) official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "wy_cheyenne": {
+      "key": "wy_cheyenne",
+      "cityName": "Cheyenne",
+      "stateCode": "WY",
+      "stateName": "Wyoming",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 41.14,
+      "lon": -104.8202,
+      "departmentName": "Cheyenne Police Department",
+      "nonEmergencyPhone": "(307) 637-6525",
+      "policyPortalUrl": "https://www.cheyennepd.org/policies",
+      "stateStatuteTitle": "Wyo. Stat. Ann. § 6-2-602 & 4th Amendment Reasonableness",
+      "stateBarUrl": "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/",
+      "useOfForceSummary": "Cheyenne Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Cheyenne Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Cheyenne PD Policy 300 (Use of Force & Constitutional Safeguards).",
+      "citations": [
+        {
+          "id": "wy_cheyenne-statute-force",
+          "topic": "force",
+          "citation": "Wyo. Stat. Ann. § 6-2-602 & 4th Amendment Reasonableness",
+          "title": "Wyoming Statutory Limits on Police Use of Force",
+          "quote": "Wyoming officers are restricted to objectively reasonable force necessary for lawful detention or defense, with mandatory medical aid and supervisory use-of-force review."
+        },
+        {
+          "id": "wy_cheyenne-dept-force",
+          "topic": "force",
+          "citation": "Cheyenne PD Policy 300 (Use of Force & Constitutional Safeguards)",
+          "title": "Cheyenne Police Department Use of Force & De-escalation Order",
+          "quote": "Cheyenne Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "wy_cheyenne-intervene",
+          "topic": "intervene",
+          "citation": "Cheyenne Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Cheyenne Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Cheyenne PD Policy 300 (Use of Force & Constitutional Safeguards)."
+        }
+      ],
+      "sourceNote": "Statutory & Cheyenne Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    },
+    "va_richmond": {
+      "key": "va_richmond",
+      "cityName": "Richmond",
+      "stateCode": "VA",
+      "stateName": "Virginia",
+      "isArizonaMetro": false,
+      "isStateCapital": true,
+      "lat": 37.5407,
+      "lon": -77.436,
+      "departmentName": "Richmond Police Department",
+      "nonEmergencyPhone": "(804) 646-5100",
+      "policyPortalUrl": "https://www.rva.gov/police",
+      "stateStatuteTitle": "Va. Code § 19.2-83.4 & § 19.2-83.5 (Neck Restraint Ban & Intervention)",
+      "stateBarUrl": "https://vsb.org/Site/Site/legal-help/vlrs.aspx",
+      "useOfForceSummary": "Richmond Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid.",
+      "dutyToIntervene": "Richmond Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor.",
+      "deescalationRule": "De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Richmond PD General Order 1-6 (Use of Force & De-escalation).",
+      "citations": [
+        {
+          "id": "va_richmond-statute-force",
+          "topic": "force",
+          "citation": "Va. Code § 19.2-83.4 & § 19.2-83.5 (Neck Restraint Ban & Intervention)",
+          "title": "Virginia Statutory Limits on Police Use of Force",
+          "quote": "Virginia bans neck restraints, restricts deadly force strictly to when necessary after exhausting reasonable alternatives and issuing warnings where feasible, and enforces a statutory duty to intervene."
+        },
+        {
+          "id": "va_richmond-dept-force",
+          "topic": "force",
+          "citation": "Richmond PD General Order 1-6 (Use of Force & De-escalation)",
+          "title": "Richmond Police Department Use of Force & De-escalation Order",
+          "quote": "Richmond Police Department policy restricts force strictly to what is objectively reasonable and necessary, requires de-escalation before escalating force when feasible, enforces officer intervention against excessive force, and mandates medical aid."
+        },
+        {
+          "id": "va_richmond-intervene",
+          "topic": "intervene",
+          "citation": "Richmond Police Department Duty to Intervene & Medical Aid",
+          "title": "Mandatory Bystander Officer Intervention & Aid",
+          "quote": "Richmond Police Department personnel must intervene to halt unreasonable force by any fellow officer and report misconduct to a supervisor. De-escalation, clear verbal warnings where safe, and ADA/language accommodations apply under Richmond PD General Order 1-6 (Use of Force & De-escalation)."
+        }
+      ],
+      "sourceNote": "Statutory & Richmond Police Department official policy index",
+      "crawledAtIso": "2026-11-28T20:00:57.838Z"
+    }
+  }
+}

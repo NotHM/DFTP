@@ -1,0 +1,3307 @@
+{
+  "generatedAtIso": "2026-11-28T19:39:19.345Z",
+  "totalStates": 51,
+  "totalDefenders": 153,
+  "totalFirms": 85,
+  "sources": [
+    "LawHelp.org State Directory",
+    "Legal Services Corporation (LSC.gov)",
+    "Wikipedia Public Defender Index",
+    "OpenStreetMap Nominatim",
+    "ACLU Affiliate & Litigation API",
+    "Civil Rights Litigation Clearinghouse (U-M Law)"
+  ],
+  "states": {
+    "AL": {
+      "stateCode": "AL",
+      "stateName": "Alabama",
+      "publicDefenders": [
+        {
+          "id": "lh-al",
+          "stateCode": "AL",
+          "stateName": "Alabama",
+          "name": "AlabamaLegalHelp.org",
+          "officeType": "State Legal Aid",
+          "phone": "1-866-456-4995",
+          "website": "https://www.alabamalegalhelp.org/",
+          "description": "Official Alabama state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-al-legal-services-alabama",
+          "stateCode": "AL",
+          "stateName": "Alabama",
+          "name": "Legal Services Alabama",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/961",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Alabama.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-al-363",
+          "stateCode": "AL",
+          "stateName": "Alabama",
+          "name": "ACLU of Alabama",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Montgomery",
+          "phone": "(334) 265-2754",
+          "website": "https://www.aclualabama.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Alabama.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/jennings-v-smith",
+          "notableCase": "Jennings v. Smith"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "AK": {
+      "stateCode": "AK",
+      "stateName": "Alaska",
+      "publicDefenders": [
+        {
+          "id": "lh-ak",
+          "stateCode": "AK",
+          "stateName": "Alaska",
+          "name": "Alaska Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://alaskalawhelp.org/",
+          "description": "Official Alaska state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ak-alaska-legal-services-corpor",
+          "stateCode": "AK",
+          "stateName": "Alaska",
+          "name": "Alaska Legal Services Corporation",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/962",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Alaska.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ak-374",
+          "stateCode": "AK",
+          "stateName": "Alaska",
+          "name": "ACLU of Alaska",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Anchorage",
+          "phone": "(907) 258-0044",
+          "website": "https://www.acluak.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Alaska.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-alaska",
+          "notableCase": "United States v. Alaska"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "AZ": {
+      "stateCode": "AZ",
+      "stateName": "Arizona",
+      "publicDefenders": [
+        {
+          "id": "lh-az",
+          "stateCode": "AZ",
+          "stateName": "Arizona",
+          "name": "Arizona Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "phone": "866-637-5341",
+          "website": "https://www.azlawhelp.org/",
+          "description": "Official Arizona state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-az-community-legal-services-inc",
+          "stateCode": "AZ",
+          "stateName": "Arizona",
+          "name": "Community Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/964",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Arizona.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-az-dna-peoples-legal-services-i",
+          "stateCode": "AZ",
+          "stateName": "Arizona",
+          "name": "DNA-Peoples Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/965",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Arizona.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-az-southern-arizona-legal-aid-i",
+          "stateCode": "AZ",
+          "stateName": "Arizona",
+          "name": "Southern Arizona Legal Aid, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/966",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Arizona.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-az-360",
+          "stateCode": "AZ",
+          "stateName": "Arizona",
+          "name": "ACLU of Arizona",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Phoenix",
+          "phone": "(602) 650-1854",
+          "website": "https://www.acluaz.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Arizona.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/gill-et-al-v-state-of-arizona",
+          "notableCase": "Gill et al. v. State of Arizona"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "AR": {
+      "stateCode": "AR",
+      "stateName": "Arkansas",
+      "publicDefenders": [
+        {
+          "id": "lh-ar",
+          "stateCode": "AR",
+          "stateName": "Arkansas",
+          "name": "Arkansas Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://www.arlawhelp.org/",
+          "description": "Official Arkansas state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ar-legal-aid-of-arkansas-inc-",
+          "stateCode": "AR",
+          "stateName": "Arkansas",
+          "name": "Legal Aid of Arkansas, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/968",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Arkansas.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ar-332",
+          "stateCode": "AR",
+          "stateName": "Arkansas",
+          "name": "ACLU of Arkansas",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Little Rock",
+          "phone": "(501) 374-2660",
+          "website": "https://www.acluarkansas.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Arkansas.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/affiliates/arkansas"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "CA": {
+      "stateCode": "CA",
+      "stateName": "California",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-ca-federal-public-defender",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "Federal Public Defender",
+          "officeType": "Public Defender",
+          "city": "Los Angeles",
+          "description": "Public defender office verified in OpenStreetMap for California.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "wiki-pd-ca",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "Los Angeles County Public Defender",
+          "officeType": "Public Defender",
+          "city": "Los Angeles",
+          "website": "https://en.wikipedia.org/wiki/Los_Angeles_County_Public_Defender",
+          "description": "Public defender office / indigent criminal defense agency serving California.",
+          "sourceName": "Wikipedia / Public Agency Records",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Los_Angeles_County_Public_Defender"
+        },
+        {
+          "id": "lh-ca",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "LawHelpCA - Legal aid and legal help near you",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lawhelpca.org/",
+          "description": "Official California state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ca-bay-area-legal-aid",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "Bay Area Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/105",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in California.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ca-california-indian-legal-serv",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "California Indian Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/970",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in California.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ca-california-rural-legal-assis",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "California Rural Legal Assistance, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/971",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in California.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "ch-org-ca-aclu-of-southern-califor",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "ACLU of Southern California",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Los Angeles Press Club v. Kristi Noem",
+          "website": "https://clearinghouse.net/search/case/?attorney_orgs=5706",
+          "description": "Civil rights litigation counsel documented in California police/federal accountability filings (Los Angeles Press Club v. Kristi Noem).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/46731/",
+          "phone": "(213) 977-9500"
+        },
+        {
+          "id": "aclu-ca-370",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "ACLU of San Diego & Imperial Counties",
+          "focus": "Police & Federal Civil Rights",
+          "city": "San Diego",
+          "phone": "(619) 232-2121",
+          "website": "https://www.aclusandiego.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in California.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/california-civil-rights-department-v-cathys-creations-dba-tastries",
+          "notableCase": "California Civil Rights Department v. Cathy's Creations d/b/a Tastries"
+        },
+        {
+          "id": "aclu-ca-325",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "ACLU of Northern California",
+          "focus": "Police & Federal Civil Rights",
+          "city": "San Francisco",
+          "phone": "(415) 621-2493",
+          "website": "https://www.aclunc.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in California.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/oca-asian-pacific-american-advocates-v-department-of-homeland-security",
+          "notableCase": "OCA-Asian Pacific American Advocates v. Department of Homeland Security"
+        },
+        {
+          "id": "ch-atty-ca-48673",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "Brown, Rebecca (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Krizia Berg v. County of Los Angeles",
+          "website": "https://clearinghouse.net/case/48673/",
+          "description": "Plaintiff civil rights counsel in documented California litigation (Krizia Berg v. County of Los Angeles).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48673/"
+        },
+        {
+          "id": "ch-atty-ca-48343",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "Arrington, Barry K. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States v. State of California",
+          "website": "https://clearinghouse.net/case/48343/",
+          "description": "Plaintiff civil rights counsel in documented California litigation (United States v. State of California).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48343/"
+        },
+        {
+          "id": "ch-atty-ca-44322",
+          "stateCode": "CA",
+          "stateName": "California",
+          "name": "Crump, Benjamin L. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Williams v. City of Beverly Hills",
+          "website": "https://clearinghouse.net/case/44322/",
+          "description": "Plaintiff civil rights counsel in documented California litigation (Williams v. City of Beverly Hills).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/44322/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "CO": {
+      "stateCode": "CO",
+      "stateName": "Colorado",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-co-office-of-the-colorado-s",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "Office of the Colorado State Public Defender",
+          "officeType": "Public Defender",
+          "city": "Centennial",
+          "description": "Public defender office verified in OpenStreetMap for Colorado.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "osm-pd-co-office-of-the-public-def",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "Office of the Public Defender",
+          "officeType": "Public Defender",
+          "city": "Golden",
+          "phone": "+1-303-279-7841",
+          "website": "https://www.coloradodefenders.us/offices/golden/",
+          "description": "Public defender office verified in OpenStreetMap for Colorado.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "wiki-pd-co",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "Colorado State Public Defender",
+          "officeType": "Public Defender",
+          "city": "Denver",
+          "website": "https://en.wikipedia.org/wiki/Colorado_State_Public_Defender",
+          "description": "Public defender office / indigent criminal defense agency serving Colorado.",
+          "sourceName": "Wikipedia / Public Agency Records",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Colorado_State_Public_Defender"
+        },
+        {
+          "id": "lh-co",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "Legal Help for Low-Income Coloradans",
+          "officeType": "State Legal Aid",
+          "phone": "+3038371313",
+          "website": "https://coloradolegalservices.org/",
+          "description": "Official Colorado state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-co-colorado-legal-services",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "Colorado Legal Services",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/980",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Colorado.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-co-359",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "ACLU of Colorado",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Denver",
+          "phone": "(303) 777-5482",
+          "website": "https://www.aclu-co.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Colorado.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/daves-v-mosley",
+          "notableCase": "Daves v. Mosley"
+        },
+        {
+          "id": "ch-atty-co-17634",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "Allison, Reid Robertson (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Epps v. City and County of Denver",
+          "website": "https://clearinghouse.net/case/17634/",
+          "description": "Plaintiff civil rights counsel in documented Colorado litigation (Epps v. City and County of Denver).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/17634/"
+        },
+        {
+          "id": "ch-atty-co-47063",
+          "stateCode": "CO",
+          "stateName": "Colorado",
+          "name": "Gleason, Conor Timothy (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Ramirez Ovando v. Noem",
+          "website": "https://clearinghouse.net/case/47063/",
+          "description": "Plaintiff civil rights counsel in documented Colorado litigation (Ramirez Ovando v. Noem).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/47063/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "CT": {
+      "stateCode": "CT",
+      "stateName": "Connecticut",
+      "publicDefenders": [
+        {
+          "id": "lh-ct",
+          "stateCode": "CT",
+          "stateName": "Connecticut",
+          "name": "Free Legal Information",
+          "officeType": "State Legal Aid",
+          "website": "https://ctlawhelp.org/en/home",
+          "description": "Official Connecticut state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ct-statewide-legal-services-of-",
+          "stateCode": "CT",
+          "stateName": "Connecticut",
+          "name": "Statewide Legal Services of Connecticut, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/981",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Connecticut.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ct-352",
+          "stateCode": "CT",
+          "stateName": "Connecticut",
+          "name": "ACLU of Connecticut",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Hartford",
+          "phone": "(860) 523-9146",
+          "website": "https://www.acluct.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Connecticut.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-thomas",
+          "notableCase": "United States v. Thomas"
+        },
+        {
+          "id": "ch-atty-ct-48432",
+          "stateCode": "CT",
+          "stateName": "Connecticut",
+          "name": "Faso, Alessandra (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States v. State of Connecticut",
+          "website": "https://clearinghouse.net/case/48432/",
+          "description": "Plaintiff civil rights counsel in documented Connecticut litigation (United States v. State of Connecticut).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48432/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "DE": {
+      "stateCode": "DE",
+      "stateName": "Delaware",
+      "publicDefenders": [
+        {
+          "id": "lh-de",
+          "stateCode": "DE",
+          "stateName": "Delaware",
+          "name": "Delaware Legal Help Link",
+          "officeType": "State Legal Aid",
+          "website": "https://delegalhelplink.org/",
+          "description": "Official Delaware state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-de-legal-services-corporation-o",
+          "stateCode": "DE",
+          "stateName": "Delaware",
+          "name": "Legal Services Corporation of Delaware, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/982",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Delaware.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-de-351",
+          "stateCode": "DE",
+          "stateName": "Delaware",
+          "name": "ACLU of Delaware",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Wilmington",
+          "phone": "(302) 654-5326",
+          "website": "https://www.aclu-de.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Delaware.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-albence",
+          "notableCase": "United States v. Albence"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "DC": {
+      "stateCode": "DC",
+      "stateName": "District of Columbia",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-dc-office-of-the-public-def",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "Office of the Public Defender",
+          "officeType": "Public Defender",
+          "city": "Baltimore",
+          "description": "Public defender office verified in OpenStreetMap for District of Columbia.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-dc",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "Welcome to LawHelp.org/DC",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lawhelp.org/dc/",
+          "description": "Official District of Columbia state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-dc-neighborhood-legal-services-",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "Neighborhood Legal Services Program of the District of Columbia",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/983",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in District of Columbia.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-dc-371",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "ACLU of the District of Columbia",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Washington",
+          "phone": "(202) 457-0800",
+          "website": "https://www.acludc.org/",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in District of Columbia.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/aaer-v-hsf",
+          "notableCase": "AAER v. HSF"
+        },
+        {
+          "id": "ch-atty-dc-47605",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "Michelman, Scott (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "O'Hara v. Beck",
+          "website": "https://clearinghouse.net/case/47605/",
+          "description": "Plaintiff civil rights counsel in documented District of Columbia litigation (O'Hara v. Beck).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/47605/"
+        },
+        {
+          "id": "ch-atty-dc-48051",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "Agarwal, Shalini G. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Gibson Brown v. Mullin",
+          "website": "https://clearinghouse.net/case/48051/",
+          "description": "Plaintiff civil rights counsel in documented District of Columbia litigation (Gibson Brown v. Mullin).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48051/"
+        },
+        {
+          "id": "ch-atty-dc-46811",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "HERNANDEZ, DANIS ELY (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Hernandez v. Noem",
+          "website": "https://clearinghouse.net/case/46811/",
+          "description": "Plaintiff civil rights counsel in documented District of Columbia litigation (Hernandez v. Noem).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/46811/"
+        },
+        {
+          "id": "ch-atty-dc-47904",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "Bessler, John David (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "The Advocates for Human Rights v. Bondi",
+          "website": "https://clearinghouse.net/case/47904/",
+          "description": "Plaintiff civil rights counsel in documented District of Columbia litigation (The Advocates for Human Rights v. Bondi).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/47904/"
+        },
+        {
+          "id": "ch-atty-dc-48491",
+          "stateCode": "DC",
+          "stateName": "District of Columbia",
+          "name": "Bissonnette, Gilles (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Nathan v. Trump",
+          "website": "https://clearinghouse.net/case/48491/",
+          "description": "Plaintiff civil rights counsel in documented District of Columbia litigation (Nathan v. Trump).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48491/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "FL": {
+      "stateCode": "FL",
+      "stateName": "Florida",
+      "publicDefenders": [
+        {
+          "id": "lh-fl",
+          "stateCode": "FL",
+          "stateName": "Florida",
+          "name": "Florida Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "phone": "1-800-500-1119",
+          "website": "https://floridalawhelp.org/",
+          "description": "Official Florida state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-fl-bay-area-legal-services-inc-",
+          "stateCode": "FL",
+          "stateName": "Florida",
+          "name": "Bay Area Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/984",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Florida.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-fl-coast-to-coast-legal-aid-of-",
+          "stateCode": "FL",
+          "stateName": "Florida",
+          "name": "Coast to Coast Legal Aid of South Florida, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/985",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Florida.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-fl-community-legal-services-of-",
+          "stateCode": "FL",
+          "stateName": "Florida",
+          "name": "Community Legal Services of Mid-Florida, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/986",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Florida.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-fl-368",
+          "stateCode": "FL",
+          "stateName": "Florida",
+          "name": "ACLU of Florida",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Miami",
+          "phone": "(786) 363-2700",
+          "website": "https://www.aclufl.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Florida.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/cair-foundation-inc-and-cair-florida-inc-v-desantis-et-al",
+          "notableCase": "CAIR-Foundation, Inc and CAIR Florida, Inc. v. DeSantis et al."
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "GA": {
+      "stateCode": "GA",
+      "stateName": "Georgia",
+      "publicDefenders": [
+        {
+          "id": "lh-ga",
+          "stateCode": "GA",
+          "stateName": "Georgia",
+          "name": "GeorgiaLegalAid.org",
+          "officeType": "State Legal Aid",
+          "website": "https://www.georgialegalaid.org/",
+          "description": "Official Georgia state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ga-atlanta-legal-aid-society-in",
+          "stateCode": "GA",
+          "stateName": "Georgia",
+          "name": "Atlanta Legal Aid Society, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/993",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Georgia.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ga-georgia-legal-services-progr",
+          "stateCode": "GA",
+          "stateName": "Georgia",
+          "name": "Georgia Legal Services Program",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/994",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Georgia.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ga-344",
+          "stateCode": "GA",
+          "stateName": "Georgia",
+          "name": "ACLU of Georgia",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Atlanta",
+          "phone": "(770) 303-8111",
+          "website": "https://www.acluga.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Georgia.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/american-civil-liberties-union-foundation-v-state-of-georgia",
+          "notableCase": "American Civil Liberties Union Foundation v. State of Georgia"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "HI": {
+      "stateCode": "HI",
+      "stateName": "Hawaii",
+      "publicDefenders": [
+        {
+          "id": "lh-hi",
+          "stateCode": "HI",
+          "stateName": "Hawaii",
+          "name": "Legal Navigator",
+          "officeType": "State Legal Aid",
+          "website": "https://legalnavigatorhawaii.org",
+          "description": "Official Hawaii state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-hi-legal-aid-society-of-hawaii",
+          "stateCode": "HI",
+          "stateName": "Hawaii",
+          "name": "Legal Aid Society of Hawaii",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/995",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Hawaii.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-hi-327",
+          "stateCode": "HI",
+          "stateName": "Hawaii",
+          "name": "ACLU of Hawaiʻi",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Honolulu",
+          "phone": "(808) 522-5900",
+          "website": "https://www.acluhawaii.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Hawaii.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-nago",
+          "notableCase": "United States v. Nago"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "ID": {
+      "stateCode": "ID",
+      "stateName": "Idaho",
+      "publicDefenders": [
+        {
+          "id": "lh-id",
+          "stateCode": "ID",
+          "stateName": "Idaho",
+          "name": "Idaho Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://www.idaholegalaid.org",
+          "description": "Official Idaho state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-id-idaho-legal-aid-services-inc",
+          "stateCode": "ID",
+          "stateName": "Idaho",
+          "name": "Idaho Legal Aid Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1134",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Idaho.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-id-328",
+          "stateCode": "ID",
+          "stateName": "Idaho",
+          "name": "ACLU of Idaho",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Boise",
+          "phone": "(208) 344-9750",
+          "website": "https://www.acluidaho.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Idaho.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/jackson-edney-v-labrador",
+          "notableCase": "Jackson-Edney v. Labrador"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "IL": {
+      "stateCode": "IL",
+      "stateName": "Illinois",
+      "publicDefenders": [
+        {
+          "id": "lh-il",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "Illinois Legal Aid Online",
+          "officeType": "State Legal Aid",
+          "website": "https://www.illinoislegalaid.org/",
+          "description": "Official Illinois state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-il-land-of-lincoln-legal-aid-in",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "Land of Lincoln Legal Aid, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/996",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Illinois.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-il-legal-aid-chicago",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "Legal Aid Chicago",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/997",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Illinois.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-il-prairie-state-legal-services",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "Prairie State Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/998",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Illinois.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "ch-org-il-national-immigrant-justi",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "National Immigrant Justice Center",
+          "focus": "Police Accountability",
+          "notableCase": "Castanon Nava v. Department of Homeland Security",
+          "website": "https://clearinghouse.net/search/case/?attorney_orgs=38912",
+          "description": "Civil rights litigation counsel documented in Illinois police/federal accountability filings (Castanon Nava v. Department of Homeland Security).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/43602/"
+        },
+        {
+          "id": "aclu-il-334",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "ACLU of Illinois",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Chicago",
+          "phone": "(312) 201-9740",
+          "website": "https://www.aclu-il.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Illinois.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/withrow-v-united-states-et-al",
+          "notableCase": "Withrow v. United States et al."
+        },
+        {
+          "id": "ch-atty-il-16126",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "Arenz, Patrick M (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Illinois v. City of Chicago",
+          "website": "https://clearinghouse.net/case/16126/",
+          "description": "Plaintiff civil rights counsel in documented Illinois litigation (Illinois v. City of Chicago).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/16126/"
+        },
+        {
+          "id": "ch-atty-il-47095",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "Almendarez, Andres Q. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States v. Rabbitt",
+          "website": "https://clearinghouse.net/case/47095/",
+          "description": "Plaintiff civil rights counsel in documented Illinois litigation (United States v. Rabbitt).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/47095/"
+        },
+        {
+          "id": "ch-atty-il-44196",
+          "stateCode": "IL",
+          "stateName": "Illinois",
+          "name": "Ballesteros, Henry Atticus (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Wilkins v. City of Chicago",
+          "website": "https://clearinghouse.net/case/44196/",
+          "description": "Plaintiff civil rights counsel in documented Illinois litigation (Wilkins v. City of Chicago).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/44196/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "IN": {
+      "stateCode": "IN",
+      "stateName": "Indiana",
+      "publicDefenders": [
+        {
+          "id": "lh-in",
+          "stateCode": "IN",
+          "stateName": "Indiana",
+          "name": "Home - Indiana Legal Services",
+          "officeType": "State Legal Aid",
+          "phone": "317-631-9410",
+          "website": "https://www.indianalegalservices.org/",
+          "description": "Official Indiana state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-in-indiana-legal-services-inc-",
+          "stateCode": "IN",
+          "stateName": "Indiana",
+          "name": "Indiana Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/999",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Indiana.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-in-356",
+          "stateCode": "IN",
+          "stateName": "Indiana",
+          "name": "ACLU of Indiana",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Indianapolis",
+          "phone": "(317) 635-4059",
+          "website": "https://www.aclu-in.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Indiana.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/affiliates/indiana"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "IA": {
+      "stateCode": "IA",
+      "stateName": "Iowa",
+      "publicDefenders": [
+        {
+          "id": "lh-ia",
+          "stateCode": "IA",
+          "stateName": "Iowa",
+          "name": "Iowa Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://www.iowalegalaid.org/",
+          "description": "Official Iowa state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ia-iowa-legal-aid",
+          "stateCode": "IA",
+          "stateName": "Iowa",
+          "name": "Iowa Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1000",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Iowa.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ia-348",
+          "stateCode": "IA",
+          "stateName": "Iowa",
+          "name": "ACLU of Iowa",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Des Moines",
+          "phone": "(515) 243-3576",
+          "website": "https://www.aclu-ia.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Iowa.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/in-re-ezra-l-totton-scholarship",
+          "notableCase": "In re Ezra L. Totton Scholarship"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "KS": {
+      "stateCode": "KS",
+      "stateName": "Kansas",
+      "publicDefenders": [
+        {
+          "id": "lh-ks",
+          "stateCode": "KS",
+          "stateName": "Kansas",
+          "name": "Kansas Legal Services",
+          "officeType": "State Legal Aid",
+          "phone": "3162673975",
+          "website": "https://www.kansaslegalservices.org/",
+          "description": "Official Kansas state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ks-kansas-legal-services-inc-",
+          "stateCode": "KS",
+          "stateName": "Kansas",
+          "name": "Kansas Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1001",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Kansas.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ks-369",
+          "stateCode": "KS",
+          "stateName": "Kansas",
+          "name": "ACLU of Kansas",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Mission",
+          "phone": "(913) 490-4100",
+          "website": "https://www.aclukansas.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Kansas.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/doe-v-state-of-kansas",
+          "notableCase": "Doe v. State of Kansas"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "KY": {
+      "stateCode": "KY",
+      "stateName": "Kentucky",
+      "publicDefenders": [
+        {
+          "id": "lh-ky",
+          "stateCode": "KY",
+          "stateName": "Kentucky",
+          "name": "Kentucky Justice Online",
+          "officeType": "State Legal Aid",
+          "phone": "(866) 277-5733",
+          "website": "https://www.kyjustice.org/",
+          "description": "Official Kentucky state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ky-appalachian-research-and-def",
+          "stateCode": "KY",
+          "stateName": "Kentucky",
+          "name": "Appalachian Research and Defense Fund of Kentucky",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1002",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Kentucky.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ky-kentucky-legal-aid",
+          "stateCode": "KY",
+          "stateName": "Kentucky",
+          "name": "Kentucky Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1003",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Kentucky.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ky-legal-aid-of-the-bluegrass",
+          "stateCode": "KY",
+          "stateName": "Kentucky",
+          "name": "Legal Aid of the Bluegrass",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1004",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Kentucky.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ky-342",
+          "stateCode": "KY",
+          "stateName": "Kentucky",
+          "name": "ACLU of Kentucky",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Louisville",
+          "phone": "(502) 581-1181",
+          "website": "https://www.aclu-ky.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Kentucky.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-adams",
+          "notableCase": "United States v. Adams"
+        },
+        {
+          "id": "ch-atty-ky-18177",
+          "stateCode": "KY",
+          "stateName": "Kentucky",
+          "name": "Clarke, Kristen M. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States of America v. Louisville Metro/Jefferson County Government",
+          "website": "https://clearinghouse.net/case/18177/",
+          "description": "Plaintiff civil rights counsel in documented Kentucky litigation (United States of America v. Louisville Metro/Jefferson County Government).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/18177/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "LA": {
+      "stateCode": "LA",
+      "stateName": "Louisiana",
+      "publicDefenders": [
+        {
+          "id": "lh-la",
+          "stateCode": "LA",
+          "stateName": "Louisiana",
+          "name": "Louisiana Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://louisianalawhelp.org/",
+          "description": "Official Louisiana state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-la-acadiana-legal-service-corpo",
+          "stateCode": "LA",
+          "stateName": "Louisiana",
+          "name": "Acadiana Legal Service Corporation",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1006",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Louisiana.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-la-southeast-louisiana-legal-se",
+          "stateCode": "LA",
+          "stateName": "Louisiana",
+          "name": "Southeast Louisiana Legal Services Corporation",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1007",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Louisiana.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-la-333",
+          "stateCode": "LA",
+          "stateName": "Louisiana",
+          "name": "ACLU of Louisiana",
+          "focus": "Police & Federal Civil Rights",
+          "city": "New Orleans",
+          "phone": "(504) 522-0617",
+          "website": "https://www.laaclu.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Louisiana.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/netchoice-v-murrill",
+          "notableCase": "NetChoice v. Murrill"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "ME": {
+      "stateCode": "ME",
+      "stateName": "Maine",
+      "publicDefenders": [
+        {
+          "id": "lh-me",
+          "stateCode": "ME",
+          "stateName": "Maine",
+          "name": "Self-Help Tools",
+          "officeType": "State Legal Aid",
+          "website": "https://www.ptla.org/",
+          "description": "Official Maine state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-me-pine-tree-legal-assistance-i",
+          "stateCode": "ME",
+          "stateName": "Maine",
+          "name": "Pine Tree Legal Assistance, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1008",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Maine.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-me-378",
+          "stateCode": "ME",
+          "stateName": "Maine",
+          "name": "ACLU of Maine",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Portland",
+          "phone": "(207) 774-5444",
+          "website": "https://www.aclumaine.org/",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Maine.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/mcgonigle-v-curran",
+          "notableCase": "McGonigle v. Curran"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "MD": {
+      "stateCode": "MD",
+      "stateName": "Maryland",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-md-office-of-the-public-def",
+          "stateCode": "MD",
+          "stateName": "Maryland",
+          "name": "Office of the Public Defender",
+          "officeType": "Public Defender",
+          "city": "Baltimore",
+          "description": "Public defender office verified in OpenStreetMap for Maryland.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-md",
+          "stateCode": "MD",
+          "stateName": "Maryland",
+          "name": "Maryland Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://www.peoples-law.org/",
+          "description": "Official Maryland state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-md-maryland-legal-aid",
+          "stateCode": "MD",
+          "stateName": "Maryland",
+          "name": "Maryland Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1009",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Maryland.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-md-341",
+          "stateCode": "MD",
+          "stateName": "Maryland",
+          "name": "ACLU of Maryland",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Baltimore",
+          "phone": "(410) 889-8555",
+          "website": "https://www.aclu-md.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Maryland.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/kimberlee-williams-wrongful-arrest",
+          "notableCase": "Kimberlee Williams Wrongful Arrest"
+        },
+        {
+          "id": "ch-atty-md-15257",
+          "stateCode": "MD",
+          "stateName": "Maryland",
+          "name": "Aguirre, Beatriz (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States v. Police Department of Baltimore City",
+          "website": "https://clearinghouse.net/case/15257/",
+          "description": "Plaintiff civil rights counsel in documented Maryland litigation (United States v. Police Department of Baltimore City).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/15257/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "MA": {
+      "stateCode": "MA",
+      "stateName": "Massachusetts",
+      "publicDefenders": [
+        {
+          "id": "lh-ma",
+          "stateCode": "MA",
+          "stateName": "Massachusetts",
+          "name": "Massachusetts Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://www.masslegalhelp.org/",
+          "description": "Official Massachusetts state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ma-community-legal-aid-inc-",
+          "stateCode": "MA",
+          "stateName": "Massachusetts",
+          "name": "Community Legal Aid, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1016",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Massachusetts.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ma-northeast-legal-aid-inc-",
+          "stateCode": "MA",
+          "stateName": "Massachusetts",
+          "name": "Northeast Legal Aid, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1017",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Massachusetts.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ma-south-coastal-counties-legal",
+          "stateCode": "MA",
+          "stateName": "Massachusetts",
+          "name": "South Coastal Counties Legal Services",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1018",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Massachusetts.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ma-338",
+          "stateCode": "MA",
+          "stateName": "Massachusetts",
+          "name": "ACLU of Massachusetts",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Boston",
+          "phone": "(617) 482-3170",
+          "website": "https://www.aclum.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Massachusetts.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/greater-boston-legal-services-et-al-v-mullin",
+          "notableCase": "Greater Boston Legal Services et al. v. Mullin"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "MI": {
+      "stateCode": "MI",
+      "stateName": "Michigan",
+      "publicDefenders": [
+        {
+          "id": "lh-mi",
+          "stateCode": "MI",
+          "stateName": "Michigan",
+          "name": "Michigan Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://michiganlegalhelp.org/",
+          "description": "Official Michigan state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-mi-lakeshore-legal-aid",
+          "stateCode": "MI",
+          "stateName": "Michigan",
+          "name": "Lakeshore Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1020",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Michigan.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-mi-legal-aid-of-western-michiga",
+          "stateCode": "MI",
+          "stateName": "Michigan",
+          "name": "Legal Aid of Western Michigan",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1021",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Michigan.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-mi-legal-services-of-eastern-mi",
+          "stateCode": "MI",
+          "stateName": "Michigan",
+          "name": "Legal Services of Eastern Michigan",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1022",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Michigan.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "ch-org-mi-institute-for-justice",
+          "stateCode": "MI",
+          "stateName": "Michigan",
+          "name": "Institute for Justice",
+          "focus": "Police Accountability",
+          "notableCase": "Ingram v. County of Wayne",
+          "website": "https://clearinghouse.net/search/case/?attorney_orgs=5743",
+          "description": "Civil rights litigation counsel documented in Michigan police/federal accountability filings (Ingram v. County of Wayne).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/17392/"
+        },
+        {
+          "id": "aclu-mi-335",
+          "stateCode": "MI",
+          "stateName": "Michigan",
+          "name": "ACLU of Michigan",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Detroit",
+          "phone": "(313) 578-6800",
+          "website": "https://www.aclumich.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Michigan.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/people-v-taylor",
+          "notableCase": "People v. Taylor"
+        },
+        {
+          "id": "ch-atty-mi-48501",
+          "stateCode": "MI",
+          "stateName": "Michigan",
+          "name": "Katz, Lawrence A. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Leavy v. Neely",
+          "website": "https://clearinghouse.net/case/48501/",
+          "description": "Plaintiff civil rights counsel in documented Michigan litigation (Leavy v. Neely).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48501/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "MN": {
+      "stateCode": "MN",
+      "stateName": "Minnesota",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-mn-appellate-public-defende",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "Appellate Public Defender",
+          "officeType": "Public Defender",
+          "city": "Saint Paul",
+          "phone": "+1-651-201-6700",
+          "website": "https://www.mncourts.gov/CourtOfAppeals/FAQAffordAppeal.aspx",
+          "description": "Public defender office verified in OpenStreetMap for Minnesota.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-mn",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "LawHelp Minnesota",
+          "officeType": "State Legal Aid",
+          "phone": "1-866-223-1111",
+          "website": "https://www.lawhelpmn.org/",
+          "description": "Official Minnesota state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-mn-anishinabe-legal-services-in",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "Anishinabe Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1026",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Minnesota.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-mn-central-minnesota-legal-serv",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "Central Minnesota Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1027",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Minnesota.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-mn-justice-north",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "Justice North",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1028",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Minnesota.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-mn-347",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "ACLU of Minnesota",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Minneapolis",
+          "phone": "(651) 645-4097",
+          "website": "https://www.aclu-mn.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Minnesota.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/housing-first-minn-v-city-of-corcoran-and-housing-first-minn-v-city-of-dayton",
+          "notableCase": "Housing First Minn. v. City of Corcoran and Housing First Minn. v. City of Dayton"
+        },
+        {
+          "id": "ch-atty-mn-47885",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "Endicott, Bradley M (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States v. Johnson",
+          "website": "https://clearinghouse.net/case/47885/",
+          "description": "Plaintiff civil rights counsel in documented Minnesota litigation (United States v. Johnson).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/47885/"
+        },
+        {
+          "id": "ch-atty-mn-47520",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "Ahlin-Halverson, Catherine H. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Tincher v. Noem",
+          "website": "https://clearinghouse.net/case/47520/",
+          "description": "Plaintiff civil rights counsel in documented Minnesota litigation (Tincher v. Noem).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/47520/"
+        },
+        {
+          "id": "ch-atty-mn-48367",
+          "stateCode": "MN",
+          "stateName": "Minnesota",
+          "name": "Bacon, Brett (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Choi v. U.S Department of Homeland Security",
+          "website": "https://clearinghouse.net/case/48367/",
+          "description": "Plaintiff civil rights counsel in documented Minnesota litigation (Choi v. U.S Department of Homeland Security).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48367/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "MS": {
+      "stateCode": "MS",
+      "stateName": "Mississippi",
+      "publicDefenders": [
+        {
+          "id": "lh-ms",
+          "stateCode": "MS",
+          "stateName": "Mississippi",
+          "name": "Mississippi",
+          "officeType": "State Legal Aid",
+          "phone": "1-800-898-8731",
+          "website": "https://www.mslegalservices.org/",
+          "description": "Official Mississippi state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ms-mississippi-center-for-legal",
+          "stateCode": "MS",
+          "stateName": "Mississippi",
+          "name": "Mississippi Center for Legal Services",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1031",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Mississippi.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ms-north-mississippi-rural-lega",
+          "stateCode": "MS",
+          "stateName": "Mississippi",
+          "name": "North Mississippi Rural Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1032",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Mississippi.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ms-364",
+          "stateCode": "MS",
+          "stateName": "Mississippi",
+          "name": "ACLU of Mississippi",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Jackson",
+          "phone": "(601) 354-3408",
+          "website": "https://www.aclu-ms.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Mississippi.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/american-civil-liberties-union-of-mississippi-et-al-v-rankin-county-district-attorneys-office",
+          "notableCase": "American Civil Liberties Union of Mississippi v. Rankin County District Attorney's Office"
+        },
+        {
+          "id": "ch-atty-ms-14176",
+          "stateCode": "MS",
+          "stateName": "Mississippi",
+          "name": "Austin, Roy L. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States v. City of Meridian",
+          "website": "https://clearinghouse.net/case/14176/",
+          "description": "Plaintiff civil rights counsel in documented Mississippi litigation (United States v. City of Meridian).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/14176/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "MO": {
+      "stateCode": "MO",
+      "stateName": "Missouri",
+      "publicDefenders": [
+        {
+          "id": "lh-mo",
+          "stateCode": "MO",
+          "stateName": "Missouri",
+          "name": "Missouri Legal Services",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsmo.org/",
+          "description": "Official Missouri state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-mo-legal-aid-of-western-missour",
+          "stateCode": "MO",
+          "stateName": "Missouri",
+          "name": "Legal Aid of Western Missouri",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1034",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Missouri.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-mo-legal-services-of-eastern-mi",
+          "stateCode": "MO",
+          "stateName": "Missouri",
+          "name": "Legal Services of Eastern Missouri, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1035",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Missouri.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-mo-legal-services-of-southern-m",
+          "stateCode": "MO",
+          "stateName": "Missouri",
+          "name": "Legal Services of Southern Missouri",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1036",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Missouri.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-mo-373",
+          "stateCode": "MO",
+          "stateName": "Missouri",
+          "name": "ACLU of Missouri",
+          "focus": "Police & Federal Civil Rights",
+          "city": "St. Louis",
+          "phone": "(314) 652-3111",
+          "website": "https://www.aclu-mo.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Missouri.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/people-not-politicians-v-onder-amicus",
+          "notableCase": "People Not Politicians v. Onder (Amicus)"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "MT": {
+      "stateCode": "MT",
+      "stateName": "Montana",
+      "publicDefenders": [
+        {
+          "id": "lh-mt",
+          "stateCode": "MT",
+          "stateName": "Montana",
+          "name": "Montana Lawhelp",
+          "officeType": "State Legal Aid",
+          "website": "https://www.montanalawhelp.org/",
+          "description": "Official Montana state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-mt-montana-legal-services-assoc",
+          "stateCode": "MT",
+          "stateName": "Montana",
+          "name": "Montana Legal Services Association",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1038",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Montana.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-mt-329",
+          "stateCode": "MT",
+          "stateName": "Montana",
+          "name": "ACLU of Montana",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Missoula",
+          "phone": "(406) 443-8590",
+          "website": "https://www.aclumontana.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Montana.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/montana-federation-of-public-employees-v-montana",
+          "notableCase": "Montana Federation of Public Employees v. Montana"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "NE": {
+      "stateCode": "NE",
+      "stateName": "Nebraska",
+      "publicDefenders": [
+        {
+          "id": "lh-ne",
+          "stateCode": "NE",
+          "stateName": "Nebraska",
+          "name": "Legal Aid of Nebraska",
+          "officeType": "State Legal Aid",
+          "phone": "4023481069",
+          "website": "http://www.legalaidofnebraska.org/",
+          "description": "Official Nebraska state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ne-357",
+          "stateCode": "NE",
+          "stateName": "Nebraska",
+          "name": "ACLU of Nebraska",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Lincoln",
+          "phone": "(402) 476-8091",
+          "website": "https://www.aclunebraska.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Nebraska.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/affiliates/nebraska"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "NV": {
+      "stateCode": "NV",
+      "stateName": "Nevada",
+      "publicDefenders": [
+        {
+          "id": "lh-nv",
+          "stateCode": "NV",
+          "stateName": "Nevada",
+          "name": "Nevada Legal Services",
+          "officeType": "State Legal Aid",
+          "website": "https://nevadalegalservices.org/",
+          "description": "Official Nevada state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-nv-nevada-legal-services-inc-",
+          "stateCode": "NV",
+          "stateName": "Nevada",
+          "name": "Nevada Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1040",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Nevada.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-nv-361",
+          "stateCode": "NV",
+          "stateName": "Nevada",
+          "name": "ACLU of Nevada",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Las Vegas",
+          "phone": "(702) 366-1226",
+          "website": "https://www.aclunv.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Nevada.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/aclu-nv-v-lvmpd",
+          "notableCase": "ACLU of Nevada v. Las Vegas Metro. Police Dep't"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "NH": {
+      "stateCode": "NH",
+      "stateName": "New Hampshire",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-nh-public-defender-program",
+          "stateCode": "NH",
+          "stateName": "New Hampshire",
+          "name": "Public Defender Program",
+          "officeType": "Public Defender",
+          "city": "Manchester",
+          "description": "Public defender office verified in OpenStreetMap for New Hampshire.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-nh",
+          "stateCode": "NH",
+          "stateName": "New Hampshire",
+          "name": "New Hampshire Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://www.nhla.org/",
+          "description": "Official New Hampshire state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-nh-603-legal-aid",
+          "stateCode": "NH",
+          "stateName": "New Hampshire",
+          "name": "603 Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1041",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New Hampshire.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-nh-366",
+          "stateCode": "NH",
+          "stateName": "New Hampshire",
+          "name": "ACLU of New Hampshire",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Concord",
+          "phone": "(603) 225-3080",
+          "website": "https://www.aclu-nh.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in New Hampshire.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/lavalley-v-concord-housing-and-redevelopment-authority",
+          "notableCase": "LaValley v. Concord Housing and Redevelopment Authority"
+        },
+        {
+          "id": "ch-atty-nh-48110",
+          "stateCode": "NH",
+          "stateName": "New Hampshire",
+          "name": "Bissonnette, Gilles R. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "American Civil Liberties Union Foundation of New Hampshire v. U.S. Immigration and Customs Enforcement",
+          "website": "https://clearinghouse.net/case/48110/",
+          "description": "Plaintiff civil rights counsel in documented New Hampshire litigation (American Civil Liberties Union Foundation of New Hampshire v. U.S. Immigration and Customs Enforcement).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48110/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "NJ": {
+      "stateCode": "NJ",
+      "stateName": "New Jersey",
+      "publicDefenders": [
+        {
+          "id": "lh-nj",
+          "stateCode": "NJ",
+          "stateName": "New Jersey",
+          "name": "LSNJLAW - Find Free NJ Legal Information",
+          "officeType": "State Legal Aid",
+          "phone": "8885765529",
+          "website": "https://www.lsnjlaw.org/Pages/index.aspx",
+          "description": "Official New Jersey state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-nj-central-jersey-legal-service",
+          "stateCode": "NJ",
+          "stateName": "New Jersey",
+          "name": "Central Jersey Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1042",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New Jersey.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-nj-essex-newark-legal-services-",
+          "stateCode": "NJ",
+          "stateName": "New Jersey",
+          "name": "Essex-Newark Legal Services Project, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1043",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New Jersey.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-nj-legal-services-of-northwest-",
+          "stateCode": "NJ",
+          "stateName": "New Jersey",
+          "name": "Legal Services of Northwest Jersey",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1044",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New Jersey.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-nj-362",
+          "stateCode": "NJ",
+          "stateName": "New Jersey",
+          "name": "ACLU of New Jersey",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Newark",
+          "phone": "(973) 642-2084",
+          "website": "https://www.aclu-nj.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in New Jersey.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/romano-v-warden-fci-fairton-amicus",
+          "notableCase": "Romano v. Warden, FCI Fairton (Amicus)"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "NM": {
+      "stateCode": "NM",
+      "stateName": "New Mexico",
+      "publicDefenders": [
+        {
+          "id": "lh-nm",
+          "stateCode": "NM",
+          "stateName": "New Mexico",
+          "name": "Law Help New Mexico",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lawhelpnewmexico.org/",
+          "description": "Official New Mexico state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-nm-new-mexico-legal-aid",
+          "stateCode": "NM",
+          "stateName": "New Mexico",
+          "name": "New Mexico Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1047",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New Mexico.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-nm-331",
+          "stateCode": "NM",
+          "stateName": "New Mexico",
+          "name": "ACLU of New Mexico",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Albuquerque",
+          "phone": "(505) 266-5915",
+          "website": "https://www.aclu-nm.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in New Mexico.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/atencio-v-state-of-new-mexico",
+          "notableCase": "Atencio v. State"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "NY": {
+      "stateCode": "NY",
+      "stateName": "New York",
+      "publicDefenders": [
+        {
+          "id": "lh-ny",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "Free Legal Help in New York State",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lawhelpny.org/",
+          "description": "Official New York state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ny-legal-aid-society-of-mid-new",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "Legal Aid Society of Mid-New York, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1048",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New York.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ny-legal-aid-society-of-northea",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "Legal Aid Society of Northeastern New York, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1049",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New York.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ny-legal-assistance-of-western-",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "Legal Assistance of Western New York, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1050",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in New York.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ny-340",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "New York Civil Liberties Union",
+          "focus": "Police & Federal Civil Rights",
+          "city": "New York",
+          "phone": "(212) 607-3300",
+          "website": "https://www.nyclu.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in New York.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/american-council-of-learned-societies-v-mcdonald",
+          "notableCase": "American Council of Learned Societies v. McDonald"
+        },
+        {
+          "id": "ch-atty-ny-46072",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "Michelle D. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Orellana Castaneda v. U.S. Department of Homeland Security",
+          "website": "https://clearinghouse.net/case/46072/",
+          "description": "Plaintiff civil rights counsel in documented New York litigation (Orellana Castaneda v. U.S. Department of Homeland Security).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/46072/"
+        },
+        {
+          "id": "ch-atty-ny-48329",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "Fajana, Morenike (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "State of New York v. The U.S. Department of Justice",
+          "website": "https://clearinghouse.net/case/48329/",
+          "description": "Plaintiff civil rights counsel in documented New York litigation (State of New York v. The U.S. Department of Justice).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48329/"
+        },
+        {
+          "id": "ch-atty-ny-43935",
+          "stateCode": "NY",
+          "stateName": "New York",
+          "name": "Alfoqaha, Tala (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Baerga v. City of New York",
+          "website": "https://clearinghouse.net/case/43935/",
+          "description": "Plaintiff civil rights counsel in documented New York litigation (Baerga v. City of New York).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/43935/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "NC": {
+      "stateCode": "NC",
+      "stateName": "North Carolina",
+      "publicDefenders": [
+        {
+          "id": "lh-nc",
+          "stateCode": "NC",
+          "stateName": "North Carolina",
+          "name": "Welcome to LawHelpNC.org",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lawhelpnc.org/",
+          "description": "Official North Carolina state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-nc-legal-aid-of-north-carolina-",
+          "stateCode": "NC",
+          "stateName": "North Carolina",
+          "name": "Legal Aid of North Carolina, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1055",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in North Carolina.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-nc-358",
+          "stateCode": "NC",
+          "stateName": "North Carolina",
+          "name": "ACLU of North Carolina",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Raleigh",
+          "phone": "(919) 834-3466",
+          "website": "https://www.acluofnorthcarolina.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in North Carolina.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/north-carolina-state-conference-of-the-naacp-v-berger",
+          "notableCase": "North Carolina State Conference of the NAACP v. Berger"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "ND": {
+      "stateCode": "ND",
+      "stateName": "North Dakota",
+      "publicDefenders": [
+        {
+          "id": "lh-nd",
+          "stateCode": "ND",
+          "stateName": "North Dakota",
+          "name": "Legal Services of North Dakota",
+          "officeType": "State Legal Aid",
+          "phone": "1-800-634-5263",
+          "website": "http://www.legalassist.org/",
+          "description": "Official North Dakota state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-nd-376",
+          "stateCode": "ND",
+          "stateName": "North Dakota",
+          "name": "ACLU of North Dakota",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Fargo",
+          "phone": "(701) 478-9924",
+          "website": "https://www.aclund.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in North Dakota.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/turtle-mountain-band-of-chippewa-indians-v-howe-amicus",
+          "notableCase": "Turtle Mountain Band of Chippewa Indians v. Howe (Amicus)"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "OH": {
+      "stateCode": "OH",
+      "stateName": "Ohio",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-oh-public-defender-s-office",
+          "stateCode": "OH",
+          "stateName": "Ohio",
+          "name": "Public Defender's Office",
+          "officeType": "Public Defender",
+          "city": "Delaware",
+          "description": "Public defender office verified in OpenStreetMap for Ohio.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-oh",
+          "stateCode": "OH",
+          "stateName": "Ohio",
+          "name": "Need legal information, forms or a lawyer?",
+          "officeType": "State Legal Aid",
+          "website": "https://www.ohiolegalhelp.org/",
+          "description": "Official Ohio state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-oh-community-legal-aid-services",
+          "stateCode": "OH",
+          "stateName": "Ohio",
+          "name": "Community Legal Aid Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1057",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Ohio.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-oh-legal-aid-of-western-ohio-in",
+          "stateCode": "OH",
+          "stateName": "Ohio",
+          "name": "Legal Aid of Western Ohio, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1058",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Ohio.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-oh-the-legal-aid-society-of-cle",
+          "stateCode": "OH",
+          "stateName": "Ohio",
+          "name": "The Legal Aid Society of Cleveland",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1059",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Ohio.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-oh-343",
+          "stateCode": "OH",
+          "stateName": "Ohio",
+          "name": "ACLU of Ohio",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Cleveland",
+          "phone": "(614) 586-1958",
+          "website": "https://www.acluohio.org/",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Ohio.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/league-of-women-voters-of-ohio-v-larose-2",
+          "notableCase": "League of Women Voters of Ohio v. LaRose"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "OK": {
+      "stateCode": "OK",
+      "stateName": "Oklahoma",
+      "publicDefenders": [
+        {
+          "id": "lh-ok",
+          "stateCode": "OK",
+          "stateName": "Oklahoma",
+          "name": "Oklahoma Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://oklaw.org/",
+          "description": "Official Oklahoma state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ok-legal-aid-services-of-oklaho",
+          "stateCode": "OK",
+          "stateName": "Oklahoma",
+          "name": "Legal Aid Services of Oklahoma, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1062",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Oklahoma.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-ok-oklahoma-indian-legal-servic",
+          "stateCode": "OK",
+          "stateName": "Oklahoma",
+          "name": "Oklahoma Indian Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1063",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Oklahoma.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ok-372",
+          "stateCode": "OK",
+          "stateName": "Oklahoma",
+          "name": "ACLU of Oklahoma",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Oklahoma City",
+          "phone": "(405) 524-8511",
+          "website": "https://www.acluok.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Oklahoma.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/glossip-v-gross",
+          "notableCase": "Glossip v. Oklahoma"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "OR": {
+      "stateCode": "OR",
+      "stateName": "Oregon",
+      "publicDefenders": [
+        {
+          "id": "lh-or",
+          "stateCode": "OR",
+          "stateName": "Oregon",
+          "name": "Oregon Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://oregonlawhelp.org/",
+          "description": "Official Oregon state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-or-legal-aid-services-of-oregon",
+          "stateCode": "OR",
+          "stateName": "Oregon",
+          "name": "Legal Aid Services of Oregon",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1064",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Oregon.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-or-326",
+          "stateCode": "OR",
+          "stateName": "Oregon",
+          "name": "ACLU of Oregon",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Portland",
+          "phone": "(503) 227-3186",
+          "website": "https://www.aclu-or.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Oregon.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/state-v-lane",
+          "notableCase": "State v. Lane"
+        },
+        {
+          "id": "ch-atty-or-48291",
+          "stateCode": "OR",
+          "stateName": "Oregon",
+          "name": "Long, Sara (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Payne v. United States",
+          "website": "https://clearinghouse.net/case/48291/",
+          "description": "Plaintiff civil rights counsel in documented Oregon litigation (Payne v. United States).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48291/"
+        },
+        {
+          "id": "ch-atty-or-46508",
+          "stateCode": "OR",
+          "stateName": "Oregon",
+          "name": "Alam, Lubna A. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "Pineros y Campesinos Unidos del Noreste v. Noem",
+          "website": "https://clearinghouse.net/case/46508/",
+          "description": "Plaintiff civil rights counsel in documented Oregon litigation (Pineros y Campesinos Unidos del Noreste v. Noem).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/46508/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "PA": {
+      "stateCode": "PA",
+      "stateName": "Pennsylvania",
+      "publicDefenders": [
+        {
+          "id": "lh-pa",
+          "stateCode": "PA",
+          "stateName": "Pennsylvania",
+          "name": "PALawHELP.org - Your Online Guide to Legal Information and Legal Services in Pennsylvania",
+          "officeType": "State Legal Aid",
+          "website": "https://www.palawhelp.org/",
+          "description": "Official Pennsylvania state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-pa-legal-aid-of-southeastern-pe",
+          "stateCode": "PA",
+          "stateName": "Pennsylvania",
+          "name": "Legal Aid of Southeastern Pennsylvania",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1066",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Pennsylvania.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-pa-midpenn-legal-services-inc-",
+          "stateCode": "PA",
+          "stateName": "Pennsylvania",
+          "name": "MidPenn Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1067",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Pennsylvania.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-pa-neighborhood-legal-services-",
+          "stateCode": "PA",
+          "stateName": "Pennsylvania",
+          "name": "Neighborhood Legal Services Association",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1069",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Pennsylvania.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-pa-353",
+          "stateCode": "PA",
+          "stateName": "Pennsylvania",
+          "name": "ACLU of Pennsylvania",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Philadelphia",
+          "phone": "(215) 592-1513",
+          "website": "https://www.aclupa.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Pennsylvania.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/commonwealth-v-choice",
+          "notableCase": "Commonwealth v. Choice"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "RI": {
+      "stateCode": "RI",
+      "stateName": "Rhode Island",
+      "publicDefenders": [
+        {
+          "id": "lh-ri",
+          "stateCode": "RI",
+          "stateName": "Rhode Island",
+          "name": "Help RI Law",
+          "officeType": "State Legal Aid",
+          "phone": "401-274-2652",
+          "website": "https://www.helprilaw.org/",
+          "description": "Official Rhode Island state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ri-rhode-island-legal-services-",
+          "stateCode": "RI",
+          "stateName": "Rhode Island",
+          "name": "Rhode Island Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1076",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Rhode Island.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ri-339",
+          "stateCode": "RI",
+          "stateName": "Rhode Island",
+          "name": "ACLU of Rhode Island",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Providence",
+          "phone": "(401) 831-7171",
+          "website": "https://www.riaclu.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Rhode Island.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/parente-et-al-v-lefebvre-et-al",
+          "notableCase": "Parente et al. v. Lefebvre et al."
+        },
+        {
+          "id": "ch-atty-ri-47013",
+          "stateCode": "RI",
+          "stateName": "Rhode Island",
+          "name": "Berks, Paul (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "State of Illinois v. Noem",
+          "website": "https://clearinghouse.net/case/47013/",
+          "description": "Plaintiff civil rights counsel in documented Rhode Island litigation (State of Illinois v. Noem).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/47013/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "SC": {
+      "stateCode": "SC",
+      "stateName": "South Carolina",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-sc-south-carolina-federal-p",
+          "stateCode": "SC",
+          "stateName": "South Carolina",
+          "name": "South Carolina Federal Public Defender",
+          "officeType": "Public Defender",
+          "city": "Columbia",
+          "description": "Public defender office verified in OpenStreetMap for South Carolina.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "osm-pd-sc-richland-county-public-d",
+          "stateCode": "SC",
+          "stateName": "South Carolina",
+          "name": "Richland County Public Defender Family Court Division",
+          "officeType": "Public Defender",
+          "city": "Columbia",
+          "description": "Public defender office verified in OpenStreetMap for South Carolina.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-sc",
+          "stateCode": "SC",
+          "stateName": "South Carolina",
+          "name": "Construction",
+          "officeType": "State Legal Aid",
+          "phone": "1-888-346-5592",
+          "website": "https://www.lawhelp.org/sc",
+          "description": "Official South Carolina state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-sc-south-carolina-legal-service",
+          "stateCode": "SC",
+          "stateName": "South Carolina",
+          "name": "South Carolina Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1077",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in South Carolina.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-sc-349",
+          "stateCode": "SC",
+          "stateName": "South Carolina",
+          "name": "ACLU of South Carolina",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Charleston",
+          "phone": "(843) 720-1423",
+          "website": "http://www.aclusc.org/",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in South Carolina.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/south-carolina-republican-party-v-bolchoz",
+          "notableCase": "South Carolina Republican Party v. Bolchoz"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "SD": {
+      "stateCode": "SD",
+      "stateName": "South Dakota",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-sd-minnehaha-county-public-",
+          "stateCode": "SD",
+          "stateName": "South Dakota",
+          "name": "Minnehaha County Public Defender",
+          "officeType": "Public Defender",
+          "city": "Sioux Falls",
+          "description": "Public defender office verified in OpenStreetMap for South Dakota.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-sd",
+          "stateCode": "SD",
+          "stateName": "South Dakota",
+          "name": "Self Help",
+          "officeType": "State Legal Aid",
+          "phone": "1-855-784-0004",
+          "website": "https://ujslawhelp.sd.gov/",
+          "description": "Official South Dakota state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-sd-dakota-plains-legal-services",
+          "stateCode": "SD",
+          "stateName": "South Dakota",
+          "name": "Dakota Plains Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1078",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in South Dakota.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-sd-east-river-legal-services",
+          "stateCode": "SD",
+          "stateName": "South Dakota",
+          "name": "East River Legal Services",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1079",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in South Dakota.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-sd-375",
+          "stateCode": "SD",
+          "stateName": "South Dakota",
+          "name": "ACLU of South Dakota",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Sioux Falls",
+          "phone": "(605) 332-2508",
+          "website": "https://www.aclusd.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in South Dakota.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/league-of-women-voters-of-south-dakota-v-johnson",
+          "notableCase": "League of Women Voters of South Dakota v. Johnson"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "TN": {
+      "stateCode": "TN",
+      "stateName": "Tennessee",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-tn-public-defender",
+          "stateCode": "TN",
+          "stateName": "Tennessee",
+          "name": "Public Defender",
+          "officeType": "Public Defender",
+          "city": "Murfreesboro",
+          "description": "Public defender office verified in OpenStreetMap for Tennessee.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-tn",
+          "stateCode": "TN",
+          "stateName": "Tennessee",
+          "name": "Tennessee Alliance for Legal Services",
+          "officeType": "State Legal Aid",
+          "phone": "844-435-7486",
+          "website": "https://www.tals.org/",
+          "description": "Official Tennessee state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-tn-legal-aid-of-east-tennessee",
+          "stateCode": "TN",
+          "stateName": "Tennessee",
+          "name": "Legal Aid of East Tennessee",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1080",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Tennessee.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-tn-legal-aid-society-of-middle-",
+          "stateCode": "TN",
+          "stateName": "Tennessee",
+          "name": "Legal Aid Society of Middle Tennessee and the Cumberlands",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1081",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Tennessee.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-tn-west-tennessee-legal-service",
+          "stateCode": "TN",
+          "stateName": "Tennessee",
+          "name": "West Tennessee Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1083",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Tennessee.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-tn-336",
+          "stateCode": "TN",
+          "stateName": "Tennessee",
+          "name": "ACLU of Tennessee",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Nashville",
+          "phone": "(615) 320-7142",
+          "website": "https://www.aclu-tn.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Tennessee.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/associated-press-v-nelsen",
+          "notableCase": "Assoc. Press v. Nelsen"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "TX": {
+      "stateCode": "TX",
+      "stateName": "Texas",
+      "publicDefenders": [
+        {
+          "id": "lh-tx",
+          "stateCode": "TX",
+          "stateName": "Texas",
+          "name": "Texas Legal Aid Portal",
+          "officeType": "State Legal Aid",
+          "website": "https://texaslawhelp.org/",
+          "description": "Official Texas state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-tx-legal-aid-of-northwest-texas",
+          "stateCode": "TX",
+          "stateName": "Texas",
+          "name": "Legal Aid of NorthWest Texas",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1084",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Texas.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-tx-lone-star-legal-aid",
+          "stateCode": "TX",
+          "stateName": "Texas",
+          "name": "Lone Star Legal Aid",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1085",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Texas.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-tx-texas-riogrande-legal-aid-in",
+          "stateCode": "TX",
+          "stateName": "Texas",
+          "name": "Texas RioGrande Legal Aid, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1086",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Texas.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-tx-350",
+          "stateCode": "TX",
+          "stateName": "Texas",
+          "name": "ACLU of Texas",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Houston",
+          "phone": "(713) 942-8146",
+          "website": "https://www.aclutx.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Texas.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/cribbs-ringer-v-comal-independent-school-district",
+          "notableCase": "Cribbs Ringer v. Comal Independent School District"
+        },
+        {
+          "id": "ch-atty-tx-48674",
+          "stateCode": "TX",
+          "stateName": "Texas",
+          "name": "Anwar, Kamran Adam (Plaintiff Civil Rights Counsel)",
+          "focus": "Police Accountability",
+          "notableCase": "Williams v. City of Dallas Texas",
+          "website": "https://clearinghouse.net/case/48674/",
+          "description": "Plaintiff civil rights counsel in documented Texas litigation (Williams v. City of Dallas Texas).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48674/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "UT": {
+      "stateCode": "UT",
+      "stateName": "Utah",
+      "publicDefenders": [
+        {
+          "id": "lh-ut",
+          "stateCode": "UT",
+          "stateName": "Utah",
+          "name": "Utah Legal Services",
+          "officeType": "State Legal Aid",
+          "phone": "801-328-8891",
+          "website": "https://www.utahlegalservices.org/",
+          "description": "Official Utah state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-ut-utah-legal-services-inc-",
+          "stateCode": "UT",
+          "stateName": "Utah",
+          "name": "Utah Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1087",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Utah.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-ut-354",
+          "stateCode": "UT",
+          "stateName": "Utah",
+          "name": "ACLU of Utah",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Salt Lake City",
+          "phone": "(801) 521-9862",
+          "website": "https://www.acluutah.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Utah.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-henderson",
+          "notableCase": "United States v. Henderson"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "VT": {
+      "stateCode": "VT",
+      "stateName": "Vermont",
+      "publicDefenders": [
+        {
+          "id": "lh-vt",
+          "stateCode": "VT",
+          "stateName": "Vermont",
+          "name": "VTLawHelp.org",
+          "officeType": "State Legal Aid",
+          "website": "https://www.vtlawhelp.org/",
+          "description": "Official Vermont state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-vt-legal-services-vermont",
+          "stateCode": "VT",
+          "stateName": "Vermont",
+          "name": "Legal Services Vermont",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1088",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Vermont.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-vt-337",
+          "stateCode": "VT",
+          "stateName": "Vermont",
+          "name": "ACLU of Vermont",
+          "focus": "Police & Federal Civil Rights",
+          "city": "PO Box 277",
+          "phone": "(802) 223-6304",
+          "website": "https://www.acluvt.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Vermont.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/mahdawi-v-trump",
+          "notableCase": "Mahdawi v. Trump"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "VA": {
+      "stateCode": "VA",
+      "stateName": "Virginia",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-va-public-defender-office",
+          "stateCode": "VA",
+          "stateName": "Virginia",
+          "name": "Public Defender Office",
+          "officeType": "Public Defender",
+          "city": "Richmond",
+          "phone": "+1 804-225-4330",
+          "website": "https://www.indigentdefense.virginia.gov/career.htm",
+          "description": "Public defender office verified in OpenStreetMap for Virginia.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-va",
+          "stateCode": "VA",
+          "stateName": "Virginia",
+          "name": "Virginia Law Help",
+          "officeType": "State Legal Aid",
+          "phone": "866-534-5243",
+          "website": "https://www.valegalaid.org/",
+          "description": "Official Virginia state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-va-blue-ridge-legal-services-in",
+          "stateCode": "VA",
+          "stateName": "Virginia",
+          "name": "Blue Ridge Legal Services, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1090",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Virginia.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-va-central-virginia-legal-aid-s",
+          "stateCode": "VA",
+          "stateName": "Virginia",
+          "name": "Central Virginia Legal Aid Society, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1091",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Virginia.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        },
+        {
+          "id": "lsc-va-legal-aid-society-of-eastern",
+          "stateCode": "VA",
+          "stateName": "Virginia",
+          "name": "Legal Aid Society of Eastern Virginia",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1092",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Virginia.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-va-365",
+          "stateCode": "VA",
+          "stateName": "Virginia",
+          "name": "ACLU of Virginia",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Richmond",
+          "phone": "(804) 644-8022",
+          "website": "https://www.acluva.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Virginia.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/netchoice-v-jones",
+          "notableCase": "NetChoice v. Jones"
+        },
+        {
+          "id": "ch-atty-va-48344",
+          "stateCode": "VA",
+          "stateName": "Virginia",
+          "name": "Arrington, Barry K. (Plaintiff Civil Rights Counsel)",
+          "focus": "Police & Federal Civil Rights",
+          "notableCase": "United States v. Commonwealth of Virginia",
+          "website": "https://clearinghouse.net/case/48344/",
+          "description": "Plaintiff civil rights counsel in documented Virginia litigation (United States v. Commonwealth of Virginia).",
+          "sourceName": "Civil Rights Litigation Clearinghouse",
+          "sourceUrl": "https://clearinghouse.net/case/48344/"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "WA": {
+      "stateCode": "WA",
+      "stateName": "Washington",
+      "publicDefenders": [
+        {
+          "id": "lh-wa",
+          "stateCode": "WA",
+          "stateName": "Washington",
+          "name": "Washington Law Help",
+          "officeType": "State Legal Aid",
+          "website": "https://www.washingtonlawhelp.org/",
+          "description": "Official Washington state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-wa-northwest-justice-project",
+          "stateCode": "WA",
+          "stateName": "Washington",
+          "name": "Northwest Justice Project",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1096",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Washington.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-wa-346",
+          "stateCode": "WA",
+          "stateName": "Washington",
+          "name": "ACLU of Washington",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Seattle",
+          "phone": "(206) 624-2184",
+          "website": "https://www.aclu-wa.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Washington.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/washington-state-association-of-head-start-and-early-childhood-assistance-and-education-program-et-al-robert-f-kennedy-et-al",
+          "notableCase": "Washington State Association of Head Start and Early Childhood Assistance and Education Program et al. v. Robert F. Kennedy et al."
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "WV": {
+      "stateCode": "WV",
+      "stateName": "West Virginia",
+      "publicDefenders": [
+        {
+          "id": "lh-wv",
+          "stateCode": "WV",
+          "stateName": "West Virginia",
+          "name": "Legal Aid WV",
+          "officeType": "State Legal Aid",
+          "phone": "1.866.255.4370",
+          "website": "https://legalaidwv.org/",
+          "description": "Official West Virginia state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-wv-legal-aid-of-west-virginia-i",
+          "stateCode": "WV",
+          "stateName": "West Virginia",
+          "name": "Legal Aid of West Virginia, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1097",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in West Virginia.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-wv-377",
+          "stateCode": "WV",
+          "stateName": "West Virginia",
+          "name": "ACLU of West Virginia",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Charleston",
+          "phone": "(304) 345-9246",
+          "website": "https://www.acluwv.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in West Virginia.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-warner",
+          "notableCase": "United States v. Warner"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "WI": {
+      "stateCode": "WI",
+      "stateName": "Wisconsin",
+      "publicDefenders": [
+        {
+          "id": "osm-pd-wi-wisconsin-state-public-d",
+          "stateCode": "WI",
+          "stateName": "Wisconsin",
+          "name": "Wisconsin State Public Defender",
+          "officeType": "Public Defender",
+          "city": "Racine",
+          "description": "Public defender office verified in OpenStreetMap for Wisconsin.",
+          "sourceName": "OpenStreetMap Nominatim",
+          "sourceUrl": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "id": "lh-wi",
+          "stateCode": "WI",
+          "stateName": "Wisconsin",
+          "name": "Wisconsin Law Help",
+          "officeType": "State Legal Aid",
+          "website": "https://www.wislawhelp.org/",
+          "description": "Official Wisconsin state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-wi-legal-action-of-wisconsin-in",
+          "stateCode": "WI",
+          "stateName": "Wisconsin",
+          "name": "Legal Action of Wisconsin, Inc",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1098",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Wisconsin.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-wi-355",
+          "stateCode": "WI",
+          "stateName": "Wisconsin",
+          "name": "ACLU of Wisconsin",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Milwaukee",
+          "phone": "(414) 272-4032",
+          "website": "https://www.aclu-wi.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Wisconsin.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/cases/united-states-v-wisconsin-elections-commission",
+          "notableCase": "United States v. Wisconsin Elections Commission"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    },
+    "WY": {
+      "stateCode": "WY",
+      "stateName": "Wyoming",
+      "publicDefenders": [
+        {
+          "id": "lh-wy",
+          "stateCode": "WY",
+          "stateName": "Wyoming",
+          "name": "Legal Aid of Wyoming",
+          "officeType": "State Legal Aid",
+          "phone": "8774329955",
+          "website": "https://www.lawyoming.org/",
+          "description": "Official Wyoming state legal aid & free counsel referral portal indexed via LawHelp.org.",
+          "sourceName": "LawHelp.org",
+          "sourceUrl": "https://www.lawhelp.org/find-help/"
+        },
+        {
+          "id": "lsc-wy-legal-aid-of-wyoming-inc-",
+          "stateCode": "WY",
+          "stateName": "Wyoming",
+          "name": "Legal Aid of Wyoming, Inc.",
+          "officeType": "State Legal Aid",
+          "website": "https://www.lsc.gov/node/1100",
+          "description": "LSC-funded civil legal aid provider serving eligible residents in Wyoming.",
+          "sourceName": "Legal Services Corporation (LSC.gov)",
+          "sourceUrl": "https://www.lsc.gov/grants/our-grantees"
+        }
+      ],
+      "civilRightsFirms": [
+        {
+          "id": "aclu-wy-330",
+          "stateCode": "WY",
+          "stateName": "Wyoming",
+          "name": "ACLU of Wyoming",
+          "focus": "Police & Federal Civil Rights",
+          "city": "Cheyenne",
+          "phone": "(307) 637-4565",
+          "website": "https://www.aclu-wy.org",
+          "description": "Statewide civil rights legal organization litigating Fourth/First Amendment police misconduct, unlawful detention, and federal agency lawsuits in Wyoming.",
+          "sourceName": "ACLU Legal Affiliates API",
+          "sourceUrl": "https://www.aclu.org/affiliates/wyoming"
+        }
+      ],
+      "crawledAtIso": "2026-11-28T19:39:19.345Z"
+    }
+  }
+}

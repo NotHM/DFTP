@@ -1,0 +1,6 @@
+{
+  "name": "ClearRights — Know Your Rights & Device-Safe Communication",
+  "description": "Offline-first Know Your Rights website and installable mobile app with hands-off visual display cards, 10-language reading with English TTS, Doorstep Warrant Checker, and Local Use of Force Law Quoter.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
