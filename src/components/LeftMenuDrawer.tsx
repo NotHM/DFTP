@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight,
   Contrast,
   Globe,
   Settings,
@@ -48,6 +47,8 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
   onSelectTab,
 }) => {
   const asideRef = useRef<HTMLElement | null>(null);
+  const secretTapCountRef = useRef(0);
+  const secretTapTimerRef = useRef<number | null>(null);
   const cacheSync = useTtsCacheSync(false);
   const [cacheState, setCacheState] = useState<{
     checked: boolean;
@@ -160,6 +161,21 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
     onClose();
   };
 
+  const handleVersionTap = () => {
+    secretTapCountRef.current += 1;
+    if (secretTapTimerRef.current !== null) {
+      window.clearTimeout(secretTapTimerRef.current);
+    }
+    if (secretTapCountRef.current >= 5) {
+      secretTapCountRef.current = 0;
+      handleNavigate('april_fools');
+      return;
+    }
+    secretTapTimerRef.current = window.setTimeout(() => {
+      secretTapCountRef.current = 0;
+    }, 2500);
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex"
@@ -251,41 +267,6 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
             stacked
             onSyncAll={() => void prewarmStaticTtsCache({ force: false, concurrency: 4 })}
           />
-
-          {/* 1-Tap April Fools / Real Rights Mode Toggle */}
-          {activeTab === 'april_fools' ? (
-            <button
-              type="button"
-              data-testid="drawer-real-rights-btn"
-              onClick={() => handleNavigate('questioning')}
-              className={`w-full inline-flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition-colors ${
-                highContrast
-                  ? 'bg-yellow-400 text-black border-yellow-400 hover:bg-yellow-300'
-                  : 'bg-blue-700 hover:bg-blue-800 text-white border-blue-950 shadow-sm'
-              }`}
-            >
-              <span className="text-start leading-snug">
-                {dict.mode_switch_real}
-              </span>
-              <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              data-testid="drawer-april-fools-btn"
-              onClick={() => handleNavigate('april_fools')}
-              className={`w-full inline-flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition-colors ${
-                highContrast
-                  ? 'bg-neutral-900 text-yellow-300 border-yellow-400 hover:bg-neutral-800'
-                  : 'bg-lime-300 hover:bg-lime-400 text-slate-950 border-slate-950 shadow-[2px_2px_0px_#020617]'
-              }`}
-            >
-              <span className="text-start leading-snug">
-                {dict.mode_switch_af}
-              </span>
-              <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
-            </button>
-          )}
 
           {/* Active Profile & Settings */}
           <div className="space-y-1.5">
@@ -431,9 +412,20 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
           </div>
         </div>
 
-        {/* Bottom PWA Install Action */}
-        <div className="pt-3 mt-3 border-t border-slate-200/70 dark:border-yellow-400/30">
+        {/* Bottom PWA Install Action & Quiet Version Line (5-tap opens hidden East Valley Audit) */}
+        <div className="pt-3 mt-3 border-t border-slate-200/70 dark:border-yellow-400/30 space-y-2">
           <PWAInstallButton highContrast={highContrast} variant="compact" />
+          <div className="text-center">
+            <span
+              data-testid="drawer-valley-easter-egg"
+              onClick={handleVersionTap}
+              className={`inline-block select-none text-[10px] font-semibold tracking-wide cursor-default ${
+                highContrast ? 'text-yellow-200/60' : 'text-slate-400'
+              }`}
+            >
+              DFTP · Phoenix · Mesa · Tempe · Chandler Offline Edition
+            </span>
+          </div>
         </div>
       </aside>
     </div>

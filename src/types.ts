@@ -408,6 +408,7 @@ export interface AppPreferences {
   jurisdiction: JurisdictionCode;
   readingLang: LanguageCode;
   ttsAlwaysEnglish: boolean;
+  ftpMode?: boolean;
   ttsEngine: OnnxVoiceEngineId;
   ttsVoice: KokoroVoiceId;
 }
@@ -425,6 +426,7 @@ export interface FullscreenModalPayload {
   imageDataUrl?: string;
   startTouchLocked?: boolean;
   speakSegments?: string[];
+  fallbackSpeakText?: string;
 }
 
 export type TtsTraceStage =

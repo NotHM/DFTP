@@ -54,41 +54,13 @@ export default defineConfig(() => {
               urlPattern: /\/tts-cache\/.*\.(?:mp3|m4a|wav)$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'dftp-tts-audio-sw-v3',
+                cacheName: 'dftp-tts-audio-sw-v4',
                 expiration: {
                   maxEntries: 600,
                   maxAgeSeconds: 60 * 60 * 24 * 90,
                 },
                 cacheableResponse: {
                   statuses: [200],
-                },
-              },
-            },
-            {
-              urlPattern: /\/assets\/.*\.wasm$/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'dftp-onnx-wasm-v1',
-                expiration: {
-                  maxEntries: 8,
-                  maxAgeSeconds: 60 * 60 * 24 * 90,
-                },
-                cacheableResponse: {
-                  statuses: [200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/huggingface\.co\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'dftp-hf-models-v1',
-                expiration: {
-                  maxEntries: 20,
-                  maxAgeSeconds: 60 * 60 * 24 * 90,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
                 },
               },
             },

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ShieldAlert, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldAlert } from 'lucide-react';
 import type {
   AppPreferences,
   ArrestedLocationFix,
@@ -114,9 +114,16 @@ export default function App() {
     const params = new URLSearchParams(
       typeof window !== 'undefined' ? window.location.search : ''
     );
+    const hash = (typeof window !== 'undefined' ? window.location.hash : '').toLowerCase();
+    if (['#audit', '#east-valley', '#valley-audit', '#dftp'].includes(hash)) {
+      return 'april_fools';
+    }
     if (params.get('autostart') === '1') return 'questioning';
-    const tabParam = params.get('tab');
+    const tabParam = (params.get('tab') || '').toLowerCase();
     if (tabParam === 'cards') return 'help';
+    if (['audit', 'east_valley', 'valley_audit', 'valley'].includes(tabParam)) {
+      return 'april_fools';
+    }
     if (
       tabParam &&
       [
@@ -131,8 +138,7 @@ export default function App() {
     ) {
       return tabParam as TabName;
     }
-    if (params.get('mode') === 'serious') return 'questioning';
-    return 'april_fools';
+    return 'questioning';
   });
 
   const [helpJumpRequest, setHelpJumpRequest] = useState<{
@@ -215,10 +221,56 @@ export default function App() {
     if (typeof document !== 'undefined') {
       document.title =
         activeTab === 'april_fools'
-          ? 'DE FUND THE POLICE™ — April 1 Budget Un-Funder'
+          ? 'DFTP — East Valley Conduct & Expense Audit (PHX · Mesa · Tempe · Chandler)'
           : 'DFTP — Know Your Rights, Device-Safe Communication & Law Quoter';
     }
   }, [activeTab]);
+
+  // Hidden Easter Egg triggers: URL hash (#audit / #east-valley) or Konami code
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const KONAMI = [
+      'ArrowUp',
+      'ArrowUp',
+      'ArrowDown',
+      'ArrowDown',
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowLeft',
+      'ArrowRight',
+      'b',
+      'a',
+    ];
+    let idx = 0;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+        return;
+      }
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (key === KONAMI[idx]) {
+        idx += 1;
+        if (idx === KONAMI.length) {
+          idx = 0;
+          setActiveTab('april_fools');
+        }
+      } else {
+        idx = key === KONAMI[0] ? 1 : 0;
+      }
+    };
+    const onHashChange = () => {
+      const h = (window.location.hash || '').toLowerCase();
+      if (['#audit', '#east-valley', '#valley-audit', '#dftp'].includes(h)) {
+        setActiveTab('april_fools');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('hashchange', onHashChange);
+    };
+  }, []);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -253,41 +305,32 @@ export default function App() {
   }, []);
 
   const buildSpeechOptions = useCallback(
-    (forceEnglish: boolean, containsPii: boolean) => {
+    (forceEnglish: boolean, containsPii: boolean, fallbackStandardText?: string) => {
       const targetLang = resolveTtsLanguage(
         prefs.readingLang,
-        prefs.ttsAlwaysEnglish,
-        forceEnglish
+        true,
+        forceEnglish || true
       );
-      const langName = LANGUAGES[prefs.readingLang]?.name || 'English';
       return {
         targetLang,
         speechRate: prefs.speechRate || 0.95,
-        engine: prefs.ttsEngine || 'auto',
-        voice: prefs.ttsVoice || 'am_michael',
+        ftpMode: Boolean(prefs.ftpMode),
+        fallbackStandardText,
         containsPii,
         onStatus: (msg: string) => {
-          showToast(
-            targetLang === 'en-US'
-              ? msg
-              : `${msg.replace(/\.\.\.$/, '')} (${langName})...`
-          );
+          showToast(msg);
         },
       };
     },
-    [
-      prefs.readingLang,
-      prefs.ttsAlwaysEnglish,
-      prefs.speechRate,
-      prefs.ttsEngine,
-      prefs.ttsVoice,
-      showToast,
-    ]
+    [prefs.readingLang, prefs.speechRate, prefs.ftpMode, showToast]
   );
 
   const speakText = useCallback(
-    (text: string, forceEnglish = false, containsPii = false) => {
-      void speakNaturalSpeech(text, buildSpeechOptions(forceEnglish, containsPii));
+    (text: string, forceEnglish = true, containsPii = false, fallbackStandardText?: string) => {
+      void speakNaturalSpeech(
+        text,
+        buildSpeechOptions(forceEnglish, containsPii, fallbackStandardText)
+      );
     },
     [buildSpeechOptions]
   );
@@ -296,11 +339,12 @@ export default function App() {
     (
       cardId: string,
       textOrSegments: string | string[],
-      forceEnglish = false,
-      containsPii = false
+      forceEnglish = true,
+      containsPii = false,
+      fallbackStandardText?: string
     ) => {
       void toggleCardSpeech(cardId, textOrSegments, {
-        ...buildSpeechOptions(forceEnglish, containsPii),
+        ...buildSpeechOptions(forceEnglish, containsPii, fallbackStandardText),
         playbackId: cardId,
       });
     },
@@ -356,9 +400,14 @@ export default function App() {
   const openPersonalCard = () => {
     const meta = MODE_METADATA[activeProfile.mode] || MODE_METADATA.ally_observer;
     const payload = buildPersonalCardContent(activeProfile, meta);
+    const fallbackCard =
+      FLASHCARDS.find((c) => c.id === meta.urgentCardId) ||
+      IMMIGRANT_CARDS.find((c) => c.id === meta.urgentCardId) ||
+      FLASHCARDS[0];
     setModalContainsPii(true);
     setModalPayload({
       ...payload,
+      fallbackSpeakText: fallbackCard ? `${fallbackCard.headline}. ${fallbackCard.body}` : undefined,
       showLawyerHelp: true,
       attorneyContact: activeProfile.attorney,
     });
@@ -820,10 +869,10 @@ export default function App() {
         dir={langDir}
         className="flex-1 min-w-0 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-[72px] md:pt-24 pb-22 lg:pb-14"
       >
-        {/* Mode Switcher Ribbon */}
-        {activeTab === 'april_fools' ? (
+        {/* Hidden East Valley Audit Return Banner (shown ONLY when viewing the hidden page) */}
+        {activeTab === 'april_fools' && (
           <section
-            aria-label="Parody and Real Rights Mode Switcher"
+            aria-label="East Valley Audit Navigation"
             className={`af-card mb-5 rounded-2xl overflow-hidden ${
               prefs.highContrast
                 ? 'bg-neutral-950 text-yellow-200'
@@ -834,7 +883,7 @@ export default function App() {
             <div className="p-3 sm:px-4 sm:py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="text-xs sm:text-sm font-extrabold leading-snug">
                 <span className="uppercase tracking-wide font-black">
-                  CIRCUS / APRIL 1 EDITION
+                  EAST VALLEY CONDUCT &amp; EXPENSE AUDIT
                 </span>
                 {' · '}
                 <span>{appDict.mode_af_prompt}</span>
@@ -868,31 +917,6 @@ export default function App() {
               </div>
             </div>
           </section>
-        ) : (
-          <div
-            className={`mb-4 rounded-xl border px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 ${
-              prefs.highContrast
-                ? 'bg-neutral-950 border-yellow-400 text-yellow-200'
-                : 'bg-slate-100 border-slate-300 text-slate-800'
-            }`}
-          >
-            <span className="text-xs font-extrabold">
-              {appDict.mode_real_active}
-            </span>
-            <button
-              type="button"
-              data-testid="mode-switch-af-btn"
-              onClick={() => handleSelectTab('april_fools')}
-              className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold border transition-colors ${
-                prefs.highContrast
-                  ? 'bg-neutral-900 text-yellow-300 border-yellow-400 hover:bg-neutral-800'
-                  : 'bg-lime-300 text-slate-950 border-slate-950 hover:bg-lime-400'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{appDict.mode_switch_af}</span>
-            </button>
-          </div>
         )}
 
         <TtsPlaybackStatusBanner

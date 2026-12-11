@@ -34,8 +34,8 @@ function getTierCopy(playback: TtsPlaybackSnapshot): {
 } {
   if (playback.status === 'loading') {
     return {
-      title: 'Preparing Voice',
-      detail: playback.statusDetail || 'Checking local cached voice...',
+      title: 'Loading Voice',
+      detail: playback.statusDetail || 'Preparing English voice clip...',
       tone: 'loading',
     };
   }
@@ -44,49 +44,49 @@ function getTierCopy(playback: TtsPlaybackSnapshot): {
     case 'cached_static':
     case 'cached_browser':
       return {
-        title: 'Instant Cached Voice',
+        title: 'English Voice',
         detail:
           playback.statusDetail ||
-          'Playing pre-generated natural voice from local offline cache.',
+          'Pre-recorded English voice clip (offline ready).',
         tone: 'cached',
       };
     case 'generated_backend':
     case 'generated_browser':
       return {
-        title: 'Live AI Generation Fallback',
+        title: 'Voice Ready',
         detail:
           playback.statusDetail ||
-          'Pre-cached clip unavailable — generated live with local AI and saved for instant replay.',
+          'Voice clip cached locally for instant replay.',
         tone: 'generated',
       };
     case 'fallback_device_voice':
       return {
-        title: 'Last-Resort Device Voice Used',
+        title: 'FTP Mode · Device Voice',
         detail:
           playback.statusDetail ||
-          'Pre-cached and local AI voices were unavailable, so your device built-in voice was used.',
+          'FTP Mode enabled — speaking custom text via device voice.',
         tone: 'robot',
       };
     case 'fallback_robot_tts':
       return {
-        title: 'Last-Resort Robot TTS Used',
+        title: 'FTP Mode · Robot TTS',
         detail:
           playback.statusDetail ||
-          'Pre-cached audio and local AI generation were unavailable, so device robot TTS spoke as a last resort.',
+          'FTP Mode enabled — speaking via device robot TTS.',
         tone: 'robot',
       };
     case 'error':
       return {
-        title: 'Voice Playback Unavailable',
+        title: 'Voice Clip Unavailable',
         detail:
           playback.statusDetail ||
-          'Audio playback failed on this device. Use Fullscreen visual cards silently.',
+          'No pre-recorded clip for custom text. Enable FTP Mode in Settings for device TTS, or display the card silently.',
         tone: 'error',
       };
     default:
       return {
         title: 'Voice Playback',
-        detail: playback.statusDetail || 'Playing spoken statement.',
+        detail: playback.statusDetail || 'Playing spoken English statement.',
         tone: 'cached',
       };
   }
@@ -294,14 +294,14 @@ export const OfflineVoiceCacheNotice: React.FC<OfflineVoiceCacheNoticeProps> = (
           )}
           <span className="min-w-0 break-words">
             {isReady
-              ? `Instant Offline Voices Ready (${cacheSync.cachedCount}/${cacheSync.totalCount})`
+              ? `Offline Voice Pack Ready (${cacheSync.cachedCount}/${cacheSync.totalCount})`
               : isSyncing
-                ? `Downloading Offline Voices (${cacheSync.cachedCount}/${cacheSync.totalCount} · ${pct}%)`
-                : `Instant Voice Cache: ${cacheSync.cachedCount}/${cacheSync.totalCount} Cached`}
+                ? `Saving Offline Voices (${cacheSync.cachedCount}/${cacheSync.totalCount} · ${pct}%)`
+                : `Offline Voice Pack: ${cacheSync.cachedCount}/${cacheSync.totalCount} Saved`}
           </span>
         </div>
         <p className="text-[11px] opacity-85 leading-snug break-words">
-          Pre-cached local AI MP3s play first with 0ms delay; live generation and last-resort robot TTS activate only if missing.
+          Pre-recorded English voice clips play instantly offline with zero delay.
         </p>
       </div>
 

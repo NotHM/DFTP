@@ -38,18 +38,18 @@ import { isNoveltyOrRoboticVoiceName, pickHighestQualitySystemVoice } from '../.
 // F1: Entry View, Navigation & Deep Links — Boundary & Edge Cases (5 tests)
 // =============================================================================
 
-test('F1.B1 [BASELINE] Invalid ?tab=unknown falls back cleanly (april_fools default, or questioning with ?mode=serious)', async () => {
+test('F1.B1 [BASELINE] Invalid ?tab=unknown falls back cleanly to Questioning default, while ?tab=audit opens hidden East Valley Audit', async () => {
   const app = await mountApp({ search: '?tab=not_a_real_tab' });
   try {
-    assert.ok(app.findByTestId('af-odometer-card'));
+    assert.ok(app.rootEl.querySelector('#questioning-heading'));
   } finally {
     await app.unmount();
   }
-  const seriousApp = await mountApp({ search: '?tab=not_a_real_tab&mode=serious' });
+  const hiddenApp = await mountApp({ search: '?tab=audit' });
   try {
-    assert.ok(seriousApp.rootEl.querySelector('#questioning-heading'));
+    assert.ok(hiddenApp.findByTestId('af-odometer-card'));
   } finally {
-    await seriousApp.unmount();
+    await hiddenApp.unmount();
   }
 });
 

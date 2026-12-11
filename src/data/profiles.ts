@@ -158,6 +158,7 @@ export const DEFAULT_PREFS: AppPreferences = {
   jurisdiction: 'az_tempe',
   readingLang: 'en',
   ttsAlwaysEnglish: true,
+  ftpMode: false,
   ttsEngine: 'auto',
   ttsVoice: 'am_michael',
 };

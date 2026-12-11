@@ -53,7 +53,8 @@ interface FullscreenModalProps {
     cardId: string,
     textOrSegments: string | string[],
     forceEnglish?: boolean,
-    containsPii?: boolean
+    containsPii?: boolean,
+    fallbackStandardText?: string
   ) => void;
   onSpeak?: (text: string, forceEnglish?: boolean, containsPii?: boolean) => void;
   onCopy: (text: string) => void;
@@ -318,9 +319,8 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
   };
   const chosenScale = scaleClasses[textScale] || scaleClasses.standard;
 
-  const speakHeadline = ttsAlwaysEnglish && payload.enHeadline ? payload.enHeadline : payload.headline;
-  const speakBody =
-    ttsAlwaysEnglish && payload.enBody !== undefined ? payload.enBody : payload.body;
+  const speakHeadline = payload.enHeadline || payload.headline;
+  const speakBody = payload.enBody !== undefined ? payload.enBody : payload.body;
   const speakText = `${speakHeadline}. ${speakBody || ''}`.trim();
   const copyText = [
     payload.headline,
@@ -385,15 +385,21 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
                 }
                 onClick={() => {
                   const payloadSpeak =
-                    ttsAlwaysEnglish && payload.speakSegments && payload.speakSegments.length > 0
+                    payload.speakSegments && payload.speakSegments.length > 0
                       ? payload.speakSegments.length === 1
                         ? payload.speakSegments[0]
                         : payload.speakSegments
                       : speakText;
                   if (onToggleSpeak) {
-                    onToggleSpeak(modalSpeakId, payloadSpeak, ttsAlwaysEnglish, containsPii);
+                    onToggleSpeak(
+                      modalSpeakId,
+                      payloadSpeak,
+                      true,
+                      containsPii,
+                      payload.fallbackSpeakText
+                    );
                   } else {
-                    onSpeak?.(speakText, ttsAlwaysEnglish, containsPii);
+                    onSpeak?.(speakText, true, containsPii);
                   }
                 }}
                 className="w-full sm:w-auto justify-center px-1.5 sm:px-3 py-2 text-xs sm:text-sm"

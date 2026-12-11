@@ -113,6 +113,7 @@ test('buildSanitizedNetworkTrace and speakNaturalSpeech never leak PII over netw
     const res = await speakNaturalSpeech(piiText, {
       targetLang: 'en-US',
       containsPii: true,
+      ftpMode: true,
     });
     assert.equal(res.stage, 'system_voice_fallback');
     assert.equal(spoken.length, 1);
@@ -161,8 +162,8 @@ test('ttsManifest.json and public/tts-cache contain valid compressed MP3 audio f
       /may or may not be deaf/i,
       `Found stale phrase in manifest: ${entry.key}`
     );
-    assert.match(entry.model, /Kokoro-82M/i, `Non-Kokoro/robot model detected for ${entry.key}: ${entry.model}`);
-    assert.doesNotMatch(entry.model, /macos-say/i, `macOS say voice forbidden in production cache: ${entry.key}`);
+    assert.match(entry.model, /Studio Voice/i, `Expected neutral non-AI voice label for ${entry.key}: ${entry.model}`);
+    assert.doesNotMatch(entry.model, /kokoro|onnx|macos-say|ai/i, `AI/robot model label must not leak in manifest: ${entry.key}`);
     assert.match(entry.file, /^tts-cache\/.+\.mp3$/);
     const relName = path.basename(entry.file);
     manifestFiles.add(relName);
@@ -207,7 +208,7 @@ test('ttsManifest.json and public/tts-cache contain valid compressed MP3 audio f
     assert.match(precacheSection, /\.mp3/i, 'dist/sw.js must precache compressed .mp3 audio');
     assert.doesNotMatch(precacheSection, /aistudio/i, 'dist/sw.js must exclude assets/aistudio');
     assert.match(swContent, /tts-cache.*CacheFirst|CacheFirst.*tts-cache/s);
-    assert.match(swContent, /\.wasm/i);
+    assert.doesNotMatch(swContent, /onnx|huggingface/i, 'dist/sw.js must not carry heavy ONNX/HF runtime caching');
   }
 });
 
@@ -322,10 +323,16 @@ test('T5-10: speakNaturalSpeech short-circuits uncached Tier 4 HuggingFace downl
     };
 
     const uniqueUncachedPhrase = `Uncached offline test phrase ${Date.now()}.`;
+    const blockedRes = await speakNaturalSpeech(uniqueUncachedPhrase, {
+      targetLang: 'en-US',
+      ftpMode: false,
+    });
+    assert.equal(blockedRes.stage, 'system_voice_fallback');
+    assert.equal(spoken.length, 0, 'Robot/device speechSynthesis must stay blocked when FTP Mode is off');
+
     const res = await speakNaturalSpeech(uniqueUncachedPhrase, {
       targetLang: 'en-US',
-      engine: 'auto',
-      voice: 'am_michael',
+      ftpMode: true,
     });
 
     assert.equal(res.stage, 'system_voice_fallback');
@@ -615,19 +622,28 @@ test('speakNaturalSpeech uses robot TTS strictly as an absolute last resort and 
     };
 
     const statuses: string[] = [];
-    const res = await speakNaturalSpeech(`Unique uncached last resort phrase ${Date.now()}`, {
+    const blocked = await speakNaturalSpeech(`Unique uncached blocked phrase ${Date.now()}`, {
       targetLang: 'en-US',
+      ftpMode: false,
+      onStatus: (msg) => statuses.push(msg),
+    });
+    assert.equal(blocked.stage, 'system_voice_fallback');
+    assert.deepEqual(spokenVoices, [], 'Robot voice must NOT play when FTP Mode is off');
+
+    const res = await speakNaturalSpeech(`Unique uncached ftp mode phrase ${Date.now()}`, {
+      targetLang: 'en-US',
+      ftpMode: true,
       onStatus: (msg) => statuses.push(msg),
     });
 
     assert.equal(res.stage, 'system_voice_fallback');
     assert.deepEqual(spokenVoices, ['Zarvox']);
-    assert.equal(statuses.some((m) => /last-resort robot/i.test(m)), true);
+    assert.equal(statuses.some((m) => /FTP Mode/i.test(m)), true);
     const snap = getTtsPlaybackSnapshot();
     assert.equal(snap.outcome, 'fallback_robot_tts');
     assert.equal(snap.isFallback, true);
     assert.equal(snap.isLastResortRobot, true);
-    assert.match(snap.statusDetail || '', /Last-resort robot TTS/i);
+    assert.match(snap.statusDetail || '', /FTP Mode/i);
   } finally {
     stopNaturalSpeech();
     clearTtsPlaybackNotice();

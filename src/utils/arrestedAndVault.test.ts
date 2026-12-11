@@ -205,9 +205,24 @@ test('1-click toggleCardSpeech supports Speak -> Pause -> Resume -> Switch -> Id
       },
     };
 
+    // With default ftpMode=false, uncached custom text must NOT invoke robot window.speechSynthesis
+    const blocked = await toggleCardSpeech('card:blocked', 'Custom uncached phrase.', {
+      targetLang: 'en-US',
+      containsPii: true,
+    });
+    assert.equal(blocked.action, 'started');
+    assert.equal(getTtsPlaybackSnapshot().status, 'idle');
+    assert.equal(
+      events.some((e) => e.startsWith('synth.speak:')),
+      false,
+      'Robot speechSynthesis.speak must remain blocked when FTP Mode is disabled'
+    );
+
+    // With ftpMode=true enabled in Settings, device speechSynthesis supports Speak -> Pause -> Resume -> Switch -> Idle
     const s1 = await toggleCardSpeech('card:silence', 'I invoke silence.', {
       targetLang: 'en-US',
       containsPii: true,
+      ftpMode: true,
     });
     assert.equal(s1.action, 'started');
     assert.equal(getTtsPlaybackSnapshot().status, 'playing');
@@ -216,6 +231,7 @@ test('1-click toggleCardSpeech supports Speak -> Pause -> Resume -> Switch -> Id
     const s2 = await toggleCardSpeech('card:silence', 'I invoke silence.', {
       targetLang: 'en-US',
       containsPii: true,
+      ftpMode: true,
     });
     assert.equal(s2.action, 'paused');
     assert.equal(getTtsPlaybackSnapshot().status, 'paused');
@@ -224,6 +240,7 @@ test('1-click toggleCardSpeech supports Speak -> Pause -> Resume -> Switch -> Id
     const s3 = await toggleCardSpeech('card:silence', 'I invoke silence.', {
       targetLang: 'en-US',
       containsPii: true,
+      ftpMode: true,
     });
     assert.equal(s3.action, 'resumed');
     assert.equal(getTtsPlaybackSnapshot().status, 'playing');
@@ -233,6 +250,7 @@ test('1-click toggleCardSpeech supports Speak -> Pause -> Resume -> Switch -> Id
     const s4 = await toggleCardSpeech('card:other', 'I want an attorney.', {
       targetLang: 'en-US',
       containsPii: true,
+      ftpMode: true,
     });
     assert.equal(s4.action, 'started');
     assert.equal(getTtsPlaybackSnapshot().activeId, 'card:other');

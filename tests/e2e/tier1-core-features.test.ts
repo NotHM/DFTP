@@ -41,19 +41,26 @@ import { speakNaturalSpeech } from '../../src/utils/naturalTts';
 // F1: Entry View, Navigation & Deep Links (5 tests)
 // =============================================================================
 
-test('F1.1 [BASELINE] Default launch opens April Fools De Fund HQ and 1-tap Real Mode opens Questioning cards', async () => {
+test('F1.1 [BASELINE] Default launch opens Questioning Know Your Rights cards and hidden ?tab=audit opens East Valley Audit', async () => {
   const app = await mountApp();
   try {
-    assert.ok(app.findByTestId('af-odometer-card'), 'Expected April Fools Hub on default launch');
-    assert.match(app.textContent(), /DE FUND THE POLICE™/i);
-
-    await click(app.findByTestId('mode-switch-real-btn'));
     const heading = app.rootEl.querySelector('#questioning-heading');
-    assert.ok(heading, 'Expected #questioning-heading after switching to Real Know Your Rights Mode');
+    assert.ok(heading, 'Expected #questioning-heading on default launch');
     assert.match(heading.textContent, /Questioning/i);
     assert.match(app.textContent(), /5TH AMENDMENT RIGHT TO REMAIN SILENT/i);
+    assert.doesNotMatch(app.textContent(), /April 1|Apr 1/i);
   } finally {
     await app.unmount();
+  }
+
+  const hiddenApp = await mountApp({ search: '?tab=audit' });
+  try {
+    assert.ok(hiddenApp.findByTestId('af-odometer-card'), 'Expected hidden East Valley Conduct & Expense Audit via ?tab=audit');
+    assert.match(hiddenApp.textContent(), /PHOENIX · MESA · TEMPE · CHANDLER/i);
+    await click(hiddenApp.findByTestId('mode-switch-real-btn'));
+    assert.ok(hiddenApp.rootEl.querySelector('#questioning-heading'), 'Expected return to Questioning cards');
+  } finally {
+    await hiddenApp.unmount();
   }
 });
 

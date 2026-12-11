@@ -24,6 +24,9 @@ import { fnv1aVoiceCacheKey, normalizeRawSpeechInput } from './ttsProsody';
 export const SETTINGS_TEST_VOICE_PHRASE =
   'I am exercising my Fifth Amendment right to remain silent and requesting an attorney.';
 
+export const DOCUMENT_DISPLAY_SPEAK_PHRASE =
+  'I am displaying my stored identification or insurance document on this screen while maintaining sole physical possession of my device. I do not consent to any search of my phone.';
+
 export const ARRESTED_LOCK_OVERLAY_HEADLINE =
   'I AM IN CUSTODY AND INVOKING MY 5TH & 6TH AMENDMENT RIGHTS.';
 
@@ -99,6 +102,7 @@ export function collectTtsCorpusReport(): TtsCorpusReport {
     add(`personal:${profile.id}`, `${personal.headline}. ${personal.body}`);
   }
   add('settings_test_voice', SETTINGS_TEST_VOICE_PHRASE);
+  add('document_display_safe', DOCUMENT_DISPLAY_SPEAK_PHRASE);
   add(
     'arrested_lock_overlay',
     `${ARRESTED_LOCK_OVERLAY_HEADLINE} ${ARRESTED_LOCK_OVERLAY_BODY}`

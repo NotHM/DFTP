@@ -3,23 +3,14 @@ import { ChevronDown, KeyRound, Lock, Plus, Smartphone, Trash2, Volume2 } from '
 import type {
   AppPreferences,
   EmergencyVaultPublicConfig,
-  KokoroVoiceId,
   LanguageCode,
-  OnnxVoiceEngineId,
   TextScale,
-  TtsManifest,
   UserMode,
   UserProfile,
 } from '../types';
 import { I18N } from '../data/languages';
 import { MODE_METADATA, PROFILE_METHOD_OPTIONS } from '../data/profiles';
-import bundledManifest from '../data/ttsManifest.json';
 import { isDeafOrAdaMode } from '../utils/logic';
-import {
-  getOnnxEngineMeta,
-  KOKORO_VOICE_PRESETS,
-  ONNX_VOICE_MODELS,
-} from '../utils/ttsProsody';
 import { prewarmStaticTtsCache } from '../utils/naturalTts';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { useTtsCacheSync } from '../hooks/useTtsCacheSync';
@@ -81,16 +72,6 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
 
   const dict = I18N[readingLang] || I18N.en;
   const hc = prefs.highContrast;
-
-  const voiceCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    const entries = (bundledManifest as unknown as TtsManifest)?.entries || {};
-    for (const entry of Object.values(entries)) {
-      const voiceId = entry.voice || 'am_michael';
-      counts[voiceId] = (counts[voiceId] || 0) + 1;
-    }
-    return counts;
-  }, []);
 
   useEffect(() => {
     setLabel(activeProfile.label);
@@ -154,8 +135,6 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   const hcInputClass = hc
     ? 'border-yellow-400 bg-black text-yellow-200 placeholder:text-yellow-500/60'
     : 'border-slate-300 bg-white text-slate-900';
-
-  const selectedVoiceCount = voiceCounts[prefs.ttsVoice || 'am_michael'] || 0;
 
   const hasUnsavedChanges = useMemo(
     () =>
@@ -684,114 +663,80 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 className="w-5 h-5 rounded text-blue-700 focus:ring-blue-600 shrink-0"
               />
             </label>
+
+            <label
+              className={`flex items-center justify-between gap-3 min-h-[44px] p-3 rounded-xl border cursor-pointer ${
+                hc
+                  ? 'border-yellow-400/80 bg-black'
+                  : prefs.ftpMode
+                    ? 'border-amber-300 bg-amber-50/70'
+                    : 'border-slate-200 bg-slate-50'
+              }`}
+            >
+              <div>
+                <span className="block text-sm font-bold">
+                  FTP Mode (Allow Robot / Device TTS)
+                </span>
+                <span className={`block text-xs ${hc ? 'text-yellow-100' : 'text-slate-600'}`}>
+                  Off by default so only clear pre-recorded English voice clips play. Turn on to allow built-in robot/device speech synthesis for custom typed text.
+                </span>
+              </div>
+              <input
+                id="pref-ftp-mode"
+                data-testid="pref-ftp-mode"
+                type="checkbox"
+                checked={Boolean(prefs.ftpMode)}
+                onChange={(e) => onUpdatePrefs({ ftpMode: e.target.checked })}
+                className="w-5 h-5 rounded text-blue-700 focus:ring-blue-600 shrink-0"
+              />
+            </label>
           </div>
 
-          {/* Local AI Phoneme + ONNX Voice Model Settings */}
-          <details
-            className={`group rounded-xl p-3.5 border ${
+          {/* Pre-Recorded Offline English Voice Pack */}
+          <div
+            className={`rounded-xl p-3.5 border space-y-3 ${
               hc ? 'border-yellow-400/70 bg-black' : 'border-slate-200 bg-slate-50/90'
             }`}
           >
-            <summary className="list-none cursor-pointer flex items-center justify-between gap-2 min-h-[40px] text-xs sm:text-sm font-extrabold">
-              <span>
-                Offline AI Voice Engine (
-                {selectedVoiceCount > 0 ? `Pre-cached Offline: ${selectedVoiceCount}` : 'On-Device'}
-                )
-              </span>
-              <ChevronDown
-                className="w-4 h-4 shrink-0 transition-transform group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </summary>
-
-            <div className="space-y-3 pt-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-xs sm:text-sm font-extrabold">
+                  Offline English Voice Pack
+                </div>
                 <p className={`text-xs ${hc ? 'text-yellow-100' : 'text-slate-600'}`}>
-                  {getOnnxEngineMeta(prefs.ttsEngine || 'auto').summary}
+                  Instant studio-recorded English MP3 clips bundled locally for zero-delay playback.
                 </p>
-                {onTestVoice && (
-                  <button
-                    type="button"
-                    data-testid="test-onnx-voice-btn"
-                    onClick={onTestVoice}
-                    className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-colors ${
-                      hc
-                        ? 'bg-yellow-400 text-black hover:bg-yellow-300'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
-                    }`}
-                  >
-                    <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Test Voice</span>
-                  </button>
-                )}
               </div>
-
-              <OfflineVoiceCacheNotice
-                cacheSync={cacheSync}
-                isOnline={isOnline}
-                highContrast={hc}
-                onSyncAll={() => {
-                  void prewarmStaticTtsCache({ force: false, concurrency: 4 }).then((snap) => {
-                    onShowToast(
-                      `Offline voice cache ready (${snap.cachedCount}/${snap.totalCount} pre-cached clips).`
-                    );
-                  });
-                }}
-              />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
-                <div className="min-w-0">
-                  <label htmlFor="pref-tts-engine" className="block text-xs font-bold mb-1">
-                    ONNX Voice Model
-                  </label>
-                  <select
-                    id="pref-tts-engine"
-                    data-testid="pref-tts-engine"
-                    value={prefs.ttsEngine || 'auto'}
-                    onChange={(e) =>
-                      onUpdatePrefs({ ttsEngine: e.target.value as OnnxVoiceEngineId })
-                    }
-                    className={`w-full min-w-0 max-w-full min-h-[42px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
-                  >
-                    {ONNX_VOICE_MODELS.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="min-w-0">
-                  <label htmlFor="pref-tts-voice" className="block text-xs font-bold mb-1">
-                    Kokoro Phoneme Voice Persona
-                  </label>
-                  <select
-                    id="pref-tts-voice"
-                    data-testid="pref-tts-voice"
-                    value={prefs.ttsVoice || 'am_michael'}
-                    onChange={(e) =>
-                      onUpdatePrefs({ ttsVoice: e.target.value as KokoroVoiceId })
-                    }
-                    className={`w-full min-w-0 max-w-full min-h-[42px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 ${hcInputClass}`}
-                  >
-                    {KOKORO_VOICE_PRESETS.map((v) => {
-                      const count = voiceCounts[v.id] || 0;
-                      const statusSuffix =
-                        count > 0
-                          ? ` · Pre-cached Offline (${count})`
-                          : ' · On-Device / Uncached';
-                      return (
-                        <option key={v.id} value={v.id}>
-                          {v.label}
-                          {statusSuffix}
-                        </option>
-                      );
-                    })}
-                  </select>
-                </div>
-              </div>
+              {onTestVoice && (
+                <button
+                  type="button"
+                  data-testid="test-voice-btn"
+                  onClick={onTestVoice}
+                  className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-colors ${
+                    hc
+                      ? 'bg-yellow-400 text-black hover:bg-yellow-300'
+                      : 'bg-slate-900 hover:bg-slate-800 text-white'
+                  }`}
+                >
+                  <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Test Voice</span>
+                </button>
+              )}
             </div>
-          </details>
+
+            <OfflineVoiceCacheNotice
+              cacheSync={cacheSync}
+              isOnline={isOnline}
+              highContrast={hc}
+              onSyncAll={() => {
+                void prewarmStaticTtsCache({ force: false, concurrency: 4 }).then((snap) => {
+                  onShowToast(
+                    `Offline voice pack ready (${snap.cachedCount}/${snap.totalCount} clips).`
+                  );
+                });
+              }}
+            />
+          </div>
         </div>
 
         {/* Emergency Vault Encryption & Offline PWA Card */}

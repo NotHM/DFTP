@@ -114,13 +114,13 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
   const [muted, setMuted] = useState(false);
   const [headlineIdx, setHeadlineIdx] = useState(0);
   const [lastSfxBlurb, setLastSfxBlurb] = useState<string>(
-    'Tap any comedy button below to audit City Hall audio.'
+    'Tap any soundboard button below for East Valley civic audit cues.'
   );
   const [items, setItems] = useState<BudgetEntry[]>(() => buildInitialBudget());
 
-  // Custom boondoggle form state
+  // Custom expense line-item form state
   const [customTitle, setCustomTitle] = useState('');
-  const [customCost, setCustomCost] = useState('50000');
+  const [customCost, setCustomCost] = useState('250000');
   const [customError, setCustomError] = useState<string | null>(null);
 
   // Press release translator state
@@ -328,14 +328,15 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
   const handleSlash25k = (id: string) => {
     const target = items.find((item) => item.id === id);
     if (!target || target.remaining === 0) return;
-    const nextVal = Math.max(0, target.remaining - 25_000);
+    const slashStep = target.cost >= 1_000_000 ? 250_000 : 25_000;
+    const nextVal = Math.max(0, target.remaining - slashStep);
     setItems((prev) =>
       prev.map((item) => (item.id === id ? { ...item, remaining: nextVal } : item))
     );
     if (nextVal === 0) {
       playAprilFoolsSfx('stamp', muted);
       playAprilFoolsSfx('kaching', muted);
-      onShowToast(`UN-FUNDED: ${target.title}!`);
+      onShowToast(`REALLOCATED: ${target.title}!`);
     } else {
       playAprilFoolsSfx('whistle', muted);
     }
@@ -349,7 +350,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
         prev.map((item) => (item.id === id ? { ...item, remaining: item.cost } : item))
       );
       playAprilFoolsSfx('whistle', muted);
-      onShowToast(`Restored "${target.title}" to wishlist.`);
+      onShowToast(`Restored "${target.title}" to Valley ledger.`);
       return;
     }
     setItems((prev) =>
@@ -357,14 +358,14 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
     );
     playAprilFoolsSfx('stamp', muted);
     playAprilFoolsSfx('kaching', muted);
-    onShowToast(`STAMPED UN-FUNDED: ${target.title}!`);
+    onShowToast(`REALLOCATED: ${target.title}!`);
   };
 
   const handleUnfundAll = () => {
     setItems((prev) => prev.map((item) => ({ ...item, remaining: 0 })));
     playAprilFoolsSfx('airhorn', muted);
     triggerConfetti();
-    onShowToast('100% TAXPAYER ENLIGHTENMENT! All municipal toys un-funded!');
+    onShowToast('100% EAST VALLEY ACCOUNTABILITY! Full $65M ledger reallocated!');
   };
 
   const handleResetBudget = () => {
@@ -372,7 +373,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
     setConfettiActive(false);
     setCustomError(null);
     playAprilFoolsSfx('whistle', muted);
-    onShowToast('Municipal wishlist reset to $1,200,000.');
+    onShowToast('East Valley conduct & expense ledger reset to $65,000,000.');
   };
 
   const handleAddCustomBoondoggle = (e: React.FormEvent) => {
@@ -381,7 +382,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
     const numericCost = Number(customCost);
 
     if (!trimmedTitle) {
-      setCustomError('Enter a hilarious municipal item name first (e.g. Solid Gold Segway).');
+      setCustomError('Enter an East Valley expense or conduct line item first (e.g. Overtime Overrun).');
       return;
     }
     if (!Number.isFinite(numericCost) || numericCost <= 0) {
@@ -389,26 +390,27 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
       return;
     }
 
-    const sanitizedCost = Math.max(1_000, Math.min(25_000_000, Math.round(numericCost)));
+    const sanitizedCost = Math.max(1_000, Math.min(250_000_000, Math.round(numericCost)));
     const newEntry: BudgetEntry = {
       id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      city: 'East Valley',
       title: trimmedTitle,
-      department: 'Citizen-Submitted Audit Line',
+      department: 'Resident-Submitted Valley Audit Line',
       cost: sanitizedCost,
       remaining: sanitizedCost,
       emoji: '🧾',
       pitch:
-        'Flagged directly by a sharp-eyed taxpayer for immediate line-item trimming into birria tacos and pothole cones.',
-      satireTag: 'Custom Taxpayer Audit',
+        'Flagged by an East Valley taxpayer for reallocation into Phoenix, Mesa, Tempe, and Chandler schools, cooling centers, and mobile crisis response.',
+      satireTag: 'Custom Valley Audit',
       isCustom: true,
     };
 
     setItems((prev) => [newEntry, ...prev]);
     setCustomTitle('');
-    setCustomCost('50000');
+    setCustomCost('250000');
     setCustomError(null);
     playAprilFoolsSfx('stamp', muted);
-    onShowToast(`Added "${trimmedTitle}" (${formatMoney(sanitizedCost)}) to the audit grid!`);
+    onShowToast(`Added "${trimmedTitle}" (${formatMoney(sanitizedCost)}) to the Valley audit!`);
   };
 
   const handleToggleTranslation = (id: string) => {
@@ -472,24 +474,24 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
 
       // Header typography
       ctx.fillStyle = '#bef264';
-      ctx.font = 'bold 30px monospace';
-      ctx.fillText('DE FUND THE POLICE(TM)', 70, 96);
+      ctx.font = 'bold 28px monospace';
+      ctx.fillText('DFTP · EAST VALLEY AUDIT HQ', 70, 96);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 20px monospace';
-      ctx.fillText('OFFICIAL APRIL 1 CIVIC UN-FUNDING RECEIPT', 70, 134);
+      ctx.font = 'bold 19px monospace';
+      ctx.fillText('PHOENIX · MESA · TEMPE · CHANDLER LEDGER', 70, 134);
 
       ctx.fillStyle = '#fde047';
       ctx.font = '15px monospace';
-      ctx.fillText(`ISSUED: ${new Date().toLocaleDateString('en-US')} · PARODY AUDIT HQ`, 70, 166);
+      ctx.fillText(`ISSUED: ${new Date().toLocaleDateString('en-US')} · AZ CONDUCT & EXPENSE RECEIPT`, 70, 166);
 
       // Taxpayer details
-      const cleanAlias = (alias.trim().slice(0, 42) || 'CONCERNED POTHOLE ENTHUSIAST').toUpperCase();
+      const cleanAlias = (alias.trim().slice(0, 42) || 'EAST VALLEY TAXPAYER').toUpperCase();
       ctx.fillStyle = '#020617';
       ctx.font = 'bold 18px monospace';
-      ctx.fillText(`TAXPAYER ALIAS : ${cleanAlias}`, 70, 252);
-      ctx.fillText(`ITEMS UN-FUNDED: ${unFundedCount} / ${items.length} (${displayPct}%)`, 70, 286);
-      ctx.fillText(`CUSTOM FOLLIES : ${customItemsAdded} SUBMITTED`, 70, 320);
+      ctx.fillText(`RESIDENT ALIAS : ${cleanAlias}`, 70, 252);
+      ctx.fillText(`LINES AUDITED  : ${unFundedCount} / ${items.length} (${displayPct}%)`, 70, 286);
+      ctx.fillText(`CUSTOM ENTRIES : ${customItemsAdded} SUBMITTED`, 70, 320);
 
       // Highlighted total box
       ctx.fillStyle = '#ecfccb';
@@ -501,24 +503,24 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
       }
       ctx.fillStyle = '#3f6212';
       ctx.font = 'bold 16px monospace';
-      ctx.fillText('TOTAL MUNICIPAL GADGETS LIBERATED', 92, 384);
+      ctx.fillText('TOTAL VALLEY CONDUCT & EXPENSE LEDGER REALLOCATED', 92, 384);
       ctx.fillStyle = '#020617';
       ctx.font = 'bold 46px monospace';
       ctx.fillText(formatMoney(savedDollars), 92, 438);
       ctx.font = 'bold 16px monospace';
-      ctx.fillText(`RANK: ${milestoneTier.badge} ${milestoneTier.label}`, 92, 466);
+      ctx.fillText(`TIER: ${milestoneTier.badge} ${milestoneTier.label}`, 92, 466);
 
       // Community yield lines
       ctx.fillStyle = '#020617';
       ctx.font = 'bold 20px monospace';
-      ctx.fillText('COMMUNITY REALLOCATION EQUIVALENT:', 70, 528);
+      ctx.fillText('EAST VALLEY REINVESTMENT EQUIVALENT:', 70, 528);
 
       ctx.font = '18px monospace';
       const yieldLines = [
-        `• Birria Tacos (@ $12)           : ${yieldSummary.birriaTacos.toLocaleString('en-US')}`,
-        `• Working Library Printers (@$600): ${yieldSummary.workingPrinters.toLocaleString('en-US')}`,
-        `• Pothole Cones "Kevin" (@ $1.2k) : ${yieldSummary.potholeKevins.toLocaleString('en-US')}`,
-        `• Therapy Retrievers (@ $3.5k)    : ${yieldSummary.therapyRetrievers.toLocaleString('en-US')}`,
+        `• Heat-Relief Cooling Centers (@$150k): ${yieldSummary.coolingCenters.toLocaleString('en-US')}`,
+        `• Valley Public Teachers (@$65k)      : ${yieldSummary.valleyTeachers.toLocaleString('en-US')}`,
+        `• Mobile Crisis Teams (@$250k)        : ${yieldSummary.crisisTeams.toLocaleString('en-US')}`,
+        `• Neighborhood Library Seasons (@$12k): ${yieldSummary.librarySeasons.toLocaleString('en-US')}`,
       ];
       yieldLines.forEach((line, idx) => {
         ctx.fillText(line, 74, 568 + idx * 36);
@@ -544,7 +546,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
           ctx.strokeRect(-200, -34, 400, 68);
         }
         ctx.font = 'bold 22px monospace';
-        ctx.fillText('UN-FUNDED!', -180, -4);
+        ctx.fillText('AUDITED!', -180, -4);
         ctx.font = 'bold 13px monospace';
         ctx.fillText(stampText.slice(0, 32), -180, 20);
         ctx.restore();
@@ -554,16 +556,16 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
         ctx.fillText(`[STAMP: ${stampText}]`, 70, 780);
       }
 
-      // Constitutional parody note footer
+      // Constitutional note footer
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(70, 880, 648, 126);
       ctx.fillStyle = '#bef264';
       ctx.font = 'bold 16px monospace';
-      ctx.fillText('PARODY MODE · REAL CONSTITUTIONAL RIGHTS INSIDE DFTP', 92, 916);
+      ctx.fillText('EAST VALLEY AUDIT · KNOW YOUR RIGHTS OFFLINE 24/7', 92, 916);
       ctx.fillStyle = '#f8fafc';
       ctx.font = '14px monospace';
       const noteLines = wrapLines(
-        '4th & 5th Amendments apply offline 24/7: Never consent to searches, ask if you are free to leave, and invoke silence + counsel aloud.',
+        'Arizona A.R.S. 13-2412 & 4th/5th Amendments: Never consent to searches, ask if you are free to leave, and invoke silence + counsel aloud.',
         68
       );
       noteLines.slice(0, 3).forEach((line, idx) => {
@@ -578,13 +580,13 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
 
       const link = document.createElement('a');
       link.href = dataUrl;
-      link.download = 'dftp-unfunding-receipt.png';
+      link.download = 'dftp-valley-audit-receipt.png';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
 
       playAprilFoolsSfx('kaching', muted);
-      onShowToast('Downloaded dftp-unfunding-receipt.png!');
+      onShowToast('Downloaded dftp-valley-audit-receipt.png!');
     } catch {
       onShowToast('Unable to export PNG receipt in this environment.');
     }
@@ -630,7 +632,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                       : 'bg-slate-950 text-lime-300 border-slate-950'
                   }`}
                 >
-                  APRIL 1 PARODY EDITION
+                  EAST VALLEY HIDDEN AUDIT
                 </span>
                 <span
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider border-2 ${
@@ -639,7 +641,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                       : 'bg-amber-300 text-slate-950 border-slate-950'
                   }`}
                 >
-                  SATIRE WITH REAL RIGHTS
+                  PHOENIX · MESA · TEMPE · CHANDLER
                 </span>
               </div>
 
@@ -647,7 +649,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 id="april-fools-heading"
                 className="text-2xl sm:text-4xl font-black tracking-tight uppercase leading-[1.08] text-balance"
               >
-                DE FUND THE POLICE™ · APRIL 1 BUDGET UN-FUNDER
+                DE FUND THE POLICE™ · EAST VALLEY CONDUCT &amp; EXPENSE AUDIT
               </h1>
 
               <p
@@ -655,9 +657,9 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                   highContrast ? 'text-yellow-100' : 'text-slate-900'
                 }`}
               >
-                Audit our wildly fictional municipal gadget wishlist and reallocate every padded
-                line item into birria tacos, Pothole Kevin repair cones, therapy golden
-                retrievers, and library printers that print on the first click.
+                Track publicly documented police misconduct payouts, DOJ probe costs, and budget
+                overtime pressures across Phoenix, Mesa, Tempe, and Chandler — and see what those
+                taxpayer dollars could fund in Valley heat relief, schools, and crisis care instead.
               </p>
             </div>
 
@@ -726,7 +728,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-black uppercase tracking-wider">
-                Municipal Comedy Soundboard (Web Audio Synth)
+                Civic Audit Soundboard (Web Audio Synth)
               </span>
               <span
                 className={`text-xs font-semibold ${
@@ -773,7 +775,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                   highContrast ? 'text-yellow-300' : 'text-slate-600'
                 }`}
               >
-                Live Municipal Treasury Odometer
+                East Valley Taxpayer Ledger Odometer
               </span>
               <span
                 data-testid="af-milestone-badge"
@@ -793,7 +795,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 {formatMoney(savedDollars)}
               </div>
               <div className={`text-sm sm:text-base font-extrabold tabular-nums ${subtleText}`}>
-                liberated of {formatMoney(totalBudget)} ({displayPct}%)
+                reallocated of {formatMoney(totalBudget)} ({displayPct}%)
               </div>
             </div>
 
@@ -814,7 +816,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
               }`}
             >
               <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Un-Fund Everything!</span>
+              <span>Reallocate All!</span>
             </button>
 
             <button
@@ -828,7 +830,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
               }`}
             >
               <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Reset Budget</span>
+              <span>Reset Ledger</span>
             </button>
           </div>
         </div>
@@ -837,15 +839,15 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold tabular-nums">
             <span>
-              Police Toy Wishlist: {formatMoney(remainingDollars)} ({remainingPct}%)
+              Unchecked Liability &amp; Overtime Tab: {formatMoney(remainingDollars)} ({remainingPct}%)
             </span>
             <span>
-              Neighborhood Glory Fund: {formatMoney(savedDollars)} ({displayPct}%)
+              East Valley Community Fund: {formatMoney(savedDollars)} ({displayPct}%)
             </span>
           </div>
           <div
             role="progressbar"
-            aria-label="Municipal budget reallocation meter"
+            aria-label="East Valley budget reallocation meter"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={displayPct}
@@ -869,24 +871,24 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
               {
-                emoji: '🌮',
-                label: 'Birria Tacos (@ $12)',
-                value: yieldSummary.birriaTacos,
+                emoji: '❄️',
+                label: 'Cooling Centers (@ $150k)',
+                value: yieldSummary.coolingCenters,
               },
               {
-                emoji: '🚧',
-                label: 'Pothole Kevins (@ $1.2k)',
-                value: yieldSummary.potholeKevins,
+                emoji: '🍎',
+                label: 'Valley Teachers (@ $65k)',
+                value: yieldSummary.valleyTeachers,
               },
               {
-                emoji: '🐕',
-                label: 'Therapy Retrievers (@ $3.5k)',
-                value: yieldSummary.therapyRetrievers,
+                emoji: '🩺',
+                label: 'Crisis Teams (@ $250k)',
+                value: yieldSummary.crisisTeams,
               },
               {
-                emoji: '🖨️',
-                label: 'Working Printers (@ $600)',
-                value: yieldSummary.workingPrinters,
+                emoji: '📚',
+                label: 'Library Seasons (@ $12k)',
+                value: yieldSummary.librarySeasons,
               },
             ].map((stat) => (
               <div
@@ -918,16 +920,16 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight uppercase">
-              Line-Item Boondoggle Chopper ({unFundedCount}/{items.length} Stamped)
+              Phoenix · Mesa · Tempe · Chandler Ledger ({unFundedCount}/{items.length} Audited)
             </h2>
             <p className={`text-xs sm:text-sm font-semibold ${subtleText}`}>
-              Drag sliders left, chop -$25k chunks, or slam the UN-FUNDED rubber stamp onto any
-              item.
+              Slide any Valley conduct settlement, DOJ probe cost, or overtime line item to see the
+              direct community reinvestment tradeoff.
             </p>
           </div>
         </div>
 
-        {/* Custom Boondoggle Adder Form */}
+        {/* Custom Expense Line-Item Form */}
         <form
           data-testid="af-custom-form"
           onSubmit={handleAddCustomBoondoggle}
@@ -937,7 +939,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
         >
           <div className="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
             <PlusCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Spot Another Municipal Boondoggle? Add It To The Audit</span>
+            <span>Log Another Phoenix, Mesa, Tempe or Chandler Expense Item</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_170px_auto] gap-3 items-end">
@@ -946,7 +948,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 htmlFor="af-custom-title"
                 className="block text-xs font-extrabold mb-1"
               >
-                Boondoggle Item Name
+                Valley Expense or Conduct Line Item
               </label>
               <input
                 id="af-custom-title"
@@ -956,7 +958,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                   setCustomTitle(e.target.value);
                   if (customError) setCustomError(null);
                 }}
-                placeholder="e.g. Tactical Espresso Tank"
+                placeholder="e.g. Mesa PD Overtime Overrun or Tempe Legal Settlement"
                 className={`w-full min-h-[44px] px-3 py-2 rounded-xl border-2 text-sm font-bold focus:outline-none focus:ring-2 ${
                   highContrast
                     ? 'bg-black border-yellow-400 text-yellow-200 placeholder:text-yellow-500/70 focus:ring-yellow-300'
@@ -970,7 +972,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 htmlFor="af-custom-cost"
                 className="block text-xs font-extrabold mb-1"
               >
-                Invoice Cost ($)
+                Taxpayer Cost ($)
               </label>
               <input
                 id="af-custom-cost"
@@ -998,7 +1000,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                   : 'bg-slate-950 text-lime-300 border-slate-950 hover:bg-slate-800 shadow-[3px_3px_0px_#020617]'
               }`}
             >
-              Add &amp; Slash
+              Add Line Item
             </button>
           </div>
 
@@ -1030,13 +1032,13 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 data-testid={`af-line-card-${item.id}`}
                 className={`af-card relative overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 ${cardSurface}`}
               >
-                {/* Crimson UN-FUNDED! Slam Stamp */}
+                {/* Crimson AUDITED! Slam Stamp */}
                 {isUnfunded && (
                   <div
-                    aria-label="Item stamped UN-FUNDED"
+                    aria-label="Item stamped AUDITED"
                     className="af-stamp-badge pointer-events-none select-none absolute top-4 right-4 z-10 px-3 py-1 rounded-lg border-4 border-rose-600 bg-rose-600/95 text-white font-black text-sm sm:text-base tracking-widest uppercase shadow-md"
                   >
-                    UN-FUNDED!
+                    AUDITED!
                   </div>
                 )}
 
@@ -1119,8 +1121,8 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                     }`}
                   >
                     {itemSaved > 0
-                      ? `Liberated: ${itemYield.birriaTacos.toLocaleString('en-US')} birria tacos or ${itemYield.workingPrinters.toLocaleString('en-US')} working printers.`
-                      : `Slashing this buys ${itemYield.birriaTacos.toLocaleString('en-US')} birria tacos or ${itemYield.potholeKevins.toLocaleString('en-US')} Pothole Kevins.`}
+                      ? `Reallocated: ${itemYield.valleyTeachers.toLocaleString('en-US')} Valley teacher salaries or ${itemYield.coolingCenters.toLocaleString('en-US')} heat-relief cooling centers.`
+                      : `Reallocating this funds ${itemYield.valleyTeachers.toLocaleString('en-US')} Valley teacher salaries or ${itemYield.crisisTeams.toLocaleString('en-US')} mobile crisis teams.`}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1135,7 +1137,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                       }`}
                     >
                       <Scissors className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>-$25k</span>
+                      <span>{item.cost >= 1_000_000 ? '-$250k' : '-$25k'}</span>
                     </button>
 
                     <button
@@ -1151,7 +1153,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                             : 'bg-rose-600 text-white border-slate-950 hover:bg-rose-700'
                       }`}
                     >
-                      <span>{isUnfunded ? 'Restore Item' : 'Un-Fund Entire Item'}</span>
+                      <span>{isUnfunded ? 'Restore Item' : 'Reallocate Entire Line'}</span>
                     </button>
                   </div>
                 </div>
@@ -1165,10 +1167,11 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
       <section data-testid="af-translator" className="space-y-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-black tracking-tight uppercase">
-            Press Release vs. Unfiltered Reality Translator
+            East Valley City Hall Spin vs. Public Record Translator
           </h2>
           <p className={`text-xs sm:text-sm font-semibold ${subtleText}`}>
-            Tap “Decode Spin” on any City Hall memo to strip away the corporate acronyms.
+            Tap “Decode Spin” on Phoenix, Mesa, Tempe, and Chandler press statements to view the
+            underlying settlement and budget numbers.
           </p>
         </div>
 
@@ -1249,11 +1252,11 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
       >
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-black tracking-tight uppercase">
-            “Why Did I Get Pulled Over?” Parody Wheel
+            East Valley Pretext-Stop Reality Wheel (PHX · Mesa · Tempe · Chandler)
           </h2>
           <p className={`text-xs sm:text-sm font-semibold ${subtleText}`}>
-            Spin the totally scientific Municipal Stop Wheel for an absurd excuse paired with a
-            real constitutional footnote.
+            Spin for common Valley roadside and doorstep scenarios paired with exact Arizona
+            statutes and U.S. Constitutional protections.
           </p>
         </div>
 
@@ -1387,7 +1390,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
 
             <div className="space-y-1.5">
               <div className="text-[11px] font-black uppercase tracking-wider opacity-75">
-                Official Parody Citation Excuse
+                Common Valley Stop Scenario
               </div>
               <p className="text-base sm:text-lg font-black leading-snug">
                 {activeWheelOutcome.excuse}
@@ -1435,11 +1438,11 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
       >
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-black tracking-tight uppercase">
-            Official Taxpayer Un-Receipt Studio
+            East Valley Taxpayer Accountability Receipt Studio
           </h2>
           <p className={`text-xs sm:text-sm font-semibold ${subtleText}`}>
-            Personalize your thermal civic audit receipt, copy it cleanly, or export a crisp
-            800×1100 PNG certificate.
+            Personalize your Phoenix / Mesa / Tempe / Chandler audit summary, copy it cleanly, or
+            export a crisp 800×1100 PNG receipt.
           </p>
         </div>
 
@@ -1450,7 +1453,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 htmlFor="af-receipt-alias"
                 className="block text-xs font-extrabold uppercase tracking-wider mb-1.5"
               >
-                Taxpayer Alias (Printed On Receipt)
+                Resident Alias (Printed On Receipt)
               </label>
               <input
                 id="af-receipt-alias"
@@ -1459,7 +1462,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 maxLength={42}
                 value={alias}
                 onChange={(e) => setAlias(e.target.value)}
-                placeholder="Concerned Pothole Enthusiast"
+                placeholder="East Valley Taxpayer"
                 className={`w-full min-h-[44px] px-3.5 py-2 rounded-xl border-2 text-sm font-bold focus:outline-none focus:ring-2 ${
                   highContrast
                     ? 'bg-black border-yellow-400 text-yellow-200 placeholder:text-yellow-500/70 focus:ring-yellow-300'
@@ -1473,7 +1476,7 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
                 type="button"
                 data-testid="af-receipt-copy-btn"
                 onClick={() =>
-                  onCopy(receiptText, 'Taxpayer Un-Receipt copied to clipboard!')
+                  onCopy(receiptText, 'East Valley Audit Receipt copied to clipboard!')
                 }
                 className={`min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-transform active:translate-x-[1px] active:translate-y-[1px] ${
                   highContrast
@@ -1509,8 +1512,8 @@ export const AprilFoolsHub: React.FC<AprilFoolsHubProps> = ({
             >
               <Check className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-yellow-300" aria-hidden="true" />
               <span>
-                100% client-side satire generator: zero tracking, zero network requests, and full
-                offline Know Your Rights flashcards one tap away.
+                100% client-side East Valley civic receipt generator: zero tracking, zero network
+                requests, and full offline Know Your Rights cards one tap away.
               </span>
             </div>
           </div>

@@ -2,6 +2,7 @@ import type {
   KokoroVoiceId,
   OnnxVoiceEngineId,
   TtsManifest,
+  TtsManifestEntry,
   TtsTraceEntry,
   TtsTraceStage,
 } from '../types';
@@ -9,33 +10,24 @@ import bundledManifest from '../data/ttsManifest.json';
 import { markBackendApiUnavailable, shouldSkipBackendApi } from './staticHost';
 import {
   buildNaturalSpokenScript,
-  encodeFloat32ToWavBuffer,
   fnv1aPhraseKey,
-  fnv1aVoiceCacheKey,
-  getOnnxEngineMeta,
   isNoveltyOrRoboticVoiceName,
   isValidWavBuffer,
   normalizeRawSpeechInput,
   pickHighestQualitySystemVoice,
-  resolveOnnxEngineOrder,
 } from './ttsProsody';
 
-const CACHE_NAME = 'dftp-tts-audio-v3';
-const LEGACY_CACHE_NAMES = ['dftp-tts-audio-v1', 'dftp-tts-audio-v2'];
+const CACHE_NAME = 'dftp-tts-audio-v4';
+const LEGACY_CACHE_NAMES = [
+  'dftp-tts-audio-v1',
+  'dftp-tts-audio-v2',
+  'dftp-tts-audio-v3',
+  'dftp-tts-audio-sw-v3',
+  'dftp-onnx-wasm-v1',
+  'dftp-hf-models-v1',
+];
 const TRACE_STORAGE_KEY = 'dftp_tts_traces_v1';
 const MAX_TRACES = 60;
-const KOKORO_MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
-
-type BrowserTransformersFn = (
-  text: string
-) => Promise<{ audio: Float32Array; sampling_rate: number }>;
-
-interface BrowserKokoroInstance {
-  generate: (
-    text: string,
-    opts?: { voice?: KokoroVoiceId; speed?: number }
-  ) => Promise<{ audio: Float32Array; sampling_rate: number }>;
-}
 
 export type TtsPlaybackStatus = 'idle' | 'loading' | 'playing' | 'paused';
 
@@ -89,6 +81,7 @@ function settleCurrentTrackEnd(): void {
     }
   }
 }
+
 let legacyCachePurged = false;
 let playbackSnapshot: TtsPlaybackSnapshot = { status: 'idle', activeId: null, rawText: '' };
 const playbackListeners = new Set<(snap: TtsPlaybackSnapshot) => void>();
@@ -222,14 +215,8 @@ export function subscribeTtsCacheSync(
   };
 }
 
-const browserKokoroPromises = new Map<string, Promise<BrowserKokoroInstance>>();
-const browserTransformersPromises = new Map<string, Promise<BrowserTransformersFn>>();
 const memoryAudioCache = new Map<string, Blob>();
 const prewarmedStaticKeys = new Set<string>();
-const inFlightBackendRequests = new Map<
-  string,
-  Promise<{ blob: Blob; phonemes?: string; model?: string } | null>
->();
 const traceHistory: TtsTraceEntry[] = [];
 
 export function isValidMp3Buffer(bytes: Uint8Array): boolean {
@@ -368,9 +355,6 @@ function recordTrace(entry: TtsTraceEntry, isPii = false): void {
   }
 
   if (!localEntry.ok) {
-    console.warn(
-      `[DFTP TTS Trace ${localEntry.traceId}] stage=${localEntry.stage} error=${localEntry.error || localEntry.detail}`
-    );
     const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
     if (!isPii && !isOffline && !shouldSkipBackendApi() && typeof fetch === 'function') {
       const networkPayload = buildSanitizedNetworkTrace(localEntry);
@@ -617,7 +601,7 @@ async function hasCachedUrlInCaches(
 }
 
 /**
- * Inspect local browser CacheStorage (plus Workbox precache) against bundled pre-cached MP3 entries.
+ * Inspect local browser CacheStorage (plus Workbox precache) against bundled pre-recorded MP3 clips.
  */
 export async function inspectStaticTtsCacheState(): Promise<TtsCacheSyncSnapshot> {
   const entries = Object.values((bundledManifest as unknown as TtsManifest)?.entries || {});
@@ -683,8 +667,8 @@ export async function inspectStaticTtsCacheState(): Promise<TtsCacheSyncSnapshot
 }
 
 /**
- * Download and store all unique pre-generated MP3 voice clips into browser CacheStorage so
- * instant offline playback works without waiting for runtime requests.
+ * Download and store all unique pre-recorded English MP3 voice clips into browser CacheStorage
+ * for instant offline playback.
  */
 export async function prewarmStaticTtsCache(
   options: { force?: boolean; concurrency?: number } = {}
@@ -1048,113 +1032,6 @@ async function playAudioBlob(
   }
 }
 
-async function hasCachedBrowserOnnxModel(modelHint: string): Promise<boolean> {
-  if (typeof caches === 'undefined') return false;
-  try {
-    const keys = await caches.keys();
-    const hintLower = modelHint.toLowerCase();
-    for (const key of keys) {
-      if (!key.includes('hf-models') && !key.includes('transformers')) continue;
-      const cache = await caches.open(key);
-      const reqs = await cache.keys();
-      if (reqs.some((r) => r.url.toLowerCase().includes(hintLower))) {
-        return true;
-      }
-    }
-  } catch {
-    return false;
-  }
-  return false;
-}
-
-async function phonemizeInBrowser(naturalText: string): Promise<string> {
-  try {
-    const { phonemize } = await import('phonemizer');
-    const out = await phonemize(naturalText, 'en-us');
-    return Array.isArray(out) ? out.join(' ').trim() : String(out || '').trim();
-  } catch {
-    return '';
-  }
-}
-
-async function loadBrowserKokoroPipeline(
-  dtype: 'q8' | 'q4' = 'q8'
-): Promise<BrowserKokoroInstance> {
-  let existing = browserKokoroPromises.get(dtype);
-  if (!existing) {
-    existing = (async () => {
-      const { KokoroTTS } = await import('kokoro-js');
-      const hasWebGpu = typeof navigator !== 'undefined' && 'gpu' in navigator;
-      const tts = await KokoroTTS.from_pretrained(KOKORO_MODEL_ID, {
-        dtype,
-        device: hasWebGpu ? 'webgpu' : 'wasm',
-      });
-      return tts as unknown as BrowserKokoroInstance;
-    })().catch((err) => {
-      browserKokoroPromises.delete(dtype);
-      throw err;
-    });
-    browserKokoroPromises.set(dtype, existing);
-  }
-  return existing;
-}
-
-async function loadBrowserTransformersPipeline(modelId: string): Promise<BrowserTransformersFn> {
-  let existing = browserTransformersPromises.get(modelId);
-  if (!existing) {
-    existing = (async () => {
-      const { env, pipeline } = await import('@huggingface/transformers');
-      env.allowLocalModels = false;
-      env.useBrowserCache = true;
-      const hasWebGpu = typeof navigator !== 'undefined' && 'gpu' in navigator;
-      const pipe = await pipeline('text-to-speech', modelId, {
-        dtype: 'fp32',
-        device: hasWebGpu ? 'webgpu' : 'wasm',
-      });
-      return pipe as unknown as BrowserTransformersFn;
-    })().catch((err) => {
-      browserTransformersPromises.delete(modelId);
-      throw err;
-    });
-    browserTransformersPromises.set(modelId, existing);
-  }
-  return existing;
-}
-
-function splitClausesForBrowserTts(naturalText: string, maxLen = 200): string[] {
-  const sentences = naturalText
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const out: string[] = [];
-  let buf = '';
-  for (const s of sentences) {
-    if ((buf + ' ' + s).trim().length > maxLen && buf) {
-      out.push(buf.trim());
-      buf = s;
-    } else {
-      buf = (buf ? buf + ' ' : '') + s;
-    }
-  }
-  if (buf.trim()) out.push(buf.trim());
-  return out.length > 0 ? out : [naturalText];
-}
-
-function mergeAudioSegments(segments: Float32Array[], sampleRate: number): Float32Array {
-  if (segments.length === 1) return segments[0];
-  const pauseSamples = Math.floor((sampleRate * 160) / 1000);
-  const totalLen =
-    segments.reduce((s, a) => s + a.length, 0) +
-    pauseSamples * Math.max(0, segments.length - 1);
-  const merged = new Float32Array(totalLen);
-  let offset = 0;
-  for (let i = 0; i < segments.length; i++) {
-    merged.set(segments[i], offset);
-    offset += segments[i].length + (i < segments.length - 1 ? pauseSamples : 0);
-  }
-  return merged;
-}
-
 async function getSpeechSynthesisVoicesAsync(): Promise<SpeechSynthesisVoice[]> {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
   const synth = window.speechSynthesis;
@@ -1179,11 +1056,33 @@ async function getSpeechSynthesisVoicesAsync(): Promise<SpeechSynthesisVoice[]> 
   });
 }
 
+function lookupStaticManifestEntry(
+  manifest: TtsManifest,
+  cleanRaw: string,
+  fallbackStandardText?: string,
+  allowFallbackClip = true
+): TtsManifestEntry | undefined {
+  const entries = manifest.entries || {};
+  const exact = entries[fnv1aPhraseKey(cleanRaw)];
+  if (exact) return exact;
+
+  if (allowFallbackClip && fallbackStandardText) {
+    const cleanFallback = normalizeRawSpeechInput(fallbackStandardText);
+    if (cleanFallback) {
+      const fallbackHit = entries[fnv1aPhraseKey(cleanFallback)];
+      if (fallbackHit) return fallbackHit;
+    }
+  }
+  return undefined;
+}
+
 export interface NaturalSpeechOptions {
   targetLang: string;
   speechRate?: number;
   engine?: OnnxVoiceEngineId;
   voice?: KokoroVoiceId;
+  ftpMode?: boolean;
+  fallbackStandardText?: string;
   containsPii?: boolean;
   playbackId?: string;
   onStatus?: (message: string) => void;
@@ -1217,22 +1116,16 @@ export async function speakNaturalSpeech(
   const traceId = createTraceId();
   const cleanRaw = normalizeRawSpeechInput(rawText);
   const isPii = Boolean(options.containsPii) || looksLikePersonalPii(cleanRaw);
-  const isEnglishTarget = options.targetLang.toLowerCase().startsWith('en');
-  const naturalText = isEnglishTarget ? buildNaturalSpokenScript(cleanRaw) : cleanRaw;
-  const engine: OnnxVoiceEngineId = options.engine || 'auto';
-  const voice: KokoroVoiceId = options.voice || 'am_michael';
+  const ftpMode = Boolean(options.ftpMode);
+  const naturalText = buildNaturalSpokenScript(cleanRaw);
   const baseKey = fnv1aPhraseKey(cleanRaw);
-  const voiceBaseKey = fnv1aVoiceCacheKey(cleanRaw, engine, voice);
-  const voiceKey = isEnglishTarget
-    ? voiceBaseKey
-    : `${voiceBaseKey}_lang_${options.targetLang.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
   const playbackId = options.playbackId || baseKey;
   const rawPreview = cleanRaw.slice(0, 72);
   const rate = options.speechRate || 0.98;
   const manifest = bundledManifest as unknown as TtsManifest;
 
   if (!cleanRaw) {
-    return { traceId, stage: 'static_cache', naturalText: '', key: voiceKey };
+    return { traceId, stage: 'static_cache', naturalText: '', key: baseKey };
   }
 
   if (internalOpts.preserveToken === undefined) {
@@ -1242,7 +1135,7 @@ export async function speakNaturalSpeech(
       rawText: cleanRaw,
       stage: undefined,
       outcome: undefined,
-      statusDetail: 'Preparing local natural voice...',
+      statusDetail: 'Loading voice clip...',
       engineLabel: undefined,
       isFallback: false,
       isLastResortRobot: false,
@@ -1254,19 +1147,15 @@ export async function speakNaturalSpeech(
     startedAt: number,
     ok: boolean,
     detail?: string,
-    error?: string,
-    phonemes?: string,
-    usedEngine?: string
+    error?: string
   ) => {
     recordTrace(
       {
         traceId,
         timestampIso: new Date().toISOString(),
-        key: voiceKey,
+        key: baseKey,
         rawPreview,
         naturalText,
-        phonemes,
-        engine: usedEngine,
         stage,
         ok,
         durationMs: Math.round(performance.now() - startedAt),
@@ -1277,31 +1166,26 @@ export async function speakNaturalSpeech(
     );
   };
 
-  // Tier 1: Pre-generated static Local AI compressed audio cache (0ms startup, works offline & static)
-  const useStaticDefault =
-    isEnglishTarget &&
-    ((voice === 'am_michael' &&
-      (engine === 'auto' || engine === 'kokoro_phoneme' || engine === 'mms_tts_onnx')) ||
-      engine === 'mms_tts_onnx');
-  const kokoroAliasKey = fnv1aVoiceCacheKey(cleanRaw, 'kokoro_phoneme', voice);
-  const manifestEntry =
-    isEnglishTarget && !isPii
-      ? manifest.entries?.[voiceKey] ||
-        (engine === 'auto' ? manifest.entries?.[kokoroAliasKey] : undefined) ||
-        (useStaticDefault ? manifest.entries?.[baseKey] : undefined)
-      : undefined;
+  // Tier 1: Pre-recorded static English MP3 audio (0ms instant playback, works offline & statically, zero runtime weight)
+  // Always look up local in-memory manifest first (never transmits PII over the network).
+  const manifestEntry = lookupStaticManifestEntry(
+    manifest,
+    cleanRaw,
+    options.fallbackStandardText,
+    !ftpMode
+  );
 
   if (manifestEntry) {
     const t0 = performance.now();
     try {
       const offlineNow = typeof navigator !== 'undefined' && navigator.onLine === false;
       const shouldPreferLocalCache =
-        offlineNow || prewarmedStaticKeys.has(manifestEntry.key) || prewarmedStaticKeys.has(voiceKey);
+        offlineNow || prewarmedStaticKeys.has(manifestEntry.key) || prewarmedStaticKeys.has(baseKey);
       let prewarmedBlob = shouldPreferLocalCache
-        ? await readFromBrowserCache(voiceKey, manifestEntry.file)
+        ? await readFromBrowserCache(manifestEntry.key, manifestEntry.file)
         : null;
       if (token !== activePlaybackToken) {
-        return { traceId, stage: 'static_cache', naturalText, key: voiceKey };
+        return { traceId, stage: 'static_cache', naturalText, key: manifestEntry.key };
       }
 
       let blob = prewarmedBlob;
@@ -1310,7 +1194,7 @@ export async function speakNaturalSpeech(
         try {
           const res = await fetch(url);
           if (token !== activePlaybackToken) {
-            return { traceId, stage: 'static_cache', naturalText, key: voiceKey };
+            return { traceId, stage: 'static_cache', naturalText, key: manifestEntry.key };
           }
           const contentType = (res.headers.get('content-type') || '').toLowerCase();
           if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
@@ -1323,9 +1207,9 @@ export async function speakNaturalSpeech(
             throw new Error(`Invalid static audio header (${mimeType})`);
           }
           blob = new Blob([bytes], { type: mimeType });
-          await writeToBrowserCache(voiceKey, blob, manifestEntry.file);
+          await writeToBrowserCache(manifestEntry.key, blob, manifestEntry.file);
         } catch (fetchErr) {
-          prewarmedBlob = await readFromBrowserCache(voiceKey, manifestEntry.file);
+          prewarmedBlob = await readFromBrowserCache(manifestEntry.key, manifestEntry.file);
           if (!prewarmedBlob) {
             throw fetchErr;
           }
@@ -1336,43 +1220,37 @@ export async function speakNaturalSpeech(
       setPlaybackOutcomeForToken(token, {
         stage: 'static_cache',
         outcome: 'cached_static',
-        engineLabel: manifestEntry.model || 'Kokoro-82M Pre-Cached MP3',
-        statusDetail: 'Instant pre-cached local AI voice ready offline.',
+        engineLabel: undefined,
+        statusDetail: 'Pre-recorded English voice clip ready offline.',
         isFallback: false,
         isLastResortRobot: false,
       });
       const outcome = await playAudioBlob(blob, rate, token, playbackId, cleanRaw, playOpts);
       if (outcome === 'cancelled') {
-        return { traceId, stage: 'static_cache', naturalText, key: voiceKey };
+        return { traceId, stage: 'static_cache', naturalText, key: manifestEntry.key };
       }
       logStage(
         'static_cache',
         t0,
         true,
-        prewarmedBlob
-          ? `Played pre-cached local MP3 from instant browser cache (${manifestEntry.durationSec}s)`
-          : `Played pre-generated ONNX audio (${manifestEntry.durationSec}s)`,
-        undefined,
-        manifestEntry.phonemes,
-        manifestEntry.model
+        `Played pre-recorded English MP3 (${manifestEntry.durationSec}s)`
       );
-      options.onStatus?.('Instant pre-cached natural voice');
+      options.onStatus?.('Playing English voice clip');
       return {
         traceId,
         stage: 'static_cache',
         naturalText,
-        phonemes: manifestEntry.phonemes,
-        key: voiceKey,
+        key: manifestEntry.key,
       };
     } catch (err) {
       if (token !== activePlaybackToken) {
-        return { traceId, stage: 'static_cache', naturalText, key: voiceKey };
+        return { traceId, stage: 'static_cache', naturalText, key: baseKey };
       }
       logStage(
         'static_cache',
         t0,
         false,
-        'Static audio cache fallback needed',
+        'Static audio clip unavailable',
         err instanceof Error ? err.message : String(err)
       );
     }
@@ -1382,30 +1260,30 @@ export async function speakNaturalSpeech(
   {
     const t0 = performance.now();
     try {
-      const cachedBlob = await readFromBrowserCache(voiceKey, manifestEntry?.file);
+      const cachedBlob = await readFromBrowserCache(baseKey, manifestEntry?.file);
       if (token !== activePlaybackToken) {
-        return { traceId, stage: 'browser_cache', naturalText, key: voiceKey };
+        return { traceId, stage: 'browser_cache', naturalText, key: baseKey };
       }
       if (cachedBlob) {
         setPlaybackOutcomeForToken(token, {
           stage: 'browser_cache',
           outcome: 'cached_browser',
-          engineLabel: 'Browser Cache (Local Neural Audio)',
-          statusDetail: 'Instant locally cached voice (previously synthesized).',
+          engineLabel: undefined,
+          statusDetail: 'Instant locally cached English voice clip.',
           isFallback: false,
           isLastResortRobot: false,
         });
         const outcome = await playAudioBlob(cachedBlob, rate, token, playbackId, cleanRaw, playOpts);
         if (outcome === 'cancelled') {
-          return { traceId, stage: 'browser_cache', naturalText, key: voiceKey };
+          return { traceId, stage: 'browser_cache', naturalText, key: baseKey };
         }
-        logStage('browser_cache', t0, true, 'Played cached neural audio from browser cache');
-        options.onStatus?.('Instant locally cached voice');
-        return { traceId, stage: 'browser_cache', naturalText, key: voiceKey };
+        logStage('browser_cache', t0, true, 'Played cached English voice clip');
+        options.onStatus?.('Playing English voice clip');
+        return { traceId, stage: 'browser_cache', naturalText, key: baseKey };
       }
     } catch (err) {
       if (token !== activePlaybackToken) {
-        return { traceId, stage: 'browser_cache', naturalText, key: voiceKey };
+        return { traceId, stage: 'browser_cache', naturalText, key: baseKey };
       }
       logStage(
         'browser_cache',
@@ -1417,270 +1295,34 @@ export async function speakNaturalSpeech(
     }
   }
 
-  // Tier 3: Backend Express Local AI / macOS Neural Audio API (POST /api/tts/synthesize)
-  // Never transmit PII payloads to remote/backend APIs, and short-circuit immediately when offline or statically hosted.
-  let backendUnavailable = false;
-  const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-  if (isPii || isOffline || shouldSkipBackendApi() || typeof fetch !== 'function') {
-    backendUnavailable = true;
-  } else {
-    const t0 = performance.now();
-    const slowStatusTimer = window.setTimeout(() => {
-      if (token === activePlaybackToken) {
-        options.onStatus?.('Generating natural voice...');
-      }
-    }, 300);
-
-    try {
-      let pending = inFlightBackendRequests.get(voiceKey);
-      if (!pending) {
-        pending = (async () => {
-          const res = await fetch('/api/tts/synthesize', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              text: cleanRaw,
-              engine,
-              voice,
-              lang: options.targetLang,
-            }),
-            signal: AbortSignal.timeout(4500),
-          });
-          const contentType = (res.headers.get('content-type') || '').toLowerCase();
-          if (
-            !res.ok ||
-            (!contentType.includes('audio/wav') &&
-              !contentType.includes('audio/mpeg') &&
-              !contentType.includes('audio/mp3') &&
-              !contentType.includes('audio/mp4') &&
-              !contentType.includes('audio/ogg'))
-          ) {
-            if (res.status === 404 || res.status === 405) {
-              markBackendApiUnavailable();
-            }
-            const err = new Error(
-              `No backend audio response (${res.status}, ${contentType || 'unknown'})`
-            ) as Error & { status?: number };
-            err.status = res.status;
-            throw err;
-          }
-          const rawPhonemesHeader = res.headers.get('X-DFTP-Phonemes');
-          let phonemesHeader: string | undefined;
-          if (rawPhonemesHeader) {
-            try {
-              phonemesHeader = decodeURIComponent(rawPhonemesHeader);
-            } catch {
-              phonemesHeader = rawPhonemesHeader;
-            }
-          }
-          const modelHeader = res.headers.get('X-DFTP-TTS-Model') || undefined;
-          const bytes = new Uint8Array(await res.arrayBuffer());
-          const mimeType = inferAudioMimeType(contentType || 'audio/wav');
-          if (!isValidAudioBuffer(bytes, mimeType)) {
-            throw new Error('Backend returned invalid audio payload');
-          }
-          const blob = new Blob([bytes], { type: mimeType });
-          await writeToBrowserCache(voiceKey, blob);
-          return { blob, phonemes: phonemesHeader, model: modelHeader };
-        })().finally(() => {
-          inFlightBackendRequests.delete(voiceKey);
-        });
-        inFlightBackendRequests.set(voiceKey, pending);
-      }
-
-      const result = await pending;
-      window.clearTimeout(slowStatusTimer);
-      if (token !== activePlaybackToken || !result) {
-        return { traceId, stage: 'backend_ai', naturalText, key: voiceKey };
-      }
-
-      setPlaybackOutcomeForToken(token, {
-        stage: 'backend_ai',
-        outcome: 'generated_backend',
-        engineLabel: result.model || engine,
-        statusDetail:
-          'Pre-cached clip unavailable — generated live via local AI fallback and saved for instant replay.',
-        isFallback: true,
-        isLastResortRobot: false,
-      });
-      const outcome = await playAudioBlob(result.blob, rate, token, playbackId, cleanRaw, playOpts);
-      if (outcome === 'cancelled') {
-        return { traceId, stage: 'backend_ai', naturalText, key: voiceKey };
-      }
-
-      logStage(
-        'backend_ai',
-        t0,
-        true,
-        `Synthesized & cached via backend (${result.model || engine})`,
-        undefined,
-        result.phonemes,
-        result.model || engine
-      );
-      options.onStatus?.('Generated live AI voice fallback & cached for instant replay');
-      return {
-        traceId,
-        stage: 'backend_ai',
-        naturalText,
-        phonemes: result.phonemes,
-        key: voiceKey,
-      };
-    } catch (err) {
-      window.clearTimeout(slowStatusTimer);
-      if (token !== activePlaybackToken) {
-        return { traceId, stage: 'backend_ai', naturalText, key: voiceKey };
-      }
-      const status = (err as { status?: number } | null)?.status;
-      backendUnavailable = status === 404 || status === 405 || status === undefined;
-      logStage(
-        'backend_ai',
-        t0,
-        false,
-        'Backend AI unavailable (static/GitHub Pages or offline)',
-        err instanceof Error ? err.message : String(err)
-      );
-    }
-  }
-
-  // Tier 4: Client-Side In-Browser ONNX (only when backend is unavailable; skip uncached downloads when offline)
-  if (isEnglishTarget && backendUnavailable && token === activePlaybackToken) {
-    const rawOrder = resolveOnnxEngineOrder(engine);
-    const baseOrder =
-      engine === 'auto' ? rawOrder.filter((id) => id !== 'kokoro_q4') : rawOrder;
-    const eligibleOrder: OnnxVoiceEngineId[] = [];
-    for (const candidate of baseOrder) {
-      if (!isOffline) {
-        eligibleOrder.push(candidate);
-        continue;
-      }
-      if (candidate === 'kokoro_phoneme' || candidate === 'kokoro_q4') {
-        const dtype = candidate === 'kokoro_q4' ? 'q4' : 'q8';
-        if (browserKokoroPromises.has(dtype) || (await hasCachedBrowserOnnxModel(KOKORO_MODEL_ID))) {
-          eligibleOrder.push(candidate);
-        }
-      } else {
-        const meta = getOnnxEngineMeta(candidate);
-        if (
-          browserTransformersPromises.has(meta.modelId) ||
-          (await hasCachedBrowserOnnxModel(meta.modelId))
-        ) {
-          eligibleOrder.push(candidate);
-        }
-      }
-    }
-
-    if (eligibleOrder.length > 0 && token === activePlaybackToken) {
-      const clauses = splitClausesForBrowserTts(naturalText);
-      const phonemes = await phonemizeInBrowser(naturalText);
-
-      if (token !== activePlaybackToken) {
-        return { traceId, stage: 'browser_kokoro_phoneme', naturalText, key: voiceKey };
-      }
-
-      for (const candidate of eligibleOrder) {
-      if (token !== activePlaybackToken) {
-        return { traceId, stage: 'browser_kokoro_phoneme', naturalText, key: voiceKey };
-      }
-      const meta = getOnnxEngineMeta(candidate);
-      const t0 = performance.now();
-      const stage: TtsTraceStage =
-        candidate === 'kokoro_phoneme' || candidate === 'kokoro_q4'
-          ? 'browser_kokoro_phoneme'
-          : 'browser_transformers';
-
-      try {
-        options.onStatus?.(`Synthesizing locally (${meta.label.split('(')[0].trim()})...`);
-        const segments: Float32Array[] = [];
-        let sampleRate = meta.sampleRate;
-
-        if (candidate === 'kokoro_phoneme' || candidate === 'kokoro_q4') {
-          const kokoro = await loadBrowserKokoroPipeline(candidate === 'kokoro_q4' ? 'q4' : 'q8');
-          for (const clause of clauses) {
-            if (token !== activePlaybackToken) {
-              return { traceId, stage, naturalText, key: voiceKey };
-            }
-            const out = await kokoro.generate(clause, { voice, speed: 1.0 });
-            if (!out?.audio || out.audio.length === 0) {
-              throw new Error(`Kokoro ONNX (${meta.dtype}) returned empty audio`);
-            }
-            sampleRate = out.sampling_rate || 24000;
-            segments.push(out.audio);
-          }
-        } else {
-          const pipe = await loadBrowserTransformersPipeline(meta.modelId);
-          for (const clause of clauses) {
-            if (token !== activePlaybackToken) {
-              return { traceId, stage, naturalText, key: voiceKey };
-            }
-            const out = await pipe(clause);
-            if (!out?.audio || out.audio.length === 0) {
-              throw new Error(`${meta.modelId} returned empty audio`);
-            }
-            sampleRate = out.sampling_rate || meta.sampleRate;
-            segments.push(out.audio);
-          }
-        }
-
-        if (token !== activePlaybackToken) {
-          return { traceId, stage, naturalText, key: voiceKey };
-        }
-        const merged = mergeAudioSegments(segments, sampleRate);
-        const wavBytes = encodeFloat32ToWavBuffer(merged, sampleRate);
-        const blob = new Blob([wavBytes.buffer as ArrayBuffer], { type: 'audio/wav' });
-        await writeToBrowserCache(voiceKey, blob);
-        setPlaybackOutcomeForToken(token, {
-          stage,
-          outcome: 'generated_browser',
-          engineLabel: meta.modelId,
-          statusDetail:
-            'Pre-cached audio & server unavailable — generated in-browser and saved for instant replay.',
-          isFallback: true,
-          isLastResortRobot: false,
-        });
-        const outcome = await playAudioBlob(blob, rate, token, playbackId, cleanRaw, playOpts);
-        if (outcome === 'cancelled') {
-          return { traceId, stage, naturalText, key: voiceKey };
-        }
-        logStage(
-          stage,
-          t0,
-          true,
-          `Synthesized in-browser via ${meta.modelId}`,
-          undefined,
-          phonemes || undefined,
-          meta.modelId
-        );
-        options.onStatus?.(
-          `Generated locally (${meta.label.split('(')[0].trim()}) & saved to cache`
-        );
-        return {
-          traceId,
-          stage,
-          naturalText,
-          phonemes: phonemes || undefined,
-          key: voiceKey,
-        };
-      } catch (err) {
-        if (token !== activePlaybackToken) {
-          return { traceId, stage, naturalText, key: voiceKey };
-        }
-        logStage(
-          stage,
-          t0,
-          false,
-          `In-browser ${meta.modelId} fallback`,
-          err instanceof Error ? err.message : String(err),
-          phonemes || undefined,
-          meta.modelId
-        );
-      }
-    }
-    }
-  }
-
-  // Tier 5: System / Robot TTS Fallback (strictly absolute last resort when cached & AI generation failed)
+  // Tier 3: Robot / Device Speech Synthesis — ONLY allowed when Settings -> FTP Mode is enabled.
   if (token !== activePlaybackToken) {
-    return { traceId, stage: 'system_voice_fallback', naturalText, key: voiceKey };
+    return { traceId, stage: 'system_voice_fallback', naturalText, key: baseKey };
+  }
+
+  if (!ftpMode) {
+    const t0 = performance.now();
+    activePlaybackMode = 'none';
+    emitPlaybackSnapshot({
+      status: 'idle',
+      activeId: null,
+      rawText: '',
+      stage: 'system_voice_fallback',
+      outcome: 'error',
+      engineLabel: undefined,
+      statusDetail:
+        'No pre-recorded voice clip for custom text. Enable FTP Mode in Settings to allow robot/device TTS.',
+      isFallback: true,
+      isLastResortRobot: false,
+    });
+    logStage(
+      'system_voice_fallback',
+      t0,
+      false,
+      'Robot/device TTS blocked because FTP Mode is disabled'
+    );
+    options.onStatus?.('Enable FTP Mode in Settings to speak custom text.');
+    return { traceId, stage: 'system_voice_fallback', naturalText, key: baseKey };
   }
 
   const t0 = performance.now();
@@ -1692,17 +1334,17 @@ export async function speakNaturalSpeech(
     ) {
       const voices = await getSpeechSynthesisVoicesAsync();
       if (token !== activePlaybackToken) {
-        return { traceId, stage: 'system_voice_fallback', naturalText, key: voiceKey };
+        return { traceId, stage: 'system_voice_fallback', naturalText, key: baseKey };
       }
 
-      const bestVoice = pickHighestQualitySystemVoice(voices, options.targetLang);
+      const bestVoice = pickHighestQualitySystemVoice(voices, 'en-US');
       const isRobotVoice =
         Boolean(bestVoice && isNoveltyOrRoboticVoiceName(`${bestVoice.name} ${bestVoice.voiceURI}`)) ||
         voices.length === 0;
 
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(naturalText);
-      utterance.lang = bestVoice?.lang || options.targetLang;
+      utterance.lang = 'en-US';
       if (bestVoice) utterance.voice = bestVoice;
       utterance.rate = Math.max(0.5, Math.min(1.5, rate));
       utterance.pitch = 1.0;
@@ -1736,12 +1378,12 @@ export async function speakNaturalSpeech(
       };
 
       const statusText = isRobotVoice
-        ? 'Last-resort robot TTS used — pre-cached & local AI voices were unavailable.'
-        : `Last-resort device voice (${bestVoice?.name || 'system'}) used — pre-cached & local AI voices were unavailable.`;
+        ? 'FTP Mode enabled — speaking via device robot TTS.'
+        : `FTP Mode enabled — speaking via device voice (${bestVoice?.name || 'English'}).`;
       setPlaybackOutcomeForToken(token, {
         stage: 'system_voice_fallback',
         outcome: isRobotVoice ? 'fallback_robot_tts' : 'fallback_device_voice',
-        engineLabel: bestVoice?.name || 'Device Robot / Built-In TTS',
+        engineLabel: bestVoice?.name || 'Device TTS',
         statusDetail: statusText,
         isFallback: true,
         isLastResortRobot: isRobotVoice,
@@ -1756,16 +1398,10 @@ export async function speakNaturalSpeech(
         'system_voice_fallback',
         t0,
         true,
-        isRobotVoice
-          ? `Last-resort robot/device speechSynthesis used (${bestVoice?.name || 'default'})`
-          : `Last-resort OS voice used: ${bestVoice?.name || 'default'}`
+        `FTP Mode device speechSynthesis used (${bestVoice?.name || 'default'})`
       );
-      options.onStatus?.(
-        isRobotVoice
-          ? 'Last-resort robot TTS used (cached & AI voices unavailable).'
-          : `Last-resort device voice (${bestVoice?.name || 'system'}) used.`
-      );
-      return { traceId, stage: 'system_voice_fallback', naturalText, key: voiceKey };
+      options.onStatus?.(statusText);
+      return { traceId, stage: 'system_voice_fallback', naturalText, key: baseKey };
     }
     throw new Error('Speech synthesis unavailable');
   } catch (err) {
@@ -1789,11 +1425,11 @@ export async function speakNaturalSpeech(
       'system_voice_fallback',
       t0,
       false,
-      'All speech engines failed',
+      'Voice playback unavailable',
       err instanceof Error ? err.message : String(err)
     );
     options.onStatus?.('Unable to play audio on this device.');
-    return { traceId, stage: 'system_voice_fallback', naturalText, key: voiceKey };
+    return { traceId, stage: 'system_voice_fallback', naturalText, key: baseKey };
   }
 }
 
@@ -1819,7 +1455,7 @@ export async function speakNaturalSpeechSequence(
     rawText: cleaned[0],
     stage: undefined,
     outcome: undefined,
-    statusDetail: 'Preparing local natural voice sequence...',
+    statusDetail: 'Loading voice sequence...',
     engineLabel: undefined,
     isFallback: false,
     isLastResortRobot: false,

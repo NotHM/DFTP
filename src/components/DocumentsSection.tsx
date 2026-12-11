@@ -31,6 +31,7 @@ import {
   DOCUMENT_TYPE_META,
   maskDocumentNumber,
 } from '../utils/documentStorage';
+import { DOCUMENT_DISPLAY_SPEAK_PHRASE } from '../utils/ttsCorpus';
 import { SpeakPauseButton } from './SpeakPauseButton';
 
 export interface DecryptedClipDownload {
@@ -256,6 +257,7 @@ export const DocumentsSection: React.FC<DocumentsSectionProps> = ({
       imageDataUrl: doc.imageDataUrl,
       urgent: false,
       showLawyerHelp: false,
+      fallbackSpeakText: DOCUMENT_DISPLAY_SPEAK_PHRASE,
     });
   };
 
@@ -659,9 +661,9 @@ export const DocumentsSection: React.FC<DocumentsSectionProps> = ({
                       onClick={() =>
                         onToggleSpeak(
                           `doc:${doc.id}`,
-                          `I am displaying my ${doc.label} on this screen while keeping physical possession of my phone.`,
+                          DOCUMENT_DISPLAY_SPEAK_PHRASE,
                           true,
-                          true
+                          false
                         )
                       }
                       className="justify-center"

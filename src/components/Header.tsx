@@ -132,11 +132,6 @@ export const Header: React.FC<HeaderProps> = ({
               🛡️
             </span>
             <span>DFTP</span>
-            {activeTab === 'april_fools' && (
-              <span className="max-sm:hidden inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-black tracking-wider uppercase -rotate-6 bg-lime-400 text-slate-950 border border-slate-950 shadow-[1px_1px_0px_#020617]">
-                APR 1
-              </span>
-            )}
           </button>
 
           {/* Center: Court Video + Audio Recording Buttons & Front/Rear Radios */}
@@ -265,30 +260,12 @@ export const Header: React.FC<HeaderProps> = ({
             </fieldset>
           </div>
 
-          {/* Right: Apr 1™ + 5 Desktop Views + Alert */}
+          {/* Right: 5 Desktop Views + Alert */}
           <div className="flex items-center gap-2 xl:gap-3.5 shrink-0">
             <nav
               aria-label="Primary Navigation"
               className="hidden lg:flex items-center gap-2 xl:gap-3.5 text-xs xl:text-sm font-semibold"
             >
-              <button
-                type="button"
-                data-testid="header-april-fools-btn"
-                onClick={() => onSelectTab('april_fools')}
-                aria-current={activeTab === 'april_fools' ? 'page' : undefined}
-                className={`min-h-[40px] inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-extrabold whitespace-nowrap shrink-0 border-2 transition-colors ${
-                  activeTab === 'april_fools'
-                    ? highContrast
-                      ? 'bg-yellow-400 text-black border-yellow-400 shadow-[2px_2px_0px_#fde047]'
-                      : 'bg-lime-300 text-slate-950 border-slate-950 shadow-[2px_2px_0px_#020617]'
-                    : highContrast
-                      ? 'bg-neutral-900 text-yellow-300 border-yellow-400/70 hover:bg-neutral-800'
-                      : 'bg-lime-100 text-slate-950 border-slate-950/30 hover:bg-lime-200'
-                }`}
-              >
-                Apr 1™
-              </button>
-
               {navLinks.map((item) => {
                 const isActive = activeTab === item.id;
                 return (

@@ -116,7 +116,9 @@ test('All 8 M3 components render cleanly via SSR across standard, High Contrast,
       onShowToast: () => {},
     })
   );
-  assert.match(settingsHtml, /Pre-cached Offline|On-Device \/ Uncached/);
+  assert.match(settingsHtml, /Offline Voice Pack/);
+  assert.match(settingsHtml, /data-testid="pref-ftp-mode"/);
+  assert.doesNotMatch(settingsHtml, /Kokoro|ONNX|Local AI|HuggingFace/i);
   assert.doesNotMatch(settingsHtml, /bg-white text-slate-900/);
 
   const switcherHtml = renderToStaticMarkup(

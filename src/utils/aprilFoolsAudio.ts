@@ -17,33 +17,33 @@ export interface SoundboardItem {
 export const SOUNDBOARD_ITEMS: SoundboardItem[] = [
   {
     id: 'kaching',
-    label: 'Budget Ka-Ching!',
+    label: 'Budget Reallocated',
     emoji: '💸',
-    blurb: 'Tactical gadget denied; birria taco fund credited.',
+    blurb: 'Liability payout shifted to Valley heat-relief cooling centers.',
   },
   {
     id: 'trombone',
-    label: 'Sad Press Briefing',
+    label: 'City Hall Spin',
     emoji: '🎺',
-    blurb: 'When the heated four-zone cupholder grant fails review.',
+    blurb: 'When an overtime overrun memo gets decoded at council.',
   },
   {
     id: 'whistle',
-    label: 'Defunding Drop',
+    label: 'Overtime Cut',
     emoji: '📉',
-    blurb: 'Live audio of a $255K suspicion cloud evaporating.',
+    blurb: 'Live audio of Phoenix/Mesa/Tempe/Chandler overtime trimmed.',
   },
   {
     id: 'stamp',
-    label: 'UN-FUNDED Stamp',
+    label: 'AUDITED Stamp',
     emoji: '🛑',
-    blurb: 'Heavy municipal rubber stamp of fiscal reality.',
+    blurb: 'Heavy municipal rubber stamp for the East Valley ledger.',
   },
   {
     id: 'airhorn',
-    label: '100% Liberation Horn',
+    label: 'Full Audit Horn',
     emoji: '📣',
-    blurb: 'Triple-blast fanfare for total taxpayer enlightenment.',
+    blurb: 'Triple-blast fanfare for 100% East Valley accountability.',
   },
 ];
 
