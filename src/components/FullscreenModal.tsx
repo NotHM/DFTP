@@ -616,8 +616,8 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
                   'Hide Free Directories'
                 ) : (
                   <>
-                    <span className="max-sm:hidden">More </span>Free Defenders
-                    <span className="max-sm:hidden"> &amp; Legal Aid</span>
+                    <span className="max-sm:hidden">More Free Defenders &amp; Legal Aid</span>
+                    <span className="sm:hidden">Free Defenders</span>
                   </>
                 )}
               </span>
