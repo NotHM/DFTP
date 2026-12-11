@@ -304,16 +304,16 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
 
   const scaleClasses: Record<TextScale, { h: string; b: string }> = {
     standard: {
-      h: 'text-[22px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-balance',
-      b: 'text-[15px] sm:text-xl lg:text-2xl font-semibold text-slate-200 leading-snug sm:leading-relaxed whitespace-pre-line',
+      h: 'text-[22px] sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-balance',
+      b: 'text-[15px] sm:text-lg lg:text-xl font-semibold text-slate-200 leading-snug sm:leading-normal whitespace-pre-line',
     },
     large: {
-      h: 'text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-balance',
-      b: 'text-lg sm:text-2xl lg:text-3xl font-bold text-slate-100 leading-snug sm:leading-relaxed whitespace-pre-line',
+      h: 'text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-balance',
+      b: 'text-lg sm:text-xl lg:text-2xl font-bold text-slate-100 leading-snug sm:leading-normal whitespace-pre-line',
     },
     xlarge: {
-      h: 'text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none text-balance',
-      b: 'text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug whitespace-pre-line',
+      h: 'text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-balance',
+      b: 'text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-snug whitespace-pre-line',
     },
   };
   const chosenScale = scaleClasses[textScale] || scaleClasses.standard;
@@ -540,20 +540,26 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
       {!isTouchLocked && showLawyerStrip && (
         <div
           data-testid="urgent-lawyer-bar"
-          className="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-black/80 border-t border-white/20 shrink-0 space-y-1.5"
+          className="px-2.5 sm:px-4 py-1.5 sm:py-2 bg-black/80 border-t border-white/20 shrink-0 space-y-1.5"
         >
-          <div className="max-w-4xl mx-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <div className="max-w-5xl mx-auto grid grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)] sm:flex sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2">
             {dialHref ? (
               <a
                 href={dialHref}
                 title={`Call Your Lawyer: ${attorneyRaw}`}
-                className="col-span-2 sm:col-span-1 max-w-full min-w-0 inline-flex items-center justify-center gap-1 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                className="col-span-2 sm:col-span-1 max-w-full sm:max-w-[44%] min-w-0 inline-flex items-center justify-center gap-1 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
               >
                 <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {(() => {
-                  const dialNumber = dialHref.replace(/^tel:/, '');
+                  const formattedPhoneMatch = attorneyRaw.match(
+                    /(?:\+?1[-.\s]?)?(?:\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]?\d{4}/
+                  );
+                  const displayPhone = formattedPhoneMatch
+                    ? formattedPhoneMatch[0].trim()
+                    : dialHref.replace(/^tel:/, '');
                   const labelWithoutPhone = attorneyRaw
-                    .replace(dialNumber, '')
+                    .replace(displayPhone, '')
+                    .replace(dialHref.replace(/^tel:/, ''), '')
                     .replace(/[\s·—–-]+$/g, '')
                     .trim();
                   return (
@@ -564,7 +570,7 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
                           · {labelWithoutPhone}
                         </span>
                       )}
-                      <span className="shrink-0 tabular-nums">· {dialNumber}</span>
+                      <span className="shrink-0 tabular-nums">· {displayPhone}</span>
                     </>
                   );
                 })()}
@@ -573,7 +579,7 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
               <button
                 type="button"
                 onClick={() => onCopy(attorneyRaw)}
-                className="col-span-2 sm:col-span-1 max-w-full min-w-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                className="col-span-2 sm:col-span-1 max-w-full sm:max-w-[44%] min-w-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
               >
                 <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">Your Lawyer: {attorneyRaw}</span>
@@ -582,7 +588,7 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
               <button
                 type="button"
                 onClick={onConfigureAttorney}
-                className="col-span-2 sm:col-span-1 max-w-full min-w-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                className="col-span-2 sm:col-span-1 max-w-full min-w-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold whitespace-nowrap transition-colors"
               >
                 <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">Call / Save Your Lawyer</span>
@@ -593,9 +599,9 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
               href={nonEmergency.dialHref}
               data-testid="non-emergency-call-btn"
               title={`${nonEmergency.source}: ${nonEmergency.note}`}
-              className="max-w-full min-w-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-sm font-extrabold transition-colors"
+              className="max-w-full min-w-0 sm:shrink-0 inline-flex items-center justify-center gap-1 min-h-[40px] px-2 sm:px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition-colors"
             >
-              <PhoneCall className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+              <PhoneCall className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">Non-Emergency · {nonEmergency.phone}</span>
             </a>
 
@@ -603,10 +609,17 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
               type="button"
               onClick={() => setShowDirectoryLinks((prev) => !prev)}
               aria-expanded={showDirectoryLinks}
-              className="max-w-full min-w-0 inline-flex items-center justify-center gap-1 min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] sm:text-xs font-bold transition-colors"
+              className="max-w-full min-w-0 sm:shrink-0 inline-flex items-center justify-center gap-1 min-h-[40px] px-2 sm:px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors"
             >
               <span className="truncate">
-                {showDirectoryLinks ? 'Hide Free Directories' : 'More Free Defenders & Legal Aid'}
+                {showDirectoryLinks ? (
+                  'Hide Free Directories'
+                ) : (
+                  <>
+                    <span className="max-sm:hidden">More </span>Free Defenders
+                    <span className="max-sm:hidden"> &amp; Legal Aid</span>
+                  </>
+                )}
               </span>
             </button>
           </div>

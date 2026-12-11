@@ -1155,7 +1155,7 @@ export default function App() {
           role="status"
           aria-live="polite"
           className={`pointer-events-none fixed inset-x-4 flex justify-center z-[60] ${
-            modalPayload ? 'top-16 sm:top-20' : 'bottom-18 lg:bottom-6'
+            modalPayload ? 'top-[116px] sm:top-[72px]' : 'bottom-18 lg:bottom-6'
           }`}
         >
           <div className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl border border-white/15 max-w-[min(92vw,28rem)] text-center leading-snug break-words">
