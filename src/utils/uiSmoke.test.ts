@@ -7,10 +7,12 @@ import { DocumentsSection } from '../components/DocumentsSection';
 import { FullscreenModal } from '../components/FullscreenModal';
 import { Header } from '../components/Header';
 import { LeftMenuDrawer } from '../components/LeftMenuDrawer';
+import { MisconductSection } from '../components/MisconductSection';
 import { ProfileSwitcherModal } from '../components/ProfileSwitcherModal';
 import { PWAInstallButton } from '../components/PWAInstallButton';
 import { SettingsSection } from '../components/SettingsSection';
 import { DEFAULT_PREFS, DEFAULT_PROFILES } from '../data/profiles';
+import { DEFAULT_COMPLAINT_METADATA } from './misconductComplaint';
 
 test('All 8 M3 components render cleanly via SSR across standard, High Contrast, and RTL states', () => {
   const headerHtml = renderToStaticMarkup(
@@ -201,4 +203,44 @@ test('All 8 M3 components render cleanly via SSR across standard, High Contrast,
   assert.match(audioCamHtml, /Court Audio Ready/);
   assert.match(audioCamHtml, /Download Audio/);
   assert.match(audioCamHtml, /<audio /);
+
+  const misconductHtml = renderToStaticMarkup(
+    React.createElement(MisconductSection, {
+      readingLang: 'en',
+      highContrast: false,
+      entries: [
+        {
+          tacticId: 'filming_interference',
+          checkedAtIso: '2026-12-11T22:15:00.000Z',
+          recordingOffsetSeconds: 18,
+          recordingMode: 'video',
+        },
+      ],
+      metadata: DEFAULT_COMPLAINT_METADATA,
+      isRecording: true,
+      recordingMode: 'video',
+      elapsedSeconds: 45,
+      isStartingCamera: false,
+      isStartingAudio: false,
+      latestEvidence: null,
+      savedClips: [],
+      onToggleTactic: () => {},
+      onMarkTacticSpoken: () => {},
+      onUpdateEntryNote: () => {},
+      onUpdateMetadata: () => {},
+      onClearLog: () => {},
+      onToggleRecording: () => {},
+      onToggleAudioRecording: () => {},
+      onOpenFullscreen: () => {},
+      onToggleSpeak: () => {},
+      onCopy: () => {},
+      onShowToast: () => {},
+    })
+  );
+  assert.match(misconductHtml, /Officer Misconduct Checklist/);
+  assert.match(misconductHtml, /Speak on Record \(EN\)/);
+  assert.match(misconductHtml, /Glik v\. Cunniffe/);
+  assert.match(misconductHtml, /data-testid="complaint-filing-center"/);
+  assert.match(misconductHtml, /data-testid="conduct-upl-notice"/);
+  assert.doesNotMatch(misconductHtml, /Kokoro|ONNX|Local AI/i);
 });

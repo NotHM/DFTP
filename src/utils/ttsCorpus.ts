@@ -12,6 +12,7 @@ import {
   QUICK_PHRASE_ITEMS,
 } from '../data/flashcards';
 import { BUILTIN_LAWS, RIGHTS_GUIDES } from '../data/laws';
+import { MISCONDUCT_TACTICS } from '../data/misconductTactics';
 import { DEFAULT_PROFILES, MODE_METADATA } from '../data/profiles';
 import type { CityPolicyCache, UserMode } from '../types';
 import {
@@ -92,6 +93,9 @@ export function collectTtsCorpusReport(): TtsCorpusReport {
   }
   for (const item of [...QUESTIONING_CHECKLIST, ...DETENTION_CHECKLIST]) {
     add(`checklist:${item.id}`, `${item.title}. ${item.detail}`);
+  }
+  for (const tactic of MISCONDUCT_TACTICS) {
+    add(`misconduct_speak:${tactic.id}`, tactic.spokenStatement);
   }
   for (const guide of RIGHTS_GUIDES) {
     add(`rights_guide:${guide.id}`, `${guide.title}. ${guide.summary}. ${guide.points.join(' ')}`);

@@ -7,6 +7,7 @@ import {
   ChevronDown,
   Eye,
   Footprints,
+  Gavel,
   HeartPulse,
   Home,
   LayoutGrid,
@@ -52,6 +53,8 @@ interface QuestioningSectionProps {
   onToggleSpeak: (cardId: string, text: string, forceEnglish?: boolean) => void;
   onNavigateStageTarget?: (target: 'questioning' | 'detained' | 'arrested' | 'laws_rights' | 'help') => void;
   onNavigateHelp?: (category?: PracticeArea) => void;
+  loggedMisconductCount?: number;
+  onOpenConduct?: () => void;
 }
 
 const SCENARIO_TABS: { id: CardScenario; labelKey: I18nKey; icon: React.ReactNode }[] = [
@@ -75,6 +78,8 @@ export const QuestioningSection: React.FC<QuestioningSectionProps> = ({
   onToggleSpeak,
   onNavigateStageTarget,
   onNavigateHelp,
+  loggedMisconductCount = 0,
+  onOpenConduct,
 }) => {
   const [scenario, setScenario] = useState<CardScenario>('all');
   const dict = I18N[readingLang] || I18N.en;
@@ -140,18 +145,39 @@ export const QuestioningSection: React.FC<QuestioningSectionProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenPersonalCard}
-          className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 transition-colors ${
-            highContrast
-              ? 'bg-yellow-400 text-black hover:bg-yellow-300'
-              : 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm'
-          }`}
-        >
-          <Maximize2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{dict.btn_my_silence_card}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {onOpenConduct && (
+            <button
+              type="button"
+              data-testid="questioning-open-conduct-btn"
+              onClick={onOpenConduct}
+              className={`inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 border transition-colors ${
+                highContrast
+                  ? 'bg-neutral-900 border-yellow-400 text-yellow-300 hover:bg-neutral-800'
+                  : 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-900'
+              }`}
+            >
+              <Gavel className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {loggedMisconductCount > 0
+                  ? `Officer Misconduct (${loggedMisconductCount})`
+                  : 'Log Bad Officer Tactic'}
+              </span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onOpenPersonalCard}
+            className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 transition-colors ${
+              highContrast
+                ? 'bg-yellow-400 text-black hover:bg-yellow-300'
+                : 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm'
+            }`}
+          >
+            <Maximize2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{dict.btn_my_silence_card}</span>
+          </button>
+        </div>
       </div>
 
       {/* Interactive Police Encounter Stages Explainer */}

@@ -2,7 +2,7 @@
   "version": 3,
   "model": "Studio Voice (EN-US)",
   "generatedAtIso": "2026-12-11T23:08:02.947Z",
-  "totalEntries": 273,
+  "totalEntries": 289,
   "entries": {
     "tts_d2d5d5a37e0d3c86": {
       "key": "tts_d2d5d5a37e0d3c86",
@@ -3279,6 +3279,184 @@
       "bytes": 79581,
       "model": "Studio Voice (EN-US)",
       "generatedAtIso": "2026-12-11T23:08:02.947Z"
+    },
+    "tts_50735c697f6269af": {
+      "key": "tts_50735c697f6269af",
+      "file": "tts-cache/tts_50735c697f6269af.mp3",
+      "naturalText": "For the record, you appear to have prolonged this traffic stop beyond its original purpose without independent reasonable suspicion. Under Rodriguez versus United States, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 18.13,
+      "bytes": 109389,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have prolonged this traffic stop beyond its original purpose without independent reasonable suspicion. Under Rodriguez versus United States, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_5a0e2136237200d9": {
+      "key": "tts_5a0e2136237200d9",
+      "file": "tts-cache/tts_5a0e2136237200d9.mp3",
+      "naturalText": "For the record, you appear to have demanded my identification without articulating reasonable suspicion that I committed, am committing, or am about to commit a crime. Under Brown versus Texas and Hiibel, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 20.88,
+      "bytes": 125805,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have demanded my identification without articulating reasonable suspicion that I committed, am committing, or am about to commit a crime. Under Brown versus Texas and Hiibel, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_3d5bcc34676ef889": {
+      "key": "tts_3d5bcc34676ef889",
+      "file": "tts-cache/tts_3d5bcc34676ef889.mp3",
+      "naturalText": "For the record, you appear to have detained or threatened me in retaliation for protected First Amendment speech or exercising my right to remain silent. Under City of Houston versus Hill and Gonzalez versus Trevino, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 21.5,
+      "bytes": 129549,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have detained or threatened me in retaliation for protected First Amendment speech or exercising my right to remain silent. Under City of Houston versus Hill and Gonzalez versus Trevino, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_8896694ba1f83e05": {
+      "key": "tts_8896694ba1f83e05",
+      "file": "tts-cache/tts_8896694ba1f83e05.mp3",
+      "naturalText": "For the record, you appear to have ordered me to stop recording or interfered with my filming of police activity in public. Under Fordyce versus City of Seattle and Glik versus Cunniffe, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 18.55,
+      "bytes": 111837,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have ordered me to stop recording or interfered with my filming of police activity in public. Under Fordyce versus City of Seattle and Glik versus Cunniffe, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_a8b8f11d7d064c27": {
+      "key": "tts_a8b8f11d7d064c27",
+      "file": "tts-cache/tts_a8b8f11d7d064c27.mp3",
+      "naturalText": "For the record, you appear to have demanded access to my unlocked phone or searched my digital data without a judicial warrant. Under Riley versus California, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 17.45,
+      "bytes": 105357,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have demanded access to my unlocked phone or searched my digital data without a judicial warrant. Under Riley versus California, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_740434bc00e5caf8": {
+      "key": "tts_740434bc00e5caf8",
+      "file": "tts-cache/tts_740434bc00e5caf8.mp3",
+      "naturalText": "For the record, you appear to have searched my person, vehicle, or belongings without my consent, a judicial warrant, or probable cause. Under Bumper versus North Carolina and the Fourth Amendment, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 19.6,
+      "bytes": 118173,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have searched my person, vehicle, or belongings without my consent, a judicial warrant, or probable cause. Under Bumper versus North Carolina and the Fourth Amendment, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_04aeabb5ce3e1908": {
+      "key": "tts_04aeabb5ce3e1908",
+      "file": "tts-cache/tts_04aeabb5ce3e1908.mp3",
+      "naturalText": "For the record, you appear to have performed a pat-down or frisk without specific, articulable facts that I am armed and dangerous. Under Terry versus Ohio and Minnesota versus Dickerson, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 19.48,
+      "bytes": 117453,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have performed a pat-down or frisk without specific, articulable facts that I am armed and dangerous. Under Terry versus Ohio and Minnesota versus Dickerson, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_8663015492657d88": {
+      "key": "tts_8663015492657d88",
+      "file": "tts-cache/tts_8663015492657d88.mp3",
+      "naturalText": "For the record, you appear to have attempted to enter my home without consent, exigent circumstances, or a judge-signed judicial warrant. Under Payton versus New York and Steagald versus United States, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 20.93,
+      "bytes": 126093,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have attempted to enter my home without consent, exigent circumstances, or a judge-signed judicial warrant. Under Payton versus New York and Steagald versus United States, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_15c14dfcfc014302": {
+      "key": "tts_15c14dfcfc014302",
+      "file": "tts-cache/tts_15c14dfcfc014302.mp3",
+      "naturalText": "For the record, you appear to have continued questioning me after I clearly invoked my right to remain silent and requested an attorney. Under Miranda versus Arizona and Edwards versus Arizona, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 19.82,
+      "bytes": 119613,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have continued questioning me after I clearly invoked my right to remain silent and requested an attorney. Under Miranda versus Arizona and Edwards versus Arizona, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_accd7696985fbb18": {
+      "key": "tts_accd7696985fbb18",
+      "file": "tts-cache/tts_accd7696985fbb18.mp3",
+      "naturalText": "For the record, you appear to have used threats, intimidation, or coercion to pressure me into waiving my constitutional rights. Under Bumper versus North Carolina and federal civil rights law, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 19.4,
+      "bytes": 117021,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have used threats, intimidation, or coercion to pressure me into waiving my constitutional rights. Under Bumper versus North Carolina and federal civil rights law, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_b090e38c07d692c3": {
+      "key": "tts_b090e38c07d692c3",
+      "file": "tts-cache/tts_b090e38c07d692c3.mp3",
+      "naturalText": "For the record, you appear to have misstated the facts of this encounter on the record. Under Giglio versus United States and federal obstruction law, lack of candor or falsifying official records is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 19.57,
+      "bytes": 118029,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have misstated the facts of this encounter on the record. Under Giglio versus United States and federal obstruction law, lack of candor or falsifying official records is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_3ce52eafc43ef057": {
+      "key": "tts_3ce52eafc43ef057",
+      "file": "tts-cache/tts_3ce52eafc43ef057.mp3",
+      "naturalText": "For the record, you appear to have escalated aggression or used unnecessary physical force while I am complying peacefully. Under Graham versus Connor and Barnes versus Felix, your full conduct leading up to force is judged by the court. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 21.43,
+      "bytes": 129117,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have escalated aggression or used unnecessary physical force while I am complying peacefully. Under Graham versus Connor and Barnes versus Felix, your full conduct leading up to force is judged by the court. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_597164e7f078d1e6": {
+      "key": "tts_597164e7f078d1e6",
+      "file": "tts-cache/tts_597164e7f078d1e6.mp3",
+      "naturalText": "For the record, assisting officers present have an affirmative constitutional duty to intervene against unlawful force or civil rights violations. Under Byrd versus Brishke and United States versus Thao, failing to intervene is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 22.57,
+      "bytes": 136029,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, assisting officers present have an affirmative constitutional duty to intervene against unlawful force or civil rights violations. Under Byrd versus Brishke and United States versus Thao, failing to intervene is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_cdc0d1820f8b1f26": {
+      "key": "tts_cdc0d1820f8b1f26",
+      "file": "tts-cache/tts_cdc0d1820f8b1f26.mp3",
+      "naturalText": "For the record, you appear to have muted, turned off, or obstructed a body-worn camera or evidence recording during an official encounter. Under department policy and federal evidence preservation law, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 19.9,
+      "bytes": 120045,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have muted, turned off, or obstructed a body-worn camera or evidence recording during an official encounter. Under department policy and federal evidence preservation law, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_03371a8bbea64076": {
+      "key": "tts_03371a8bbea64076",
+      "file": "tts-cache/tts_03371a8bbea64076.mp3",
+      "naturalText": "For the record, you appear to have refused to provide your name or badge number during an official law enforcement contact. Under departmental identification and conduct-unbecoming standards, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 19.18,
+      "bytes": 115581,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have refused to provide your name or badge number during an official law enforcement contact. Under departmental identification and conduct-unbecoming standards, that is not permitted. Please conduct yourself in a manner becoming of an officer."
+    },
+    "tts_92a16daa5bf98b1e": {
+      "key": "tts_92a16daa5bf98b1e",
+      "file": "tts-cache/tts_92a16daa5bf98b1e.mp3",
+      "naturalText": "For the record, you appear to have denied requested medical attention, disability accommodations, or a qualified interpreter. Under Title Two of the Americans with Disabilities Act and the Fourteenth Amendment, that is not permitted. Please conduct yourself in a manner becoming of an officer.",
+      "sampleRate": 24000,
+      "durationSec": 20.73,
+      "bytes": 124941,
+      "model": "Studio Voice (EN-US)",
+      "voice": "en_us_studio",
+      "rawText": "For the record, you appear to have denied requested medical attention, disability accommodations, or a qualified interpreter. Under Title Two of the Americans with Disabilities Act and the Fourteenth Amendment, that is not permitted. Please conduct yourself in a manner becoming of an officer."
     }
-  }
+  },
+  "generatedAt": "2026-12-12T02:52:20.282Z",
+  "voice": "en_us_studio"
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import {
   AlertTriangle,
   FileText,
+  Gavel,
   LifeBuoy,
   Menu,
   MessageSquareText,
@@ -26,6 +27,7 @@ interface HeaderProps {
   isStartingCamera: boolean;
   isStartingAudio?: boolean;
   elapsedSeconds: number;
+  loggedMisconductCount?: number;
   onSelectTab: (tab: TabName) => void;
   onToggleLeftMenu: () => void;
   onOpenAlert: () => void;
@@ -45,6 +47,7 @@ export const Header: React.FC<HeaderProps> = ({
   isStartingCamera,
   isStartingAudio = false,
   elapsedSeconds,
+  loggedMisconductCount = 0,
   onSelectTab,
   onToggleLeftMenu,
   onOpenAlert,
@@ -56,15 +59,16 @@ export const Header: React.FC<HeaderProps> = ({
   const isVideoRec = isRecording && (recordingMode ?? 'video') === 'video';
   const isAudioRec = isRecording && recordingMode === 'audio';
 
-  const navLinks: { id: TabName; label: string }[] = [
+  const navLinks: { id: TabName; label: string; badgeCount?: number }[] = [
     { id: 'documents', label: dict.nav_documents },
     { id: 'questioning', label: dict.nav_questioning },
     { id: 'detained', label: dict.nav_detained },
+    { id: 'conduct', label: dict.nav_conduct, badgeCount: loggedMisconductCount },
     { id: 'laws_rights', label: dict.nav_laws_rights },
     { id: 'help', label: dict.nav_help },
   ];
 
-  const mobileNavItems: { id: TabName; label: string; icon: React.ReactNode }[] = [
+  const mobileNavItems: { id: TabName; label: string; icon: React.ReactNode; badgeCount?: number }[] = [
     {
       id: 'documents',
       label: dict.nav_documents,
@@ -79,6 +83,12 @@ export const Header: React.FC<HeaderProps> = ({
       id: 'detained',
       label: dict.nav_detained,
       icon: <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />,
+    },
+    {
+      id: 'conduct',
+      label: dict.nav_conduct,
+      icon: <Gavel className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      badgeCount: loggedMisconductCount,
     },
     {
       id: 'laws_rights',
@@ -272,9 +282,10 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    data-testid={`desktop-nav-${item.id}`}
                     onClick={() => onSelectTab(item.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`min-h-[40px] inline-flex items-center py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                    className={`min-h-[40px] inline-flex items-center gap-1 py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                       highContrast
                         ? isActive
                           ? 'border-yellow-400 text-yellow-300'
@@ -284,7 +295,16 @@ export const Header: React.FC<HeaderProps> = ({
                           : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {Boolean(item.badgeCount && item.badgeCount > 0) && (
+                      <span
+                        className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold ${
+                          highContrast ? 'bg-yellow-400 text-black' : 'bg-rose-600 text-white'
+                        }`}
+                      >
+                        {item.badgeCount}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -311,16 +331,17 @@ export const Header: React.FC<HeaderProps> = ({
             : 'bg-white/95 border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]'
         }`}
       >
-        <div className="h-full grid grid-cols-5 px-1 py-0.5 gap-0.5">
+        <div className="h-full grid grid-cols-6 px-1 py-0.5 gap-0.5">
           {mobileNavItems.map((item) => {
             const isSelected = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
+                data-testid={`mobile-nav-${item.id}`}
                 onClick={() => onSelectTab(item.id)}
                 aria-current={isSelected ? 'page' : undefined}
-                className={`flex flex-col items-center justify-center rounded-xl text-[10px] sm:text-[11px] font-bold transition-colors min-h-[44px] min-w-0 ${
+                className={`relative flex flex-col items-center justify-center rounded-xl text-[9px] sm:text-[11px] font-bold transition-colors min-h-[44px] min-w-0 ${
                   highContrast
                     ? isSelected
                       ? 'bg-yellow-400 text-black'
@@ -331,6 +352,15 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 {item.icon}
+                {Boolean(item.badgeCount && item.badgeCount > 0) && (
+                  <span
+                    className={`absolute top-0.5 right-1 inline-flex items-center justify-center min-w-[15px] h-[15px] px-0.5 rounded-full text-[9px] font-extrabold ${
+                      highContrast ? 'bg-yellow-400 text-black' : 'bg-rose-600 text-white'
+                    }`}
+                  >
+                    {item.badgeCount}
+                  </span>
+                )}
                 <span className="mt-0.5 leading-[1.1] text-center line-clamp-2 break-words max-w-full px-0.5">
                   {item.label}
                 </span>

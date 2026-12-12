@@ -59,10 +59,20 @@ import {
   unlockVaultPrivateKey,
   type PersistedEncryptedVaultRecord,
 } from './utils/vaultCrypto';
+import {
+  loadPersistedMisconductState,
+  resolveAgencyForCityKey,
+  savePersistedMisconductState,
+} from './utils/misconductComplaint';
+import type {
+  ComplaintIncidentMetadata,
+  MisconductLogEntry,
+} from './data/misconductTactics';
 import { Header } from './components/Header';
 import { LeftMenuDrawer } from './components/LeftMenuDrawer';
 import { CameraEvidenceBar } from './components/CameraEvidenceBar';
 import { AprilFoolsHub } from './components/AprilFoolsHub';
+import { MisconductSection } from './components/MisconductSection';
 import { DocumentsSection, type DecryptedClipDownload } from './components/DocumentsSection';
 import { QuestioningSection } from './components/QuestioningSection';
 import { DetainedSection } from './components/DetainedSection';
@@ -118,9 +128,13 @@ export default function App() {
     if (['#audit', '#east-valley', '#valley-audit', '#dftp'].includes(hash)) {
       return 'april_fools';
     }
+    if (['#conduct', '#misconduct', '#complaint'].includes(hash)) {
+      return 'conduct';
+    }
     if (params.get('autostart') === '1') return 'questioning';
     const tabParam = (params.get('tab') || '').toLowerCase();
     if (tabParam === 'cards') return 'help';
+    if (['conduct', 'misconduct', 'complaint'].includes(tabParam)) return 'conduct';
     if (['audit', 'east_valley', 'valley_audit', 'valley'].includes(tabParam)) {
       return 'april_fools';
     }
@@ -131,6 +145,7 @@ export default function App() {
         'documents',
         'questioning',
         'detained',
+        'conduct',
         'laws_rights',
         'help',
         'settings',
@@ -140,6 +155,14 @@ export default function App() {
     }
     return 'questioning';
   });
+
+  const initialMisconduct = useRef(loadPersistedMisconductState(selectedCityKey));
+  const [misconductEntries, setMisconductEntries] = useState<MisconductLogEntry[]>(
+    initialMisconduct.current.entries
+  );
+  const [complaintMetadata, setComplaintMetadata] = useState<ComplaintIncidentMetadata>(
+    initialMisconduct.current.metadata
+  );
 
   const [helpJumpRequest, setHelpJumpRequest] = useState<{
     category: PracticeArea;
@@ -207,6 +230,10 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [selectedCityKey]);
+
+  useEffect(() => {
+    savePersistedMisconductState(misconductEntries, complaintMetadata);
+  }, [misconductEntries, complaintMetadata]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', prefs.highContrast);
@@ -842,6 +869,7 @@ export default function App() {
         isStartingCamera={courtCamera.isStartingVideo}
         isStartingAudio={courtCamera.isStartingAudio}
         elapsedSeconds={courtCamera.elapsedSeconds}
+        loggedMisconductCount={misconductEntries.length}
         onSelectTab={handleSelectTab}
         onToggleLeftMenu={() => setIsLeftMenuOpen((prev) => !prev)}
         onOpenAlert={openUrgentAlert}
@@ -858,6 +886,7 @@ export default function App() {
         highContrast={prefs.highContrast}
         ttsAlwaysEnglish={prefs.ttsAlwaysEnglish}
         isOnline={isOnline}
+        loggedMisconductCount={misconductEntries.length}
         onClose={() => setIsLeftMenuOpen(false)}
         onChangeLanguage={handleChangeLanguage}
         onToggleContrast={handleToggleContrast}
@@ -1011,6 +1040,91 @@ export default function App() {
             onToggleSpeak={(id, txt, forceEn) => handleToggleCardSpeak(id, txt, forceEn, false)}
             onNavigateStageTarget={handleNavigateStageTarget}
             onNavigateHelp={handleNavigateHelp}
+            loggedMisconductCount={misconductEntries.length}
+            onOpenConduct={() => handleSelectTab('conduct')}
+          />
+        )}
+
+        {activeTab === 'conduct' && (
+          <MisconductSection
+            readingLang={prefs.readingLang}
+            highContrast={prefs.highContrast}
+            entries={misconductEntries}
+            metadata={complaintMetadata}
+            isRecording={courtCamera.isRecording}
+            recordingMode={courtCamera.recordingMode}
+            elapsedSeconds={courtCamera.elapsedSeconds}
+            isStartingCamera={courtCamera.isStartingVideo}
+            isStartingAudio={courtCamera.isStartingAudio}
+            latestEvidence={courtCamera.latestEvidence}
+            savedClips={courtCamera.savedClips}
+            onToggleTactic={(tacticId) => {
+              const nowIso = new Date().toISOString();
+              setMisconductEntries((prev) => {
+                const exists = prev.some((e) => e.tacticId === tacticId);
+                if (exists) {
+                  return prev.filter((e) => e.tacticId !== tacticId);
+                }
+                const entry: MisconductLogEntry = {
+                  tacticId,
+                  checkedAtIso: nowIso,
+                  ...(courtCamera.isRecording
+                    ? {
+                        recordingOffsetSeconds: courtCamera.elapsedSeconds,
+                        recordingMode: courtCamera.recordingMode || 'video',
+                      }
+                    : {}),
+                };
+                return [...prev, entry];
+              });
+            }}
+            onMarkTacticSpoken={(tacticId) => {
+              const nowIso = new Date().toISOString();
+              setMisconductEntries((prev) => {
+                const existing = prev.find((e) => e.tacticId === tacticId);
+                if (existing) {
+                  return prev.map((e) =>
+                    e.tacticId === tacticId ? { ...e, spokenAtIso: nowIso } : e
+                  );
+                }
+                return [
+                  ...prev,
+                  {
+                    tacticId,
+                    checkedAtIso: nowIso,
+                    spokenAtIso: nowIso,
+                    ...(courtCamera.isRecording
+                      ? {
+                          recordingOffsetSeconds: courtCamera.elapsedSeconds,
+                          recordingMode: courtCamera.recordingMode || 'video',
+                        }
+                      : {}),
+                  },
+                ];
+              });
+              showToast('On-record statement spoken & timestamped in your complaint log.');
+            }}
+            onUpdateEntryNote={(tacticId, note) => {
+              setMisconductEntries((prev) =>
+                prev.map((e) => (e.tacticId === tacticId ? { ...e, note } : e))
+              );
+            }}
+            onUpdateMetadata={(patch) => {
+              setComplaintMetadata((prev) => ({ ...prev, ...patch }));
+            }}
+            onClearLog={() => {
+              setMisconductEntries([]);
+              showToast('Misconduct violation log cleared.');
+            }}
+            onToggleRecording={courtCamera.toggleRecording}
+            onToggleAudioRecording={courtCamera.toggleAudioRecording}
+            onOpenFullscreen={(payload) => {
+              setModalContainsPii(false);
+              setModalPayload(payload);
+            }}
+            onToggleSpeak={(id, txt, forceEn) => handleToggleCardSpeak(id, txt, forceEn, false)}
+            onCopy={(txt, msg) => void handleCopy(txt, msg)}
+            onShowToast={showToast}
           />
         )}
 
@@ -1055,7 +1169,15 @@ export default function App() {
             onChangeJurisdiction={(jur: JurisdictionCode) =>
               setPrefs((prev) => ({ ...prev, jurisdiction: jur }))
             }
-            onSelectCityKey={setSelectedCityKey}
+            onSelectCityKey={(cityKey) => {
+              setSelectedCityKey(cityKey);
+              const matchedAgency = resolveAgencyForCityKey(cityKey);
+              setComplaintMetadata((prev) =>
+                prev.agencyId === 'other_local' && prev.customAgencyName.trim()
+                  ? prev
+                  : { ...prev, agencyId: matchedAgency.id }
+              );
+            }}
             onAddCustomLaw={(law) => {
               setCustomLaws((prev) => [law, ...prev]);
               showToast('Custom local order saved & added to Quote Builder.');

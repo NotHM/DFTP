@@ -20,6 +20,7 @@ export type I18nKey =
   | 'nav_documents'
   | 'nav_questioning'
   | 'nav_detained'
+  | 'nav_conduct'
   | 'nav_laws_rights'
   | 'nav_help'
   | 'nav_settings'
@@ -136,6 +137,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'Documents',
     nav_questioning: 'Questioning',
     nav_detained: 'Detained',
+    nav_conduct: 'Conduct',
     nav_laws_rights: 'Laws & Rights',
     nav_help: 'Help',
     nav_settings: 'Settings',
@@ -251,6 +253,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'Documentos',
     nav_questioning: 'Interrogatorio',
     nav_detained: 'Detenido',
+    nav_conduct: 'Conducta',
     nav_laws_rights: 'Leyes y Derechos',
     nav_help: 'Ayuda',
     nav_settings: 'Ajustes',
@@ -366,6 +369,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: '证件',
     nav_questioning: '盘问应对',
     nav_detained: '被拘留',
+    nav_conduct: '警员行为',
     nav_laws_rights: '法律与权利',
     nav_help: '法律援助',
     nav_settings: '设置',
@@ -481,6 +485,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'المستندات',
     nav_questioning: 'الاستجواب',
     nav_detained: 'الاحتجاز',
+    nav_conduct: 'السلوك',
     nav_laws_rights: 'القوانين والحقوق',
     nav_help: 'مساعدة',
     nav_settings: 'إعدادات',
@@ -596,6 +601,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'Documents',
     nav_questioning: 'Interrogatoire',
     nav_detained: 'Détenu',
+    nav_conduct: 'Conduite',
     nav_laws_rights: 'Lois et Droits',
     nav_help: 'Aide',
     nav_settings: 'Réglages',
@@ -711,6 +717,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'Giấy tờ',
     nav_questioning: 'Thẩm vấn',
     nav_detained: 'Bị giữ',
+    nav_conduct: 'Hành vi',
     nav_laws_rights: 'Luật & Quyền',
     nav_help: 'Trợ giúp',
     nav_settings: 'Cài đặt',
@@ -826,6 +833,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: '서류함',
     nav_questioning: '심문 대응',
     nav_detained: '구금 대응',
+    nav_conduct: '행위기록',
     nav_laws_rights: '법령 및 권리',
     nav_help: '도움말',
     nav_settings: '설정',
@@ -941,6 +949,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'Mga Dokumento',
     nav_questioning: 'Pagtatanong',
     nav_detained: 'Nakadetine',
+    nav_conduct: 'Asal',
     nav_laws_rights: 'Batas at Karapatan',
     nav_help: 'Tulong',
     nav_settings: 'Settings',
@@ -1056,6 +1065,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'Документы',
     nav_questioning: 'Допрос',
     nav_detained: 'Задержание',
+    nav_conduct: 'Поведение',
     nav_laws_rights: 'Законы и Права',
     nav_help: 'Помощь',
     nav_settings: 'Настройки',
@@ -1171,6 +1181,7 @@ export const I18N: Record<LanguageCode, Record<I18nKey, string>> = {
     nav_documents: 'Dokiman',
     nav_questioning: 'Kesyonman',
     nav_detained: 'Detni',
+    nav_conduct: 'Konduit',
     nav_laws_rights: 'Lwa ak Dwa',
     nav_help: 'Èd',
     nav_settings: 'Paramèt',

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Contrast,
+  Gavel,
   Globe,
   Settings,
   UserCheck,
@@ -25,6 +26,7 @@ interface LeftMenuDrawerProps {
   highContrast: boolean;
   ttsAlwaysEnglish: boolean;
   isOnline: boolean;
+  loggedMisconductCount?: number;
   onClose: () => void;
   onChangeLanguage: (lang: LanguageCode) => void;
   onToggleContrast: () => void;
@@ -40,6 +42,7 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
   highContrast,
   ttsAlwaysEnglish,
   isOnline,
+  loggedMisconductCount = 0,
   onClose,
   onChangeLanguage,
   onToggleContrast,
@@ -297,6 +300,35 @@ export const LeftMenuDrawer: React.FC<LeftMenuDrawerProps> = ({
                 <span className="truncate">{activeProfile.label}</span>
               </span>
               <span className="text-[11px] opacity-75 shrink-0">{dict.drawer_switch_btn}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNavigate('conduct')}
+              data-testid="drawer-conduct-btn"
+              className={`w-full inline-flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+                activeTab === 'conduct'
+                  ? highContrast
+                    ? 'bg-yellow-400 text-black'
+                    : 'bg-rose-600 text-white'
+                  : highContrast
+                    ? 'border border-yellow-400/60 text-yellow-300 hover:bg-neutral-900'
+                    : 'bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <Gavel className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">Officer Misconduct &amp; Complaint</span>
+              </span>
+              {loggedMisconductCount > 0 && (
+                <span
+                  className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-extrabold ${
+                    highContrast ? 'bg-black text-yellow-300 border border-yellow-400' : 'bg-rose-600 text-white'
+                  }`}
+                >
+                  {loggedMisconductCount}
+                </span>
+              )}
             </button>
 
             <button

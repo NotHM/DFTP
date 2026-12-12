@@ -5,6 +5,7 @@ export type TabName =
   | 'documents'
   | 'questioning'
   | 'detained'
+  | 'conduct'
   | 'laws_rights'
   | 'help'
   | 'settings';
